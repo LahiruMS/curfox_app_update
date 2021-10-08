@@ -1,24 +1,22 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+
 
 import 'package:curfox/colors.dart';
 import 'package:curfox/models/order.dart';
-import 'package:curfox/screens/d.dart';
+import 'package:curfox/screens/main_screens/pickup_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
-
-class ReturnedOrdersTab extends StatefulWidget {
-  const ReturnedOrdersTab({Key? key}) : super(key: key);
+class PickedUpTab extends StatefulWidget {
+  const PickedUpTab({Key? key}) : super(key: key);
 
   @override
-  _ReturnedOrdersTabState createState() => _ReturnedOrdersTabState();
+  _PickedUpTabState createState() => _PickedUpTabState();
 }
 
-class _ReturnedOrdersTabState extends State<ReturnedOrdersTab> {
+class _PickedUpTabState extends State<PickedUpTab> {
   late Future<List<Order>> futureOrders;
 
   @override
@@ -46,9 +44,9 @@ class _ReturnedOrdersTabState extends State<ReturnedOrdersTab> {
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) =>
-                                          DScreen(snapshot.data![index])));
+                                          PickUpRiderDeliveryInfoScreen(snapshot.data![index])));
                             },
-                          child: Container(
+                            child: Container(
                               margin: EdgeInsets.only(
                                   left: 20, right: 20, bottom: 20),
                               width: double.infinity,
@@ -94,51 +92,51 @@ class _ReturnedOrdersTabState extends State<ReturnedOrdersTab> {
                                                                 .status.color ==
                                                             'fail'
                                                         ? AppColors.fail
-                                                        : AppColors.primary, 
+                                                        : AppColors.primary,
                                             borderRadius:
                                                 BorderRadius.circular(10),
                                           ),
                                           child: Center(
                                               child: Text(
                                             (() {
-                                              if (snapshot
-                                                      .data![index].status.key ==
+                                              if (snapshot.data![index].status
+                                                      .key ==
                                                   "key_5") {
-                                                return "Rider Assigned";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                                return "PICKUP RIDER ASSIGNED";
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_6") {
-                                                return "Picked Up";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                                return " PICKED UP DISPATCH";
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_7") {
                                                 return "Delivered pickup rider";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_8") {
-                                                return "Dispaych";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                                return "DISPATCH TO ORIGIN WAREHOUSE";
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_12") {
                                                 return "Rider Assigned";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_13") {
                                                 return "Delivered";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_14") {
                                                 return "Partially Delivered";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_2") {
-                                                return "Retured";
-                                              } else if (snapshot
-                                                      .data![index].status.key ==
+                                                return "2 ";
+                                              } else if (snapshot.data![index]
+                                                      .status.key ==
                                                   "key_1") {
                                                 return "1";
                                               }
-                        
+
                                               return "All";
                                             })(),
                                             style: TextStyle(
@@ -149,7 +147,7 @@ class _ReturnedOrdersTabState extends State<ReturnedOrdersTab> {
                                 ],
                               ),
                             ),
-                        )
+                          )
                         : Container();
                   });
             } else if (snapshot.hasError) {

@@ -1,7 +1,8 @@
-import 'package:curfox/widgets/pickup_order/tabs/all_orders_tab.dart';
-import 'package:curfox/widgets/pickup_order/tabs/deliverd_orders_tab.dart';
-import 'package:curfox/widgets/pickup_order/tabs/pending_orders_tab.dart';
-import 'package:curfox/widgets/pickup_order/tabs/returned_orders_tab.dart';
+
+import 'package:curfox/screens/widgets/pickup_order/tabs/all_orders_tab.dart';
+import 'package:curfox/screens/widgets/pickup_order/tabs/deliverd_orders_tab.dart';
+import 'package:curfox/screens/widgets/pickup_order/tabs/pending_orders_tab.dart';
+import 'package:curfox/screens/widgets/pickup_order/tabs/returned_orders_tab.dart';
 import 'package:flutter/material.dart';
 
 
@@ -26,58 +27,64 @@ class _DeliveryState extends State<Delivery> {
           color: Colors.white,
           child: ListView(
             children: [
-              SizedBox(height: 20),
-              Container(
-                //  padding: EdgeInsets.only(left: 65),
-                //alignment: Alignment.centerRight,
-                //   alignment: AlignmentDirectional.centerStart,
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.7),
-                      blurRadius: 7,
-                      offset: Offset(2, 2),
-                    ),
-                  ],
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                //width:30,
-                margin: EdgeInsets.only(left: 110, right: 110),
-                height: 35,
-                // padding: EdgeInsets.symmetric(horizontal: 20),
-                child: FormField<String>(
-                  builder: (FormFieldState<String> state) {
-                    return DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        hint: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            "Today",
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                        value: currentSelectedValue,
-                        onChanged: (newValue) {
-                          setState(() {
-                            currentSelectedValue = newValue;
-                          });
-                        },
-                        items: deviceTypes.map((String value) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Container(
-                                width: 145,
-                                alignment: Alignment.center,
-                                child: Text(
-                                  value,
-                                  textAlign: TextAlign.center,
-                                )),
-                          );
-                        }).toList(),
+            SizedBox(height: 20),
+             
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical:8.0, horizontal: 60),
+                child: Container(
+
+                
+                  //  padding: EdgeInsets.only(left: 65),
+                  //alignment: Alignment.centerRight,
+                  //   alignment: AlignmentDirectional.centerStart,
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.7),
+                        blurRadius: 7,
+                        offset: Offset(2, 2),
                       ),
-                    );
-                  },
+                    ],
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  //width:30,
+                 // margin: EdgeInsets.only(left: 110, right: 110),
+                  
+                  // padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: FormField<String>(
+                    builder: (FormFieldState<String> state) {
+                      return DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          hint: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              "Today",
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                          value: currentSelectedValue,
+                          onChanged: (newValue) {
+                            setState(() {
+                              currentSelectedValue = newValue;
+                            });
+                          },
+                          items: deviceTypes.map((String value) {
+                            return DropdownMenuItem<String>(
+                              value: value,
+                              child: Container(
+                                  width: 145,
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    value,
+                                    textAlign: TextAlign.center,
+                                  )),
+                            );
+                          }).toList(),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
               SizedBox(

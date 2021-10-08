@@ -1,4 +1,4 @@
-import 'package:curfox/screens/deliveryform.dart';
+import 'package:curfox/screens/widgets/deliveryform.dart';
 import 'package:curfox/screens/return_screen.dart';
 import 'package:flutter/material.dart';
 

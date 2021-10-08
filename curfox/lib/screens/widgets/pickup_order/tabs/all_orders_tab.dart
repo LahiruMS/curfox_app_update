@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:curfox/colors.dart';
 import 'package:curfox/models/order.dart';
-import 'package:curfox/screens/d.dart';
+import 'package:curfox/screens/main_screens/delivery_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -75,7 +75,7 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              DScreen(snapshot.data![index])));
+                                              DeliveryRiderDeliveryInfoScreen(snapshot.data![index])));
                                 },
                                 child: Container(
                                     height: double.infinity,

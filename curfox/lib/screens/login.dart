@@ -1,11 +1,12 @@
 import 'dart:convert';
 
+import 'package:curfox/colors.dart';
 import 'package:curfox/screens/homepage.dart';
-import 'package:curfox/services/api_services.dart';
+import 'package:curfox/screens/password_reset.dart/password_reset_screen.dart';
+import 'package:curfox/services/api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
-
 
 class Login extends StatefulWidget {
   @override
@@ -107,6 +108,8 @@ class _LoginDemoState extends State<Login> {
                     borderRadius: BorderRadius.circular(30)),
                 child: FlatButton(
                   onPressed: () {
+
+
                     if (isLoading) {
                       return;
                     }
@@ -123,10 +126,15 @@ class _LoginDemoState extends State<Login> {
                     if (!isLoading) {
                       Navigator.push(context, MaterialPageRoute(builder: (_) {
                         return
-                        // MyTest();
-                        HomePage();
+                            // MyTest();
+                            HomePage();
                       }));
                     }
+                     Navigator.push(context, MaterialPageRoute(builder: (_) {
+                      return
+                          // MyTest();
+                          HomePage();
+                    }));
                   },
                   child: Text(
                     'Login',
@@ -144,7 +152,13 @@ class _LoginDemoState extends State<Login> {
                 padding: const EdgeInsets.only(top: 100),
                 child: Container(
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                         Navigator.push(context, MaterialPageRoute(builder: (_) {
+                        return
+                          PasswordResetScreen();
+                           
+                      }));
+                    },
                     child: Text(
                       'Forgot Password',
                       style: TextStyle(color: Colors.grey, fontSize: 15),
@@ -156,12 +170,13 @@ class _LoginDemoState extends State<Login> {
   }
 
   login(email, password) async {
-    // email = "admin@curfox.com";
-    // password = "@parallax<>";
-   
+    email = "admin@curfox.com";
+    password = "@parallax<>";
+    String responseMessage = "Something went wrong, Please try again!";
+
     Map data = {'email': email, 'password': password};
 
-    final response = await http.post(Uri.parse(ApiServices.login),
+    final response = await http.post(Uri.parse(ApiConstants.login),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/x-www-form-urlencoded"
@@ -179,19 +194,23 @@ class _LoginDemoState extends State<Login> {
 
       savePref(user, token);
       Navigator.push(context, MaterialPageRoute(builder: (_) {
-        return
-            // MyTest();
-
-            HomePage();
+        return HomePage();
       }));
+      responseMessage = resposne['message'];
+      print("${resposne['message']}");
 
-      print(" ${resposne['message']}");
-
-      scaffoldMessenger
-          .showSnackBar(SnackBar(content: Text("${resposne['message']}")));
+      scaffoldMessenger.showSnackBar(SnackBar(
+          backgroundColor: AppColors.fail,
+          content: Text("${resposne['message']}")));
+    } else if (response.statusCode == 401) {
+      Map<String, dynamic> resposne = jsonDecode(response.body);
+      responseMessage = resposne['message'];
+      scaffoldMessenger.showSnackBar(SnackBar(
+          backgroundColor: AppColors.fail, content: Text("$responseMessage")));
     } else {
-      scaffoldMessenger
-          .showSnackBar(SnackBar(content: Text("Please try again!")));
+      scaffoldMessenger.showSnackBar(SnackBar(
+          backgroundColor: AppColors.fail,
+          content: Text("Something went wrong, Please try again!")));
     }
   }
 

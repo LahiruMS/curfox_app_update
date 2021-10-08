@@ -1,18 +1,16 @@
 import 'package:curfox/models/order.dart';
-import 'package:curfox/screens/delivered_list_screen.dart';
 import 'package:curfox/screens/delivery_detailed_screen.dart';
-import 'package:curfox/screens/deliveryform.dart';
-import 'package:curfox/screens/mainScreen.dart';
-import 'package:curfox/screens/pickup_list_screen.dart';
+import 'package:curfox/screens/main_screens/delivery_rider_screen.dart';
+import 'package:curfox/screens/main_screens/pickup_rider_screen.dart';
 import 'package:curfox/screens/profile.dart';
+import 'package:curfox/screens/widgets/cod_detailed_dashboard.dart';
+import 'package:curfox/screens/widgets/deliveryform.dart';
+import 'package:curfox/screens/widgets/pending_card.dart';
+import 'package:curfox/screens/widgets/pickedup_cards.dart';
+import 'package:curfox/screens/widgets/total_earning_widget.dart';
 import 'package:curfox/services/api_service.dart';
-import 'package:curfox/widgets/cod_detailed_dashboard.dart';
-import 'package:curfox/widgets/pending_card.dart';
-import 'package:curfox/widgets/pickedup_cards.dart';
-import 'package:curfox/widgets/total_earning_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:skeleton_loader/skeleton_loader.dart';
 
 
 class HomePage extends StatefulWidget {
@@ -77,7 +75,7 @@ class _HomePageState extends State<HomePage> {
                 GestureDetector(
                     onTap: () {
                       Navigator.push(context, MaterialPageRoute(builder: (_) {
-                        return MainScreen();
+                        return PickupRiderScreen();
                       }));
                     },
                     child: FutureBuilder<List<Order>>(
@@ -113,9 +111,7 @@ class _HomePageState extends State<HomePage> {
                     onTap: () {
                       Navigator.push(context, MaterialPageRoute(builder: (_) {
                         return 
-                        //MyTest();
-
-                        MainScreen();
+                        DeliveryRiderScreen();
                       }));
                     },
                     child: FutureBuilder<List<Order>>(
@@ -150,7 +146,7 @@ class _HomePageState extends State<HomePage> {
                 GestureDetector(
                     onTap: () {
                       Navigator.push(context, MaterialPageRoute(builder: (_) {
-                        return PickedUpListScreen();
+                        return PickupRiderScreen();
                       }));
                     },
                     child: FutureBuilder<List<Order>>(
@@ -182,7 +178,7 @@ class _HomePageState extends State<HomePage> {
                               onTap: (){
                                  Navigator.push(context,
                                     MaterialPageRoute(builder: (_) {
-                                  return DeliverdListScreen();
+                                  return DeliveryRiderScreen();
                                 }));
                               },
                               child: PickedupCardWidget(

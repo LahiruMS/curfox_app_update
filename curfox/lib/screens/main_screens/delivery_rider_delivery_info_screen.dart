@@ -1,19 +1,20 @@
 import 'package:curfox/models/order.dart';
-import 'package:curfox/screens/deliveryform.dart';
 import 'package:curfox/screens/return_screen.dart';
+import 'package:curfox/screens/widgets/deliveryform.dart';
 import 'package:flutter/material.dart';
 
-
-class DScreen extends StatefulWidget {
+class DeliveryRiderDeliveryInfoScreen extends StatefulWidget {
   Order detailDocument;
-  DScreen(this.detailDocument);
+  DeliveryRiderDeliveryInfoScreen(this.detailDocument);
   // const DScreen({Key? key}) : super(key: key);
 
   @override
-  _DScreenState createState() => _DScreenState();
+  _DeliveryRiderDeliveryInfoScreenState createState() =>
+      _DeliveryRiderDeliveryInfoScreenState();
 }
 
-class _DScreenState extends State<DScreen> {
+class _DeliveryRiderDeliveryInfoScreenState
+    extends State<DeliveryRiderDeliveryInfoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,7 +48,7 @@ class _DScreenState extends State<DScreen> {
                           TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                     ),
                     Text(
-                      "2021/07/16",
+                      widget.detailDocument.order_no,
                       style:
                           TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                     )
@@ -116,15 +117,18 @@ class _DScreenState extends State<DScreen> {
                 SizedBox(
                   height: 35,
                 ),
-                //delviery status
 
+                //delviery status
                 widget.detailDocument.status.key == "key_13"
                     ? deliveryStatusDelivered()
                     : widget.detailDocument.status.key == "key_14"
                         ? deliveryStatusPartialDeliverd()
-                        : widget.detailDocument.status.key == "key_8"
-                            ? deliveryStatusReturned()
-                            :  deliveryStatusPending()
+                        // : widget.detailDocument.status.key == "key_8"
+                        //     ? deliveryStatusReturned()
+
+                        : widget.detailDocument.status.key == "key_12"
+                            ? deliveryStatusPending()
+                            : deliveryStatusPending()
 
                 // deliveryStatusPending()
                 // deliveryStatusReturned()
@@ -304,6 +308,35 @@ class _DScreenState extends State<DScreen> {
                   size: 30,
                 ))
           ],
+        ),
+      ],
+    ));
+  }
+
+  Widget pickupRiderStatusPending() {
+    return Container(
+        child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "PENDING",
+          style: TextStyle(
+              color: Color(0xFF1E73BE),
+              fontSize: 35,
+              fontWeight: FontWeight.w900),
+        ),
+        Container(
+          width: 300,
+          height: 100,
+          margin: EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.all(30),
+          child: Text(
+            "CONFIRM PICKUP",
+            style: TextStyle(
+                color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+          ),
+          alignment: Alignment.center,
+          color: Colors.blue,
         ),
       ],
     ));

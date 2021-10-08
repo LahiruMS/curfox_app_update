@@ -2,21 +2,23 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:curfox/colors.dart';
 import 'package:curfox/models/order.dart';
-import 'package:curfox/screens/d.dart';
+import 'package:curfox/screens/main_screens/delivery_rider_delivery_info_screen.dart';
+import 'package:curfox/screens/main_screens/pickup_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
-class DeliveredOrdersTab extends StatefulWidget {
-  const DeliveredOrdersTab({Key? key}) : super(key: key);
+class PendingOrdersTab extends StatefulWidget {
+  const PendingOrdersTab({Key? key}) : super(key: key);
 
   @override
-  _DeliveredOrdersTabState createState() => _DeliveredOrdersTabState();
+  _PendingOrdersTabState createState() => _PendingOrdersTabState();
 }
 
-class _DeliveredOrdersTabState extends State<DeliveredOrdersTab> {
+class _PendingOrdersTabState extends State<PendingOrdersTab> {
   late Future<List<Order>> futureOrders;
 
   @override
@@ -37,15 +39,14 @@ class _DeliveredOrdersTabState extends State<DeliveredOrdersTab> {
               return ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return snapshot.data![index].status.key == "key_13" ||
-                            snapshot.data![index].status.key == "key_14"
+                    return snapshot.data![index].status.key == "key_12"
                         ? GestureDetector(
                             onTap: () {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => DScreen(
-                                     snapshot.data![index])));
+                                      builder: (context) =>
+                                          PickUpRiderDeliveryInfoScreen(snapshot.data![index])));
                             },
                             child: Container(
                               margin: EdgeInsets.only(
@@ -81,7 +82,19 @@ class _DeliveredOrdersTabState extends State<DeliveredOrdersTab> {
                                       child: Container(
                                           height: double.infinity,
                                           decoration: BoxDecoration(
-                                            color: Colors.blue,
+                                            color: snapshot.data![index].status
+                                                        .color ==
+                                                    'primary'
+                                                ? AppColors.primary
+                                                : snapshot.data![index].status
+                                                            .color ==
+                                                        'success'
+                                                    ? AppColors.success
+                                                    : snapshot.data![index]
+                                                                .status.color ==
+                                                            'fail'
+                                                        ? AppColors.fail
+                                                        : AppColors.primary,
                                             borderRadius:
                                                 BorderRadius.circular(10),
                                           ),
@@ -131,7 +144,7 @@ class _DeliveredOrdersTabState extends State<DeliveredOrdersTab> {
                                             style: TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
-                                                fontSize: 15),
+                                                fontSize: 20),
                                           ))))
                                 ],
                               ),

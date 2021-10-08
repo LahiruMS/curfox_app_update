@@ -4,20 +4,20 @@ import 'dart:io';
 
 import 'package:curfox/colors.dart';
 import 'package:curfox/models/order.dart';
-import 'package:curfox/screens/d.dart';
+import 'package:curfox/screens/main_screens/pickup_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
-class PendingOrdersTab extends StatefulWidget {
-  const PendingOrdersTab({Key? key}) : super(key: key);
+class ReturnedOrdersTab extends StatefulWidget {
+  const ReturnedOrdersTab({Key? key}) : super(key: key);
 
   @override
-  _PendingOrdersTabState createState() => _PendingOrdersTabState();
+  _ReturnedOrdersTabState createState() => _ReturnedOrdersTabState();
 }
 
-class _PendingOrdersTabState extends State<PendingOrdersTab> {
+class _ReturnedOrdersTabState extends State<ReturnedOrdersTab> {
   late Future<List<Order>> futureOrders;
 
   @override
@@ -38,14 +38,15 @@ class _PendingOrdersTabState extends State<PendingOrdersTab> {
               return ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return snapshot.data![index].status.key == "key_2"
+                    return snapshot.data![index].status.key == "key_15"
                         ? GestureDetector(
                             onTap: () {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                       builder: (context) =>
-                                          DScreen(snapshot.data![index])));
+                                          PickUpRiderDeliveryInfoScreen(
+                                              snapshot.data![index])));
                             },
                             child: Container(
                               margin: EdgeInsets.only(
@@ -130,8 +131,8 @@ class _PendingOrdersTabState extends State<PendingOrdersTab> {
                                                 return "Partially Delivered";
                                               } else if (snapshot.data![index]
                                                       .status.key ==
-                                                  "key_2") {
-                                                return "2 ";
+                                                  "key_15") {
+                                                return "Retured";
                                               } else if (snapshot.data![index]
                                                       .status.key ==
                                                   "key_1") {
