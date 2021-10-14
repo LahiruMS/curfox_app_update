@@ -2,6 +2,7 @@ import 'dart:async';
 
 
 import 'package:curfox/colors.dart';
+import 'package:curfox/constants.dart';
 import 'package:curfox/models/order.dart';
 import 'package:curfox/screens/main_screens/pickup_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
@@ -101,15 +102,15 @@ class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
                                           return "Rider Assigned";
                                         } else if (snapshot
                                                 .data![index].status.key ==
-                                            "key_6") {
+                                            Constants.riderPickedUp) {
                                           return "Picked Up";
                                         } else if (snapshot
                                                 .data![index].status.key ==
-                                            "key_7") {
+                                            Constants.pickedUpRiderDelivered) {
                                           return "Delivered pickup rider";
                                         } else if (snapshot
                                                 .data![index].status.key ==
-                                            "key_8") {
+                                          Constants.riderDispatched) {
                                           return "Dispaych";
                                         } else if (snapshot
                                                 .data![index].status.key ==
@@ -117,7 +118,7 @@ class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
                                           return "Rider Assigned";
                                         } else if (snapshot
                                                 .data![index].status.key ==
-                                            "key_13") {
+                                            Constants.pickedUpRiderDelivered) {
                                           return "Delivered";
                                         } else if (snapshot
                                                 .data![index].status.key ==
@@ -126,11 +127,11 @@ class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
                                         } else if (snapshot
                                                 .data![index].status.key ==
                                             "key_2") {
-                                          return "2 ";
+                                          return "key_2";
                                         } else if (snapshot
                                                 .data![index].status.key ==
                                             "key_1") {
-                                          return "1";
+                                          return "key_1";
                                         }
 
                                         return snapshot.data![index].status.key;

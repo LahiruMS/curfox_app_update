@@ -149,8 +149,6 @@ class _DeliveryRiderScreenState extends State<DeliveryRiderScreen> {
                               DeliveredDeliveryTab(),
                               ReturnedDeliveryTab(),
                               DeliverRiderAllTab(),
-
-
                             ],
                           ),
                         ),

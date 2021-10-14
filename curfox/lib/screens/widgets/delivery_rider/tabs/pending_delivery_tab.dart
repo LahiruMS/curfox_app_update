@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:curfox/colors.dart';
+import 'package:curfox/constants.dart';
 import 'package:curfox/models/order.dart';
 import 'package:curfox/screens/main_screens/delivery_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
@@ -36,7 +37,7 @@ class _PendingDeliveryTabState extends State<PendingDeliveryTab> {
               return ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return snapshot.data![index].status.key == "key_12"
+                    return snapshot.data![index].status.key == Constants.deliveryPending
                         ? GestureDetector(
                             onTap: () {
                               Navigator.push(
@@ -129,11 +130,11 @@ class _PendingDeliveryTabState extends State<PendingDeliveryTab> {
                                               } else if (snapshot.data![index]
                                                       .status.key ==
                                                   "key_2") {
-                                                return "2 ";
+                                                return "key_2";
                                               } else if (snapshot.data![index]
                                                       .status.key ==
                                                   "key_1") {
-                                                return "1";
+                                                return "key_1";
                                               }
 
                                               return "All";

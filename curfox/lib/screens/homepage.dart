@@ -68,9 +68,11 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         body: ListView(
+
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 GestureDetector(
                     onTap: () {
@@ -90,22 +92,9 @@ class _HomePageState extends State<HomePage> {
                           } else if (snapshot.hasError) {
                             return Text('${snapshot.error}');
                           }
-                          return Shimmer(
-                              child: Container(
-                                width: 100,
-                                height: 100,
-                              ),
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment(0.8,
-                                    0.0), // 10% of the width, so there are ten blinds.
-                                colors: <Color>[
-                                  Color(0xffee0000),
-                                  Color(0xffeeee00)
-                                ],
-                              ));
-
-                          //CircularProgressIndicator();
+                          return 
+                       
+                          CircularProgressIndicator();
                         })),
                 GestureDetector(
                     onTap: () {

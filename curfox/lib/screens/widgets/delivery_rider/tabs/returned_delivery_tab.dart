@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:curfox/colors.dart';
+import 'package:curfox/constants.dart';
 import 'package:curfox/models/order.dart';
 import 'package:curfox/screens/main_screens/delivery_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
@@ -35,7 +36,7 @@ class _ReturnedDeliveryTabState extends State<ReturnedDeliveryTab> {
               return ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return snapshot.data![index].status.key == "key_6"
+                    return snapshot.data![index].status.key ==Constants.deliveryReturned
                         ? GestureDetector(
                             onTap: () {
                               Navigator.push(

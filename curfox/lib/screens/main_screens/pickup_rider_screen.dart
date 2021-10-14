@@ -1,9 +1,7 @@
 import 'package:curfox/screens/homepage.dart';
-import 'package:curfox/screens/widgets/pickup_order/tabs/all_orders_tab.dart';
-import 'package:curfox/screens/widgets/pickup_order/tabs/deliverd_orders_tab.dart';
 import 'package:curfox/screens/widgets/pickup_order/tabs/pending_orders_tab.dart';
-import 'package:curfox/screens/widgets/pickup_order/tabs/returned_orders_tab.dart';
 import 'package:curfox/screens/widgets/pickup_rider/tabs/dispatch_tab.dart';
+import 'package:curfox/screens/widgets/pickup_rider/tabs/pending_tab.dart';
 import 'package:curfox/screens/widgets/pickup_rider/tabs/pickedup_tab.dart';
 import 'package:curfox/screens/widgets/pickup_rider/tabs/pickup_rider_all_tab.dart';
 import 'package:flutter/material.dart';
@@ -155,7 +153,7 @@ class _DeliveryState extends State<PickupRiderScreen> {
 
                           child: TabBarView(
                             children: [
-                              PendingOrdersTab(),
+                             PendingTab(),
                               PickedUpTab(),
                               DispatchedTab(),
                               PickedUpRiderAllTab()

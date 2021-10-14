@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:curfox/colors.dart';
+import 'package:curfox/constants.dart';
 import 'package:curfox/models/order.dart';
 import 'package:curfox/screens/main_screens/delivery_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
@@ -36,7 +37,7 @@ class _DeliveredDeliveryTabState extends State<DeliveredDeliveryTab> {
               return ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return (snapshot.data![index].status.key == "Key_13"  || snapshot.data![index].status.key == "Key_14" )
+                    return (snapshot.data![index].status.key == Constants.deliveryDelivered  || snapshot.data![index].status.key == Constants.deliveryPartialDelivered )
                         ? GestureDetector(
                             onTap: () {
                               Navigator.push(
@@ -120,11 +121,11 @@ class _DeliveredDeliveryTabState extends State<DeliveredDeliveryTab> {
                                                 return "Rider Assigned";
                                               } else if (snapshot.data![index]
                                                       .status.key ==
-                                                  "key_13") {
+                                                  Constants.deliveryDelivered) {
                                                 return "Delivered";
                                               } else if (snapshot.data![index]
                                                       .status.key ==
-                                                  "key_14") {
+                                                  Constants.deliveryPartialDelivered) {
                                                 return "Partially Delivered";
                                               } else if (snapshot.data![index]
                                                       .status.key ==

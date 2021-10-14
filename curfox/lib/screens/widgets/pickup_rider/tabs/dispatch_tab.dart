@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:curfox/colors.dart';
+import 'package:curfox/constants.dart';
 import 'package:curfox/models/order.dart';
 import 'package:curfox/screens/main_screens/pickup_rider_delivery_info_screen.dart';
 import 'package:curfox/services/api_service.dart';
@@ -36,7 +37,7 @@ class _DispatchedTabState extends State<DispatchedTab> {
               return ListView.builder(
                   itemCount: data.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return snapshot.data![index].status.key == "key_6"
+                    return snapshot.data![index].status.key == Constants.riderDispatched
                         ? GestureDetector(
                             onTap: () {
                               Navigator.push(

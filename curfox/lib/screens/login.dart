@@ -130,11 +130,6 @@ class _LoginDemoState extends State<Login> {
                             HomePage();
                       }));
                     }
-                     Navigator.push(context, MaterialPageRoute(builder: (_) {
-                      return
-                          // MyTest();
-                          HomePage();
-                    }));
                   },
                   child: Text(
                     'Login',
@@ -170,8 +165,8 @@ class _LoginDemoState extends State<Login> {
   }
 
   login(email, password) async {
-    email = "admin@curfox.com";
-    password = "@parallax<>";
+    // email = "admin@curfox.com";
+    // password = "@parallax<>";
     String responseMessage = "Something went wrong, Please try again!";
 
     Map data = {'email': email, 'password': password};
@@ -227,7 +222,7 @@ class _LoginDemoState extends State<Login> {
     // Read value
     String? jdktoken = await storage.read(key: 'token');
     String? userData = await storage.read(key: 'user');
-    print("xxxxxxx");
+
     print("feffef f$jdktoken");
     print("feeffew $userData");
   }
