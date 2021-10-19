@@ -1,4 +1,5 @@
 import 'package:curfox/screens/homepage.dart';
+import 'package:curfox/screens/profile.dart';
 import 'package:curfox/screens/widgets/delivery_rider/tabs/all_delivery_tab.dart';
 import 'package:curfox/screens/widgets/delivery_rider/tabs/delivered_delivery_tab.dart';
 import 'package:curfox/screens/widgets/delivery_rider/tabs/pending_delivery_tab.dart';
@@ -36,7 +37,8 @@ class _DeliveryRiderScreenState extends State<DeliveryRiderScreen> {
           ),
           leading: GestureDetector(
             onTap: () {
-              print("object");
+               Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => Profile()));
             },
             child: Padding(
               padding: const EdgeInsets.all(18.0),

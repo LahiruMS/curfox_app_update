@@ -1,4 +1,5 @@
 import 'package:curfox/screens/homepage.dart';
+import 'package:curfox/screens/profile.dart';
 import 'package:curfox/screens/widgets/pickup_order/tabs/pending_orders_tab.dart';
 import 'package:curfox/screens/widgets/pickup_rider/tabs/dispatch_tab.dart';
 import 'package:curfox/screens/widgets/pickup_rider/tabs/pending_tab.dart';
@@ -37,7 +38,8 @@ class _DeliveryState extends State<PickupRiderScreen> {
           ),
           leading: GestureDetector(
             onTap: () {
-              print("object");
+              Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => Profile()));
             },
             child: Padding(
               padding: const EdgeInsets.all(18.0),

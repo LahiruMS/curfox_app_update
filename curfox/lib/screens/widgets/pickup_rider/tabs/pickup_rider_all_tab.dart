@@ -1,6 +1,4 @@
 import 'dart:async';
-
-
 import 'package:curfox/colors.dart';
 import 'package:curfox/constants.dart';
 import 'package:curfox/models/order.dart';
@@ -19,6 +17,8 @@ class PickedUpRiderAllTab extends StatefulWidget {
 
 class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
   late Future<List<Order>> futureOrders;
+  GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
+  late ScaffoldMessengerState scaffoldMessenger;
 
   @override
   void initState() {
@@ -74,7 +74,8 @@ class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              PickUpRiderDeliveryInfoScreen(snapshot.data![index])));
+                                              PickUpRiderDeliveryInfoScreen(
+                                                  snapshot.data![index])));
                                 },
                                 child: Container(
                                     height: double.infinity,
@@ -110,7 +111,7 @@ class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
                                           return "Delivered pickup rider";
                                         } else if (snapshot
                                                 .data![index].status.key ==
-                                          Constants.riderDispatched) {
+                                            Constants.riderDispatched) {
                                           return "Dispaych";
                                         } else if (snapshot
                                                 .data![index].status.key ==
@@ -147,7 +148,10 @@ class _PickedUpRiderAllTabState extends State<PickedUpRiderAllTab> {
                     );
                   });
             } else if (snapshot.hasError) {
-              return Text("${snapshot.error}");
+              // return Text("${snapshot.error}");
+              scaffoldMessenger.showSnackBar(SnackBar(
+                  backgroundColor: AppColors.fail,
+                  content: Text("Something went wrong, Please try again!")));
             }
             // By default show a loading spinner.
             return CircularProgressIndicator();

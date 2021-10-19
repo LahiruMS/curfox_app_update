@@ -165,8 +165,8 @@ class _LoginDemoState extends State<Login> {
   }
 
   login(email, password) async {
-    // email = "admin@curfox.com";
-    // password = "@parallax<>";
+    //  email = "admin@curfox.com";
+    //  password = "@parallax<>";
     String responseMessage = "Something went wrong, Please try again!";
 
     Map data = {'email': email, 'password': password};

@@ -17,6 +17,8 @@ class DeliveredDeliveryTab extends StatefulWidget {
 }
 
 class _DeliveredDeliveryTabState extends State<DeliveredDeliveryTab> {
+   GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
+  late ScaffoldMessengerState scaffoldMessenger;
   late Future<List<Order>> futureOrders;
 
   @override
@@ -151,7 +153,10 @@ class _DeliveredDeliveryTabState extends State<DeliveredDeliveryTab> {
                         : Container();
                   });
             } else if (snapshot.hasError) {
-              return Text("${snapshot.error}");
+              // return Text("${snapshot.error}");
+              scaffoldMessenger.showSnackBar(SnackBar(
+                  backgroundColor: AppColors.fail,
+                  content: Text("Something went wrong, Please try again!")));
             }
             // By default show a loading spinner.
             return CircularProgressIndicator();
