@@ -30,6 +30,10 @@ dependencies:
   shimmer: ^2.0.0
   signature: ^4.1.1
   skeleton_loader: ^2.0.0+4
+  flutter_progress_hud: ^2.0.0
+  flutter_spinkit: "^4.1.2"
+  cool_alert:
+    path: ./packages/flutter_cool_alert-master/
 
 dev_dependencies:
   flutter_launcher_icons: ^0.9.2
@@ -37,7 +41,7 @@ dev_dependencies:
     sdk: flutter
 
 flutter_icons:
-  image_path: 'assets/curfoxnewlogo22.png'
+  image_path: 'assets/images/curfoxnewlogo22.png'
   android: true
   ios: true
 # For information on the generic Dart part of this file, see the
@@ -51,8 +55,8 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/curfox_logo.png
-    - assets/riderimg.jpg
+    - assets/images/
+    - assets/animations/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
   # For details regarding adding assets from package dependencies, see

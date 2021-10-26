@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:curfox/colors.dart';
-import 'package:curfox/constants.dart';
-import 'package:curfox/models/order.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/Infrastructure/models/order.dart';
 import 'package:curfox/screens/main_screens/delivery_rider_delivery_info_screen.dart';
-import 'package:curfox/services/api_service.dart';
+import 'package:curfox/services/orderService.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;

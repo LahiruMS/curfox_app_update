@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:curfox/models/order.dart';
-import 'package:curfox/services/api_service.dart';
+import 'package:curfox/Infrastructure/models/order.dart';
+import 'package:curfox/services/orderService.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;

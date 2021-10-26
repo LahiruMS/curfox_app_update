@@ -40,7 +40,6 @@ class _PickedupCardWidgetState extends State<PickedupCardWidget> {
         ],
       ),
       alignment: Alignment.center,
-      //transform: Matrix4.rotationZ(0.3),
       decoration: BoxDecoration(
         color:  Color(0xFF1E73BE),
         borderRadius: BorderRadius.all(Radius.circular(15)),

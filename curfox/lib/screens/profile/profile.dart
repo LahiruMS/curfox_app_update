@@ -1,10 +1,9 @@
 import 'dart:convert';
-
-import 'package:curfox/screens/homepage.dart';
-import 'package:curfox/screens/login.dart';
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/screens/login/login.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
 
 class Profile extends StatefulWidget {
   @override
@@ -21,20 +20,10 @@ class _ProfileState extends State<Profile> {
   }
 
   getProfileData() async {
-    final storage = new FlutterSecureStorage();
-    String? jdktoken = await storage.read(key: 'token');
-
-    String? userData = await storage.read(key: 'user');
-
+    String? userData = await CacheService.getUserData();
     setState(() {
       userDataMap = jsonDecode(userData!);
     });
-
-    print("wwdwdwdwdw");
-
-    print("feffeedf $jdktoken");
-
-    print("feeffew $userDataMap");
   }
 
   @override
@@ -48,10 +37,7 @@ class _ProfileState extends State<Profile> {
               color: Colors.black,
               size: 30,
             )),
-        title: new Center(
-            child: new Text('PROFILE',
-                style: TextStyle(color: Colors.black),
-                textAlign: TextAlign.center)),
+        title: new Center(child: new Text('PROFILE', style: TextStyle(color: Colors.black), textAlign: TextAlign.center)),
         backgroundColor: Colors.white,
         shape: ContinuousRectangleBorder(
           borderRadius: const BorderRadius.only(
@@ -64,8 +50,7 @@ class _ProfileState extends State<Profile> {
           Padding(
               padding: EdgeInsets.only(right: 30.0),
               child: IconButton(
-                onPressed: () =>
-                    Navigator.push(context, MaterialPageRoute(builder: (_) {
+                onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) {
                   return HomePage();
                 })),
                 icon: Icon(
@@ -118,24 +103,22 @@ class _ProfileState extends State<Profile> {
               "Name",
               "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} ",
             ),
-         
+
             dataView(
               "NIC",
               userDataMap['nic'] ?? '',
             ),
-            
+
             dataView("Mobile", "${userDataMap['phone'] ?? ''}"),
-         
-           
+
             SizedBox(
               height: 10,
             ),
             GestureDetector(
-              onTap: () =>
-                  Navigator.push(context, MaterialPageRoute(builder: (_) {
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) {
                 final storage = new FlutterSecureStorage();
                 storage.deleteAll();
-      
+
                 return Login();
               })),
               child: Row(
@@ -151,10 +134,7 @@ class _ProfileState extends State<Profile> {
                   ),
                   Text(
                     "Logout",
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800),
+                    style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w800),
                   ),
                 ],
               ),
@@ -170,15 +150,13 @@ class _ProfileState extends State<Profile> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          
-          width: MediaQuery.of(context).size.width/4,
-          height: MediaQuery.of(context).size.width/8,
+          width: MediaQuery.of(context).size.width / 4,
+          height: MediaQuery.of(context).size.width / 8,
           margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           padding: EdgeInsets.all(1),
           child: Text(
             title,
-            style: TextStyle(
-                color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800),
+            style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800),
           ),
           alignment: Alignment.center,
           //transform: Matrix4.rotationZ(0.3),

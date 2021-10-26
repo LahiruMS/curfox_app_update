@@ -1,8 +1,7 @@
 import 'dart:convert';
-
-import 'package:curfox/colors.dart';
-import 'package:curfox/screens/homepage.dart';
-import 'package:curfox/services/api_constants.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/services/apiConstants.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 

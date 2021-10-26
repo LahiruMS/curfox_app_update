@@ -1,7 +1,7 @@
 
 
 import 'package:curfox/screens/deliverydetails.dart';
-import 'package:curfox/screens/profile.dart';
+import 'package:curfox/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
 
 

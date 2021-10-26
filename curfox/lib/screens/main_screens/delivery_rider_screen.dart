@@ -1,5 +1,5 @@
-import 'package:curfox/screens/homepage.dart';
-import 'package:curfox/screens/profile.dart';
+import 'package:curfox/screens/homescreen/homePage.dart';
+import 'package:curfox/screens/profile/profile.dart';
 import 'package:curfox/screens/widgets/delivery_rider/tabs/all_delivery_tab.dart';
 import 'package:curfox/screens/widgets/delivery_rider/tabs/delivered_delivery_tab.dart';
 import 'package:curfox/screens/widgets/delivery_rider/tabs/pending_delivery_tab.dart';

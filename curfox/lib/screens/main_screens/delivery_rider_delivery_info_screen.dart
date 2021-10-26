@@ -1,4 +1,4 @@
-import 'package:curfox/models/order.dart';
+import 'package:curfox/Infrastructure/models/order.dart';
 import 'package:curfox/screens/return_screen.dart';
 import 'package:curfox/screens/widgets/deliveryform.dart';
 import 'package:flutter/material.dart';
