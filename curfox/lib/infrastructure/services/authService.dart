@@ -11,7 +11,7 @@ class AuthService {
       'password': password,
     };
     final response = await http.post(
-      Uri.parse(ApiConstants.login),
+      Uri.parse('${ApiConstants.baseUrl}${ApiConstants.loginPath}'),
       headers: {
         "Accept": "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
@@ -30,7 +30,31 @@ class AuthService {
       await CacheService.savePref('userPassword', password);
       return 'Success';
     } else if (response.statusCode == 401) {
-      return Constants.errorMessages['Invalid credentials'];
+      return 'Invalid credentials';
+    } else {
+      return Constants.errorMessages['CURFOX-ERROR-DEFAULT'];
+    }
+  }
+
+  static Future<String?> resetPassword(String oldPassword, String currentPassword, String confirmPassword) async {
+    Map data = {'old_password': oldPassword, 'password': currentPassword, 'password_confirmation': confirmPassword};
+    String? token = await CacheService.getJWTToken();
+    final response = await http.post(
+      Uri.parse('${ApiConstants.baseUrl}${ApiConstants.loginPath}'),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+        'Authorization': 'Bearer $token',
+      },
+      body: data,
+      encoding: Encoding.getByName("utf-8"),
+    );
+
+    if (response.statusCode == 200) {
+      await CacheService.savePref('userPassword', confirmPassword);
+      return 'Success';
+    } else if (response.statusCode == 401) {
+      return 'Unauthorized';
     } else {
       return Constants.errorMessages['CURFOX-ERROR-DEFAULT'];
     }

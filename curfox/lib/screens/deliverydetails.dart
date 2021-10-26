@@ -1,8 +1,7 @@
-
-
-import 'package:curfox/screens/homescreen/homePage.dart';
 import 'package:curfox/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
+
+import 'homePage/homePage.dart';
 
 
 class DeliveryDetails extends StatelessWidget {

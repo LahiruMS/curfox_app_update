@@ -1,12 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:curfox/Infrastructure/models/order.dart';
-import 'package:curfox/services/orderService.dart';
+import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:http/http.dart' as http;
+
 
 
 class MyTest extends StatefulWidget {
@@ -23,7 +20,7 @@ class _MyTestState extends State<MyTest> {
   @override
   void initState() {
     super.initState();
-    futureOrders = ApiService.fetchOrders();
+    futureOrders = OrderService.fetchOrders();
     
 
   }

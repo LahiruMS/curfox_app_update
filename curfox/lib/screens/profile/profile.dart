@@ -30,14 +30,27 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(
-              Icons.arrow_back,
-              color: Colors.black,
-              size: 30,
-            )),
-        title: new Center(child: new Text('PROFILE', style: TextStyle(color: Colors.black), textAlign: TextAlign.center)),
+        automaticallyImplyLeading: false,
+        title: Stack(
+          children: [
+            GestureDetector(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Icon(
+                Icons.arrow_back,
+                color: Colors.black,
+                size: 30,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 3, 0, 0),
+              child: Center(
+                child: Text('PROFILE', style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
+              ),
+            ),
+          ],
+        ),
         backgroundColor: Colors.white,
         shape: ContinuousRectangleBorder(
           borderRadius: const BorderRadius.only(
@@ -46,26 +59,12 @@ class _ProfileState extends State<Profile> {
           ),
         ),
         toolbarHeight: 90.0,
-        actions: <Widget>[
-          Padding(
-              padding: EdgeInsets.only(right: 30.0),
-              child: IconButton(
-                onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) {
-                  return HomePage();
-                })),
-                icon: Icon(
-                  Icons.home,
-                  size: 40,
-                  color: Colors.black,
-                ),
-              )),
-        ],
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
             SizedBox(
-              height: 23,
+              height: 50,
             ),
             Icon(
               Icons.account_circle_rounded,
@@ -105,11 +104,14 @@ class _ProfileState extends State<Profile> {
             ),
 
             dataView(
-              "NIC",
-              userDataMap['nic'] ?? '',
+              "Email",
+              userDataMap['email'] ?? '',
             ),
 
-            dataView("Mobile", "${userDataMap['phone'] ?? ''}"),
+            dataView(
+              "Warehouse",
+              "${userDataMap['phone'] ?? ''}",
+            ),
 
             SizedBox(
               height: 10,
@@ -150,7 +152,7 @@ class _ProfileState extends State<Profile> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          width: MediaQuery.of(context).size.width / 4,
+          width: MediaQuery.of(context).size.width / 3,
           height: MediaQuery.of(context).size.width / 8,
           margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           padding: EdgeInsets.all(1),

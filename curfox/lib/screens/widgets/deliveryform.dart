@@ -1,6 +1,5 @@
 import 'dart:typed_data';
-
-import 'package:curfox/screens/homescreen/homePage.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:signature/signature.dart';
 

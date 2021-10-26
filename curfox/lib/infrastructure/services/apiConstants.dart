@@ -1,8 +1,8 @@
 class ApiConstants {
-  static String baseUrl = "https://mng.dev-api.curfox.com/api";
+  static String baseUrl = "https://mng.dev-api.curfox.com";
   //login
-  static String login = "$baseUrl/staff/login";
+  static String loginPath = "/api/staff/login";
   //orders
-  static String orders = "$baseUrl/rider/order";
+  static String orderPath = "/api/rider/order";
 
 }

@@ -1,4 +1,5 @@
 class Order {
+  final String id;
   final String waybill_number;
   final String order_no;
   final int orderable_id;
@@ -10,7 +11,8 @@ class Order {
   final OrderCity city;
 
   Order(
-      {required this.waybill_number,
+      {required this.id,
+      required this.waybill_number,
       required this.order_no,
       required this.orderable_id,
       required this.orderable_type,
@@ -22,6 +24,7 @@ class Order {
 
   factory Order.fromJson(Map<String, dynamic> json) {
     return Order(
+        id: json['id'].toString(),
         waybill_number: json['waybill_number'],
         order_no: json['order_no'],
         orderable_id: json['orderable_id'],
@@ -55,7 +58,7 @@ class OrderStatus {
       // required this.is_branch_status,
       // required this.is_core_status,
       // required this.icon,
-       required this.color
+      required this.color
       // required this.created_at,
       // required this.updated_at
       });
@@ -69,7 +72,7 @@ class OrderStatus {
       // is_branch_status: json['is_branch_status'],
       // is_core_status: json['is_core_status'],
       // icon: json['icon'],
-       color: json['color'],
+      color: json['color'],
       // created_at: json['created_at'],
       // updated_at: json['updated_at'],
     );
@@ -80,7 +83,6 @@ class OrderCity {
   //final int id;
   final String name;
 //  final String name;
-
 
   OrderCity(
       {

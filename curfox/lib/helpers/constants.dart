@@ -1,5 +1,15 @@
+import 'package:flutter/material.dart';
+
 class Constants {
   static const orderKeys = {
+    'pickupPending': 'key_5',
+    'pickedUp': 'key_6',
+    'dispatched': 'key_7',
+    'deliveryPending': 'key_12',
+    'delivered': 'key_13',
+  };
+
+  static const orderKeyQueryParams = {
     'pickupPending': 'key_6',
     'pickedUp': 'key_7',
     'dispatched': 'key_8',
@@ -8,11 +18,11 @@ class Constants {
   };
 
   static const orderStatusRenderMap = {
-    'key_6': 'PENDING',
-    'key_7': 'PICKED UP',
-    'key_8': 'DISPATCHED',
-    'key_13': 'PENDING',
-    'key_14': 'DELIVERED',
+    'key_5': {'name': 'PENDING', 'color': Colors.grey},
+    'key_6': {'name': 'PICKED UP', 'color': Colors.blue},
+    'key_7': {'name': 'DISPATCHED', 'color': Colors.red},
+    'key_12': {'name': 'PENDING', 'color': Colors.grey},
+    'key_13': {'name': 'DELIVERED', 'color': Colors.red},
   };
 
   static final String pickupPending = "key_6";

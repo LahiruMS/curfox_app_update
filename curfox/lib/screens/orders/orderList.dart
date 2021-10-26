@@ -1,15 +1,12 @@
+import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/screens/orders/components/orderListTabContent.dart';
 import 'package:curfox/screens/profile/profile.dart';
-import 'package:curfox/screens/widgets/pickup_rider/tabs/dispatch_tab.dart';
-import 'package:curfox/screens/widgets/pickup_rider/tabs/pending_tab.dart';
-import 'package:curfox/screens/widgets/pickup_rider/tabs/pickedup_tab.dart';
-import 'package:curfox/screens/widgets/pickup_rider/tabs/pickup_rider_all_tab.dart';
 import 'package:flutter/material.dart';
 
 class OrderList extends StatefulWidget {
   const OrderList({Key? key, required this.orderType}) : super(key: key);
   final String orderType;
-
 
   @override
   _OrderListState createState() => _OrderListState();
@@ -18,6 +15,32 @@ class OrderList extends StatefulWidget {
 class _OrderListState extends State<OrderList> {
   var currentSelectedValue;
   static const dates = ["Today", "Tomorrow", "Yesterday"];
+  static List<dynamic> tabs = [];
+
+  @override
+  void initState() {
+    super.initState();
+    initializeTabs();
+  }
+
+  void initializeTabs() {
+    if (widget.orderType == 'Pickup') {
+      tabs = [
+        {'name': 'PENDING', 'key': Constants.orderKeyQueryParams['pickupPending']},
+        {'name': 'PICKED UP', 'key': Constants.orderKeyQueryParams['pickedUp']},
+        {'name': 'DISPATCHED', 'key': Constants.orderKeyQueryParams['dispatched']},
+        {'name': 'ALL', 'key': 'All'},
+      ];
+    } else {
+      tabs = [
+        {'name': 'PENDING', 'key': Constants.orderKeyQueryParams['deliveryPending']},
+        {'name': 'DELIVERED', 'key': Constants.orderKeyQueryParams['delivered']},
+        {'name': 'RETURNED', 'key': Constants.orderKeyQueryParams['delivered']},
+        {'name': 'ALL', 'key': 'All'},
+      ];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -36,26 +59,12 @@ class _OrderListState extends State<OrderList> {
             padding: const EdgeInsets.all(18.0),
             child: Text("PICKUP RIDER"),
           ),
-          leading: GestureDetector(
-            onTap: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (_) => Profile()));
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(18.0),
-              child: Icon(
-                Icons.account_circle_rounded,
-                size: 45,
-              ),
-            ),
-          ),
           actions: <Widget>[
             Padding(
                 padding: EdgeInsets.only(right: 5.0),
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.push(
-                        context, MaterialPageRoute(builder: (_) => HomePage()));
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
                   },
                   child: Padding(
                     padding: const EdgeInsets.all(18.0),
@@ -76,12 +85,8 @@ class _OrderListState extends State<OrderList> {
               SizedBox(height: 20),
 
               Padding(
-                padding:
-                const EdgeInsets.symmetric(vertical: 8.0, horizontal: 60),
+                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 60),
                 child: Container(
-                  //  padding: EdgeInsets.only(left: 65),
-                  //alignment: Alignment.centerRight,
-                  //   alignment: AlignmentDirectional.centerStart,
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
@@ -93,10 +98,6 @@ class _OrderListState extends State<OrderList> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
                   ),
-                  //width:30,
-                  // margin: EdgeInsets.only(left: 110, right: 110),
-
-                  // padding: EdgeInsets.symmetric(horizontal: 20),
                   child: FormField<String>(
                     builder: (FormFieldState<String> state) {
                       return DropdownButtonHideUnderline(
@@ -150,16 +151,9 @@ class _OrderListState extends State<OrderList> {
                           padding: EdgeInsets.only(
                             top: 70,
                           ),
-                          //width: 327,
                           height: 560,
-
                           child: TabBarView(
-                            children: [
-                              PendingTab(),
-                              PickedUpTab(),
-                              DispatchedTab(),
-                              PickedUpRiderAllTab()
-                            ],
+                            children: tabs.map((tab) => OrderListTabContent(orderStatusKey: tab['key'])).toList(),
                           ),
                         ),
                       ],
@@ -186,26 +180,12 @@ class _OrderListState extends State<OrderList> {
                             unselectedLabelColor: Colors.black,
                             labelStyle: TextStyle(
                               fontSize: 10.5,
-                              //fontWeight: FontWeight.w700,
                             ),
                             indicator: BoxDecoration(
                               borderRadius: BorderRadius.circular(15),
                               color: Colors.blue,
                             ),
-                            tabs: [
-                              Tab(
-                                text: 'PENDING',
-                              ),
-                              Tab(
-                                text: 'PICKED UP',
-                              ),
-                              Tab(
-                                text: 'DISPATCHED',
-                              ),
-                              Tab(
-                                text: 'ALL',
-                              )
-                            ]),
+                            tabs: tabs.map((tab) => Tab(text: tab['name'])).toList()),
                       ),
                     ),
                   ],

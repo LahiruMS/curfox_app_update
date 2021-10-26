@@ -1,6 +1,6 @@
-
-import 'package:curfox/screens/homescreen/homePage.dart';
 import 'package:flutter/material.dart';
+
+import 'homePage/homePage.dart';
 
 
 
