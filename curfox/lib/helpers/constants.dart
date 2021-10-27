@@ -7,14 +7,16 @@ class Constants {
     'dispatched': 'key_7',
     'deliveryPending': 'key_12',
     'delivered': 'key_13',
+    'partiallyDelivered': 'key_14',
   };
 
   static const orderKeyQueryParams = {
-    'pickupPending': 'key_6',
-    'pickedUp': 'key_7',
-    'dispatched': 'key_8',
-    'deliveryPending': 'key_13',
-    'delivered': 'key_14',
+    'pickupPending': 'key_5',
+    'pickedUp': 'key_6',
+    'dispatched': 'key_7',
+    'deliveryPending': 'key_12',
+    'delivered': 'key_13',
+    'partiallyDelivered': 'key_14',
   };
 
   static const orderStatusRenderMap = {

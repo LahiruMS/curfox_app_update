@@ -6,11 +6,23 @@ import 'package:curfox/infrastructure/services/apiConstants.dart';
 import 'package:http/http.dart' as http;
 
 class OrderService {
-  static Future<List<Order>> fetchOrders({String key = 'All'}) async {
+  static Future<List<Order>> fetchOrders({String key = 'All', String day = "Today"}) async {
     try {
       String? token = await CacheService.getJWTToken();
+      Map<String, dynamic> queryParameters = {};
+      if (key != "All") {
+        queryParameters['filter[status]'] = key;
+      }
+      if (day == 'Today') {
+        String today = DateTime.now().toString().substring(0, 10);
+        queryParameters['filter[orders.created_at]'] = '$today to $today';
+      } else {
+        String yesterday = DateTime.now().subtract(Duration(days: 1)).toString().substring(0, 10);
+        queryParameters['filter[orders.created_at]'] = '$yesterday to $yesterday';
+      }
+      var uri = Uri.https(ApiConstants.baseUrl.replaceAll('https://', ''), ApiConstants.orderPath, queryParameters);
       final response = await http.get(
-        Uri.parse('${ApiConstants.baseUrl}${ApiConstants.orderPath}${key != 'All' ? '/operation?status_key=$key' : ''}'),
+        uri,
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
@@ -36,12 +48,8 @@ class OrderService {
   static Future<Order> fetchOrderByID(String orderID) async {
     try {
       String? token = await CacheService.getJWTToken();
-      var queryParameters = {
-        'order_id': orderID,
-      };
-      var uri = Uri.https(ApiConstants.baseUrl.replaceAll('https://', ''), ApiConstants.orderPath, queryParameters);
       final response = await http.get(
-        uri,
+        Uri.parse('${ApiConstants.baseUrl}${ApiConstants.orderPath}/$orderID'),
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
@@ -50,9 +58,9 @@ class OrderService {
       );
       Map<String, dynamic> responseJson = json.decode(response.body);
       if (response.statusCode == 200) {
-        List jsonResponseData = responseJson["data"];
-        List<Order> orders = jsonResponseData.map((data) => Order.fromJson(data)).toList();
-        return orders.first;
+        final jsonResponseData = responseJson["data"];
+        Order order = Order.fromJson(jsonResponseData);
+        return order;
       } else {
         print(response.statusCode);
         throw new Exception(responseJson['message']);

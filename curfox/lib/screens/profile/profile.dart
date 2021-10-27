@@ -117,12 +117,10 @@ class _ProfileState extends State<Profile> {
               height: 10,
             ),
             GestureDetector(
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) {
-                final storage = new FlutterSecureStorage();
-                storage.deleteAll();
-
-                return Login();
-              })),
+              onTap: () async {
+                await CacheService.clearPref();
+                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Login()));
+              },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

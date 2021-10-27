@@ -28,3 +28,18 @@ Future showCoolAlertComingSoon(BuildContext context) async {
     type: CoolAlertType.custom,
   );
 }
+
+Future showConfirmDialog(BuildContext context, Function onConfirm) async {
+  await CoolAlert.show(
+    context: context,
+    text: "Are You Sure?",
+    title: "",
+    backgroundColor: Colors.transparent,
+    lottieAsset: "assets/animations/question.json",
+    iconHeight: 120,
+    loopAnimation: true,
+    type: CoolAlertType.custom,
+    onConfirmBtnTap: onConfirm(),
+    onCancelBtnTap: () => Navigator.of(context).pop(),
+  );
+}

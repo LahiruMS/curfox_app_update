@@ -1,14 +1,13 @@
 import 'package:curfox/Infrastructure/models/order.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
-import 'package:curfox/screens/delivery_detailed_screen.dart';
 import 'package:curfox/screens/orders/orderList.dart';
 import 'package:curfox/screens/profile/profile.dart';
-import 'package:curfox/screens/homePage/components/cod_detailed_dashboard.dart';
+import 'package:curfox/screens/homePage/components/codDashboard.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
-import 'package:curfox/screens/widgets/pending_card.dart';
-import 'package:curfox/screens/homePage/components/pickedup_cards.dart';
-import 'package:curfox/screens/homePage/components/total_earning_widget.dart';
+import 'package:curfox/screens/homePage/components/pendingCard.dart';
+import 'package:curfox/screens/homePage/components/pickedUpCards.dart';
+import 'package:curfox/screens/homePage/components/totalEarning.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -48,117 +47,128 @@ class _HomePageState extends State<HomePage> {
     };
   }
 
+  Future<bool> _onBackPressed() async {
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: _scaffoldKey,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Stack(
-          children: [
-            GestureDetector(
-              onTap: () {
-                _scaffoldKey.currentState!.openDrawer();
-              },
-              child: Icon(
-                Icons.account_circle_rounded,
-                size: 40,
+    return WillPopScope(
+      onWillPop: _onBackPressed,
+      child: Scaffold(
+        key: _scaffoldKey,
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: Stack(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  _scaffoldKey.currentState!.openDrawer();
+                },
+                child: Icon(
+                  Icons.account_circle_rounded,
+                  size: 40,
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-              child: Center(
-                child: Text('HOME', textAlign: TextAlign.center),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                child: Center(
+                  child: Text('HOME', textAlign: TextAlign.center),
+                ),
               ),
-            ),
-          ],
-        ),
-        backgroundColor: Color(0xFF1E73BE),
-        shape: ContinuousRectangleBorder(
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(50.0),
-            bottomRight: Radius.circular(50.0),
+            ],
           ),
+          backgroundColor: Color(0xFF1E73BE),
+          shape: ContinuousRectangleBorder(
+            borderRadius: const BorderRadius.only(
+              bottomLeft: Radius.circular(50.0),
+              bottomRight: Radius.circular(50.0),
+            ),
+          ),
+          toolbarHeight: 90.0,
         ),
-        toolbarHeight: 90.0,
-      ),
-      drawer: Profile(),
-      body: FutureBuilder<List<Order>>(
-        future: futureOrders,
-        builder: (context, snapshot) {
-          try {
-            if (snapshot.hasData) {
-              dynamic orderStats = fetchOrderStats(snapshot.data);
-              return ListView(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) {
-                            return OrderList(orderType: 'Pickup');
-                          }));
-                        },
-                        child: PendingCardWidget(
-                          title: "Pending Pickup",
-                          amount: orderStats['toPickup'].toString(),
-                          types: "ORDERS",
+        drawer: Profile(),
+        body: FutureBuilder<List<Order>>(
+          future: futureOrders,
+          builder: (context, snapshot) {
+            try {
+              if (snapshot.hasData) {
+                dynamic orderStats = fetchOrderStats(snapshot.data);
+                return ListView(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList(orderType: 'Pickup')));
+                          },
+                          child: PendingCardWidget(
+                            title: "Pending Pickup",
+                            amount: orderStats['toPickup'].toString(),
+                            types: "ORDERS",
+                          ),
                         ),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) {
-                            return OrderList(orderType: 'Delivery');
-                          }));
-                        },
-                        child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
-                      ),
-                    ],
-                  ),
-                  TotalEarningCardWidget(
-                    title: "Total Earning",
-                    amount: "5432.56",
-                    currency: "LKR",
-                  ),
-                  CodDetailedDashboardWidget(depositTitle: "Total COD to be deposited", depositAmount: "240.00", handTitle: "Total COD in Hand", handAmount: "240.00"),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (_) {
-                            return DeliveryDetailedScreen();
-                          }));
-                        },
-                        child: PickedupCardWidget(
-                          title: "Total Pickedup",
-                          amount: orderStats['pickedUp'].toString(),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList(orderType: 'Delivery')));
+                          },
+                          child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
                         ),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (_) {
-                            return DeliveryDetailedScreen();
-                          }));
-                        },
-                        child: PickedupCardWidget(
-                          title: "Total Delivered",
-                          amount: orderStats['delivered'].toString(),
+                      ],
+                    ),
+                    TotalEarningCardWidget(
+                      title: "Total Earning",
+                      amount: "5432.56",
+                      currency: "LKR",
+                    ),
+                    CodDetailedDashboardWidget(depositTitle: "Total COD to be deposited", depositAmount: "240.00", handTitle: "Total COD in Hand", handAmount: "240.00"),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => OrderList(
+                                          orderType: 'Pickup',
+                                          selectedTab: 3,
+                                        )));
+                          },
+                          child: PickedupCardWidget(
+                            title: "Total Picked Up",
+                            amount: orderStats['pickedUp'].toString(),
+                          ),
                         ),
-                      )
-                    ],
-                  )
-                ],
-              );
-            } else {
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => OrderList(
+                                          orderType: 'Delivery',
+                                          selectedTab: 3,
+                                        )));
+                          },
+                          child: PickedupCardWidget(
+                            title: "Total Delivered",
+                            amount: orderStats['delivered'].toString(),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                );
+              } else {
+                return LoadingIndicator();
+              }
+            } catch (e) {
+              print(e);
               return LoadingIndicator();
             }
-          } catch (e) {
-            print(e);
-            return LoadingIndicator();
-          }
-        },
+          },
+        ),
       ),
     );
   }

@@ -7,6 +7,11 @@ class CacheService {
     await storage.write(key: key, value: data, iOptions: options);
   }
 
+  static clearPref() {
+    final storage = new FlutterSecureStorage();
+    storage.deleteAll();
+  }
+
   static Future<String?> getJWTToken() async {
     final storage = new FlutterSecureStorage();
     return await storage.read(key: 'token');

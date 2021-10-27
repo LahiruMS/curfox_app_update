@@ -1,3 +1,4 @@
+import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 
 class OrderDetailLayout extends StatefulWidget {
@@ -13,7 +14,43 @@ class _OrderDetailLayoutState extends State<OrderDetailLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Delivery Details"),
+        backgroundColor: Color(0xFF1E73BE),
+        shape: ContinuousRectangleBorder(
+          borderRadius: const BorderRadius.only(
+            bottomLeft: Radius.circular(60.0),
+            bottomRight: Radius.circular(60.0),
+          ),
+        ),
+        toolbarHeight: 90.0,
+        title: Stack(
+          children: [
+            Positioned.fill(
+              child: Align(
+                alignment: Alignment.center,
+                child: Text("PICKUP RIDER"),
+              ),
+            ),
+            Row(
+              children: [
+                Spacer(),
+                Padding(
+                    padding: EdgeInsets.only(right: 5.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(18.0),
+                        child: Icon(
+                          Icons.home,
+                          size: 35,
+                        ),
+                      ),
+                    )),
+              ],
+            )
+          ],
+        ),
       ),
       body: ListView(
         children: [
