@@ -75,7 +75,6 @@ class _OrderDetailState extends State<OrderDetail> {
         builder: (BuildContext context, AsyncSnapshot<Order> snapshot) {
           if (snapshot.hasData) {
             String key = snapshot.data!.status.key;
-            key = "key_14";
             return OrderDetailLayout(
               imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
               child: Container(
