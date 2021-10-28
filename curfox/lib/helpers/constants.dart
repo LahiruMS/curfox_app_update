@@ -1,43 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:curfox/helpers/colors.dart';
 
 class Constants {
-  static const orderKeys = {
+  static final orderKeys = {
     'pickupPending': 'key_5',
     'pickedUp': 'key_6',
-    'dispatched': 'key_7',
+    'delivered-pickup': 'key_7',
+    'dispatched': 'key_8',
     'deliveryPending': 'key_12',
     'delivered': 'key_13',
     'partiallyDelivered': 'key_14',
+    'returned': 'key_15',
   };
 
-  static const orderKeyQueryParams = {
-    'pickupPending': 'key_5',
-    'pickedUp': 'key_6',
-    'dispatched': 'key_7',
-    'deliveryPending': 'key_12',
-    'delivered': 'key_13',
-    'partiallyDelivered': 'key_14',
+  static final orderStatusRenderMap = {
+    'key_5': {'name': 'PENDING', 'color': AppColors.gray['dark']},
+    'key_6': {'name': 'PICKED UP', 'color': AppColors.primary},
+    'key_7': {'name': 'DELIVERED', 'color': AppColors.primary},
+    'key_8': {'name': 'DISPATCHED', 'color': AppColors.red['light']},
+    'key_12': {'name': 'PENDING', 'color': AppColors.gray['dark']},
+    'key_13': {'name': 'DELIVERED', 'color': AppColors.primary},
+    'key_14': {'name': 'PARTIAL', 'color': AppColors.orange['light']},
+    'key_15': {'name': 'RETURNED', 'color': AppColors.red['light']},
   };
 
-  static const orderStatusRenderMap = {
-    'key_5': {'name': 'PENDING', 'color': Colors.grey},
-    'key_6': {'name': 'PICKED UP', 'color': Colors.blue},
-    'key_7': {'name': 'DISPATCHED', 'color': Colors.red},
-    'key_12': {'name': 'PENDING', 'color': Colors.grey},
-    'key_13': {'name': 'DELIVERED', 'color': Colors.red},
-  };
-
-  static final String pickupPending = "key_6";
-  static final String riderPickedUp = "Key_6";
-  static final String riderDispatched = "Key_8";
-
-  //DELIVER
-  static final String deliveryPending = "key_12";
-  static final String deliveryDelivered = "key_13";
-  static final String deliveryPartialDelivered = "key_14";
-  static final String deliveryReturned = "key_15"; // Return to destination ware house.
-
-  static final String pickedUpRiderDelivered = "key_7";
-
-  static const errorMessages = {'CURFOX-ERROR-DEFAULT': 'Something went wrong, Please try again!'};
+  static final errorMessages = {'CURFOX-ERROR-DEFAULT': 'Something went wrong, Please try again!'};
 }

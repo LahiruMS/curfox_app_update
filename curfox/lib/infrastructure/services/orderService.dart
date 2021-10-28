@@ -1,7 +1,6 @@
 import 'dart:convert';
-import 'package:curfox/Infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/helpers/cacheService.dart';
-import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/services/apiConstants.dart';
 import 'package:http/http.dart' as http;
 
@@ -15,10 +14,10 @@ class OrderService {
       }
       if (day == 'Today') {
         String today = DateTime.now().toString().substring(0, 10);
-        queryParameters['filter[orders.created_at]'] = '$today to $today';
+        queryParameters['filter[status_date]'] = '$today to $today';
       } else {
         String yesterday = DateTime.now().subtract(Duration(days: 1)).toString().substring(0, 10);
-        queryParameters['filter[orders.created_at]'] = '$yesterday to $yesterday';
+        queryParameters['filter[status_date]'] = '$yesterday to $yesterday';
       }
       var uri = Uri.https(ApiConstants.baseUrl.replaceAll('https://', ''), ApiConstants.orderPath, queryParameters);
       final response = await http.get(

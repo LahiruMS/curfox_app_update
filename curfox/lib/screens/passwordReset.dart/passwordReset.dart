@@ -26,6 +26,7 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
 
   @override
   void initState() {
+    super.initState();
     _passwordVisibleOld = false;
     _passwordVisible = false;
     _passwordVisibleConfirm = false;
@@ -90,7 +91,6 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
                       hintText: 'Enter correct password'),
                 ),
               ),
-
               //password
               Padding(
                 padding: const EdgeInsets.only(left: 50.0, right: 50.0, top: 30, bottom: 0),

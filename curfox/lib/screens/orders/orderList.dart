@@ -1,42 +1,45 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/screens/orders/components/orderAppBar.dart';
 import 'package:curfox/screens/orders/components/orderListTabContent.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
 class OrderList extends StatefulWidget {
-  const OrderList({Key? key, required this.orderType, this.selectedTab = 0}) : super(key: key);
-  final String orderType;
+  const OrderList({Key? key, this.selectedTab = 0}) : super(key: key);
   final int selectedTab;
 
   @override
   _OrderListState createState() => _OrderListState();
 }
 
-class _OrderListState extends State<OrderList> {
-  var selectedDay = "Today";
+class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
   static List<dynamic> tabs = [];
+  late TabController _tabController;
 
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(vsync: this, initialIndex: widget.selectedTab, length: 4);
     initializeTabs();
   }
 
   void initializeTabs() {
-    if (widget.orderType == 'Pickup') {
+    if (StateHelpers.selectedOrderType == 'Pickup') {
       tabs = [
-        {'name': 'PENDING', 'key': Constants.orderKeyQueryParams['pickupPending']},
-        {'name': 'PICKED UP', 'key': Constants.orderKeyQueryParams['pickedUp']},
-        {'name': 'DISPATCHED', 'key': Constants.orderKeyQueryParams['dispatched']},
+        {'name': 'PENDING', 'key': Constants.orderKeys['pickupPending']},
+        {'name': 'PICKED UP', 'key': Constants.orderKeys['pickedUp']},
+        {'name': 'DISPATCHED', 'key': Constants.orderKeys['dispatched']},
         {'name': 'ALL', 'key': 'All'},
       ];
     } else {
       tabs = [
-        {'name': 'PENDING', 'key': Constants.orderKeyQueryParams['deliveryPending']},
-        {'name': 'DELIVERED', 'key': Constants.orderKeyQueryParams['delivered']},
-        {'name': 'RETURNED', 'key': Constants.orderKeyQueryParams['delivered']},
+        {'name': 'PENDING', 'key': Constants.orderKeys['deliveryPending']},
+        {'name': 'DELIVERED', 'key': Constants.orderKeys['delivered']},
+        {'name': 'RETURNED', 'key': Constants.orderKeys['returned']},
         {'name': 'ALL', 'key': 'All'},
       ];
     }
@@ -54,141 +57,135 @@ class _OrderListState extends State<OrderList> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _onBackPressed,
-      child: DefaultTabController(
-        length: 4,
-        child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Color(0xFF1E73BE),
-            shape: ContinuousRectangleBorder(
-              borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(60.0),
-                bottomRight: Radius.circular(60.0),
-              ),
-            ),
-            toolbarHeight: 90.0,
-            title: Padding(
-              padding: const EdgeInsets.all(18.0),
-              child: Text("PICKUP RIDER"),
-            ),
-            actions: <Widget>[
-              Padding(
-                  padding: EdgeInsets.only(right: 5.0),
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(18.0),
-                      child: Icon(
-                        Icons.home,
-                        size: 35,
-                      ),
-                    ),
-                  )),
-            ],
-          ),
-          body: Container(
-            color: Colors.white,
-            child: Column(
-              children: [
-                Container(
-                  height: 200,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 60),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.7),
-                                blurRadius: 7,
-                                offset: Offset(2, 2),
-                              ),
-                            ],
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                          child: FormField<String>(
-                            builder: (FormFieldState<String> state) {
-                              return DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  hint: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text(
-                                      "Today",
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                  value: selectedDay,
-                                  onChanged: (newValue) {
-                                    setState(() {
-                                      selectedDay = newValue!;
-                                    });
-                                  },
-                                  items: ["Today", "Yesterday"].map((String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Container(
-                                          width: 145,
-                                          alignment: Alignment.center,
-                                          child: Text(
-                                            value,
-                                            textAlign: TextAlign.center,
-                                          )),
-                                    );
-                                  }).toList(),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 30,
-                      ),
-                      Container(
-                        height: 40,
-                        width: MediaQuery.of(context).size.width * 0.95,
+      child: Scaffold(
+        appBar: OrderAppBar(),
+        body: Container(
+          color: Colors.white,
+          child: Column(
+            children: [
+              Container(
+                height: 200,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 60),
+                      child: Container(
+                        width: 200,
                         decoration: BoxDecoration(
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.7),
-                              blurRadius: 5,
-                              offset: Offset(2, 2),
+                              color: Colors.grey.withOpacity(0.3),
+                              blurRadius: 8,
+                              offset: Offset(0, 2),
                             ),
                           ],
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(7),
                         ),
-                        child: TabBar(
-                            unselectedLabelColor: Colors.black,
-                            labelStyle: TextStyle(
-                              fontSize: 10.5,
-                            ),
-                            indicator: BoxDecoration(
-                              borderRadius: BorderRadius.circular(7),
-                              color: Colors.blue,
-                            ),
-                            tabs: tabs.map((tab) => Tab(text: tab['name'])).toList()),
+                        child: FormField<String>(
+                          builder: (FormFieldState<String> state) {
+                            return InputDecorator(
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: Color(0xFFfdfdff),
+                                contentPadding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+                                errorStyle: TextStyle(color: Colors.redAccent, fontSize: 16.0),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(7),
+                                  borderSide: BorderSide(
+                                    color: Colors.transparent,
+                                    width: 0,
+                                  ),
+                                ),
+                              ),
+                              child: DropdownButtonHideUnderline(
+                                child: DropdownButton<String>(
+                                  value: StateHelpers.selectedDay,
+                                  isDense: true,
+                                  onChanged: (newValue) {
+                                    setState(() {
+                                      StateHelpers.selectedDay = newValue!;
+                                    });
+                                  },
+                                  items: <String>['Today', 'Yesterday'].map<DropdownMenuItem<String>>((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Center(
+                                        child: Text(
+                                          value,
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                            color: Colors.black.withOpacity(0.75),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                    SizedBox(
+                      height: 30,
+                    ),
+                    Container(
+                      height: 40,
+                      width: MediaQuery.of(context).size.width,
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.3),
+                            blurRadius: 8,
+                            offset: Offset(0, 2),
+                          ),
+                        ],
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(0),
+                      ),
+                      child: TabBar(
+                          controller: _tabController,
+                          isScrollable: true,
+                          unselectedLabelColor: Colors.black,
+                          indicator: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            color: AppColors.primary,
+                          ),
+                          indicatorPadding: EdgeInsets.zero,
+                          labelPadding: EdgeInsets.zero,
+                          tabs: tabs
+                              .map(
+                                (tab) => Tab(
+                                  child: Container(
+                                    width: MediaQuery.of(context).size.width * 0.25,
+                                    child: Text(
+                                      tab['name'],
+                                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                              )
+                              .toList()),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: TabBarView(
-                    children: tabs
-                        .map((tab) => OrderListTabContent(
-                              orderStatusKey: tab['key'],
-                              day: selectedDay,
-                              orderType: widget.orderType,
-                            ))
-                        .toList(),
-                  ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: tabs
+                      .map((tab) => OrderListTabContent(
+                            orderStatusKey: tab['key'],
+                          ))
+                      .toList(),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

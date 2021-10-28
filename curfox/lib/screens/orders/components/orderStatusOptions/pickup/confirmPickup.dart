@@ -14,10 +14,7 @@ class ConfirmPickup extends StatelessWidget {
             "PENDING",
             style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w900),
           ),
-          SizedBox(
-            height: 10,
-          ),
-          RoundedButton(text: 'CONFIRM PICKUP', buttonColor: AppColors.blue['light']!, onPressed: () {})
+          RoundedButton(text: 'CONFIRM PICKUP', buttonColor: AppColors.primary, onPressed: () {})
         ],
       ),
     );

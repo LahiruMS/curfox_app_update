@@ -1,9 +1,8 @@
 import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
-import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/login/login.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class Profile extends StatefulWidget {
   @override
@@ -31,27 +30,35 @@ class _ProfileState extends State<Profile> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Stack(
+        title:
+
+        Stack(
           children: [
-            GestureDetector(
-              onTap: () {
-                Navigator.of(context).pop();
-              },
-              child: Icon(
-                Icons.arrow_back,
-                color: Colors.black,
-                size: 30,
+            Positioned.fill(
+              child: Align(
+                alignment: Alignment.center,
+                child: Text("PROFILE"),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(0, 3, 0, 0),
-              child: Center(
-                child: Text('PROFILE', style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
-              ),
-            ),
+            Row(
+              children: [
+
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Icon(
+                    Icons.arrow_back,
+                    color: Colors.white,
+                    size: 30,
+                  ),
+                ),
+                Spacer(),
+              ],
+            )
           ],
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.primary,
         shape: ContinuousRectangleBorder(
           borderRadius: const BorderRadius.only(
             bottomLeft: Radius.circular(50.0),
@@ -68,7 +75,7 @@ class _ProfileState extends State<Profile> {
             ),
             Icon(
               Icons.account_circle_rounded,
-              size: 80,
+              size: MediaQuery.of(context).size.width*0.3,
               color: Colors.black87,
             ),
             //name profile
@@ -76,9 +83,10 @@ class _ProfileState extends State<Profile> {
               userDataMap['first_name'] ?? '',
               style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
             ),
+            SizedBox(height: 10,),
             Container(
-              width: 100,
-              height: 10,
+              width: MediaQuery.of(context).size.width*0.4,
+              height: 13,
               margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
               padding: EdgeInsets.all(30),
               alignment: Alignment.center,
@@ -90,7 +98,7 @@ class _ProfileState extends State<Profile> {
                     color: Colors.grey.withOpacity(0.2),
                     spreadRadius: 5,
                     blurRadius: 7,
-                    offset: Offset(0, 3), // changes position of shadow
+                    offset: Offset(0, 3),
                   ),
                 ],
               ),
@@ -114,7 +122,7 @@ class _ProfileState extends State<Profile> {
             ),
 
             SizedBox(
-              height: 10,
+              height: 40,
             ),
             GestureDetector(
               onTap: () async {
@@ -150,25 +158,23 @@ class _ProfileState extends State<Profile> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          width: MediaQuery.of(context).size.width / 3,
+          width: MediaQuery.of(context).size.width / 2.7,
           height: MediaQuery.of(context).size.width / 8,
           margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           padding: EdgeInsets.all(1),
           child: Text(
             title,
-            style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800),
+            style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
           ),
           alignment: Alignment.center,
-          //transform: Matrix4.rotationZ(0.3),
           decoration: BoxDecoration(
-            color: Color(0xFF1E73BE),
+            color: AppColors.primary,
             borderRadius: BorderRadius.all(Radius.circular(130)),
             boxShadow: [
               BoxShadow(
                 color: Colors.grey.withOpacity(0.5),
-                spreadRadius: 3,
-                blurRadius: 7,
-                offset: Offset(0, 2), // changes position of shadow
+                blurRadius: 8,
+                offset: Offset(0, 2),
               ),
             ],
           ),
@@ -178,7 +184,7 @@ class _ProfileState extends State<Profile> {
           margin: EdgeInsets.only(bottom: 10),
           child: Text(
             value,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
           ),
         ),
       ],

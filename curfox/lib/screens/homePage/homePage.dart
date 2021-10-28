@@ -1,4 +1,6 @@
-import 'package:curfox/Infrastructure/models/order.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/orderList.dart';
@@ -17,13 +19,20 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
+  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   late Future<List<Order>> futureOrders;
-  late int totalpickups;
+  late int totalPickups;
 
   @override
   void initState() {
     super.initState();
+    _refresh();
+  }
+
+  Future<Null> _refresh() async {
     futureOrders = OrderService.fetchOrders();
+    setState(() {});
+    return null;
   }
 
   dynamic fetchOrderStats(List<Order>? orderList) {
@@ -35,7 +44,7 @@ class _HomePageState extends State<HomePage> {
         toDeliver++;
       } else if (order.status.key == Constants.orderKeys['pickedUp']) {
         pickedUp++;
-      } else if (order.status.key == Constants.orderKeys['delivered']) {
+      } else if (order.status.key == Constants.orderKeys['delivered'] || order.status.key == Constants.orderKeys['delivered-pickup']) {
         delivered++;
       }
     });
@@ -45,6 +54,11 @@ class _HomePageState extends State<HomePage> {
       "pickedUp": pickedUp,
       "delivered": delivered,
     };
+  }
+
+  void initializeHelperStates(String orderType) {
+    StateHelpers.selectedOrderType = orderType;
+    StateHelpers.selectedDay = 'Today';
   }
 
   Future<bool> _onBackPressed() async {
@@ -61,24 +75,29 @@ class _HomePageState extends State<HomePage> {
           automaticallyImplyLeading: false,
           title: Stack(
             children: [
-              GestureDetector(
-                onTap: () {
-                  _scaffoldKey.currentState!.openDrawer();
-                },
-                child: Icon(
-                  Icons.account_circle_rounded,
-                  size: 40,
+              Positioned.fill(
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Text("HOME"),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-                child: Center(
-                  child: Text('HOME', textAlign: TextAlign.center),
-                ),
-              ),
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      _scaffoldKey.currentState!.openDrawer();
+                    },
+                    child: Icon(
+                      Icons.account_circle_rounded,
+                      size: 40,
+                    ),
+                  ),
+                  Spacer(),
+                ],
+              )
             ],
           ),
-          backgroundColor: Color(0xFF1E73BE),
+          backgroundColor: AppColors.primary,
           shape: ContinuousRectangleBorder(
             borderRadius: const BorderRadius.only(
               bottomLeft: Radius.circular(50.0),
@@ -88,86 +107,93 @@ class _HomePageState extends State<HomePage> {
           toolbarHeight: 90.0,
         ),
         drawer: Profile(),
-        body: FutureBuilder<List<Order>>(
-          future: futureOrders,
-          builder: (context, snapshot) {
-            try {
-              if (snapshot.hasData) {
-                dynamic orderStats = fetchOrderStats(snapshot.data);
-                return ListView(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList(orderType: 'Pickup')));
-                          },
-                          child: PendingCardWidget(
-                            title: "Pending Pickup",
-                            amount: orderStats['toPickup'].toString(),
-                            types: "ORDERS",
+        body: RefreshIndicator(
+          key: _refreshIndicatorKey,
+          onRefresh: _refresh,
+          color: AppColors.primary,
+          child: FutureBuilder<List<Order>>(
+            future: futureOrders,
+            builder: (context, snapshot) {
+              try {
+                if (snapshot.hasData) {
+                  dynamic orderStats = fetchOrderStats(snapshot.data);
+                  return ListView(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              initializeHelperStates('Pickup');
+                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                            },
+                            child: PendingCardWidget(
+                              title: "Pending Pickup",
+                              amount: orderStats['toPickup'].toString(),
+                              types: "ORDERS",
+                            ),
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList(orderType: 'Delivery')));
-                          },
-                          child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
-                        ),
-                      ],
-                    ),
-                    TotalEarningCardWidget(
-                      title: "Total Earning",
-                      amount: "5432.56",
-                      currency: "LKR",
-                    ),
-                    CodDetailedDashboardWidget(depositTitle: "Total COD to be deposited", depositAmount: "240.00", handTitle: "Total COD in Hand", handAmount: "240.00"),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => OrderList(
-                                          orderType: 'Pickup',
-                                          selectedTab: 3,
-                                        )));
-                          },
-                          child: PickedupCardWidget(
-                            title: "Total Picked Up",
-                            amount: orderStats['pickedUp'].toString(),
+                          GestureDetector(
+                            onTap: () {
+                              initializeHelperStates('Delivery');
+                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                            },
+                            child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => OrderList(
-                                          orderType: 'Delivery',
-                                          selectedTab: 3,
-                                        )));
-                          },
-                          child: PickedupCardWidget(
-                            title: "Total Delivered",
-                            amount: orderStats['delivered'].toString(),
+                        ],
+                      ),
+                      TotalEarningCardWidget(
+                        title: "Total Earning",
+                        amount: "5432.56",
+                        currency: "LKR",
+                      ),
+                      CodDetailedDashboardWidget(depositTitle: "Total COD to be deposited", depositAmount: "240.00", handTitle: "Total COD in Hand", handAmount: "240.00"),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              initializeHelperStates('Pickup');
+                              Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => OrderList(
+                                            selectedTab: 3,
+                                          )));
+                            },
+                            child: PickedupCardWidget(
+                              title: "Total Picked Up",
+                              amount: orderStats['pickedUp'].toString(),
+                            ),
                           ),
-                        )
-                      ],
-                    )
-                  ],
-                );
-              } else {
+                          GestureDetector(
+                            onTap: () {
+                              initializeHelperStates('Delivery');
+                              Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => OrderList(
+                                            selectedTab: 3,
+                                          )));
+                            },
+                            child: PickedupCardWidget(
+                              title: "Total Delivered",
+                              amount: orderStats['delivered'].toString(),
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  );
+                } else {
+                  return LoadingIndicator();
+                }
+              } catch (e) {
+                print(e);
                 return LoadingIndicator();
               }
-            } catch (e) {
-              print(e);
-              return LoadingIndicator();
-            }
-          },
+            },
+          ),
         ),
       ),
     );

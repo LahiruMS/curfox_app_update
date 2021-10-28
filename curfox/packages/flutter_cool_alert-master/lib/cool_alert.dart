@@ -94,6 +94,9 @@ class CoolAlert {
 
     ///Determines the height of the animation
     double iconHeight = 140,
+
+    /// Detemines if the buttons are shown or not
+    bool showButtons = false,
   }) {
     if (autoCloseDuration != null) {
       Future.delayed(autoCloseDuration, () {
@@ -124,6 +127,7 @@ class CoolAlert {
       width: width,
       loopAnimation: loopAnimation,
       iconHeight:iconHeight,
+      showButtons:showButtons,
     );
 
     final child = AlertDialog(

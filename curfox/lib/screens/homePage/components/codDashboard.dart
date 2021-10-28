@@ -22,7 +22,19 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
       width: double.infinity,
       height: 110,
       margin: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.fromLTRB(25, 20, 25, 20),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(15)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.3),
+            blurRadius: 12,
+            offset: Offset(0, 1),
+          ),
+        ],
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -68,20 +80,6 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
                     fontWeight: FontWeight.w800),
               ),
             ],
-          ),
-        ],
-      ),
-      alignment: Alignment.center,
-      //transform: Matrix4.rotationZ(0.3),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(25)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
-            spreadRadius: 3,
-            blurRadius: 4,
-            offset: Offset(0, 2), // changes position of shadow
           ),
         ],
       ),

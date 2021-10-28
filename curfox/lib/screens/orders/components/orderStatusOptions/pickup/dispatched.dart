@@ -1,3 +1,4 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
 
 class Dispatched extends StatelessWidget {
@@ -10,14 +11,14 @@ class Dispatched extends StatelessWidget {
         children: [
           Text(
             "DISPATCHED",
-            style: TextStyle(color: Colors.red, fontSize: 30, fontWeight: FontWeight.w900),
+            style: TextStyle(color: AppColors.red['light']!, fontSize: 35, fontWeight: FontWeight.w900),
           ),
           SizedBox(
             height: 10,
           ),
           Text(
             "TO THE WAREHOUSE",
-            style: TextStyle(color: Colors.red, fontSize: 20, fontWeight: FontWeight.w900),
+            style: TextStyle(color: AppColors.red['light']!, fontSize: 20, fontWeight: FontWeight.w900),
           ),
         ],
       ),

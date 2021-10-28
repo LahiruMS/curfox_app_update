@@ -173,7 +173,7 @@ packages:
     source: hosted
     version: "3.0.8"
   lottie:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: lottie
       url: "https://pub.dartlang.org"

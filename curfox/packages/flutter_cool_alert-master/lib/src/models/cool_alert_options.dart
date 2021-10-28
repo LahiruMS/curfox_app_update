@@ -24,6 +24,7 @@ class CoolAlertOptions {
   double? width;
   bool loopAnimation;
   double? iconHeight;
+  bool showButtons;
 
   CoolAlertOptions({
     this.title,
@@ -48,5 +49,6 @@ class CoolAlertOptions {
     this.width,
     this.loopAnimation = false,
     this.iconHeight,
+    required this.showButtons,
   });
 }

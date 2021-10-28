@@ -1,5 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/orders/delivery/orderDelivery.dart';
+import 'package:curfox/screens/orders/delivery/orderPartialDelivery.dart';
 import 'package:curfox/screens/orders/delivery/orderReturn.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +15,14 @@ class DeliveryPending extends StatelessWidget {
         children: [
           Text(
             "PENDING",
-            style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w900),
+            style: TextStyle(color: Colors.black, fontSize: 35, fontWeight: FontWeight.w900),
           ),
           RoundedButton(
-            text: 'PARTIAL DELIVERY?',
+            text: 'PARTIAL DELIVERY',
             buttonColor: AppColors.orange['light']!,
-            onPressed: (){},
+            onPressed: () {
+              Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderPartialDelivery()));
+            },
           ),
           SizedBox(
             height: 10,
@@ -29,20 +32,16 @@ class DeliveryPending extends StatelessWidget {
             children: [
               RoundedButton(
                 text: 'RETURN',
-                buttonColor: AppColors.blue['dark']!,
-                onPressed: () => {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) {
-                    return OrderReturn();
-                  })),
+                buttonColor: AppColors.red['light']!,
+                onPressed: () {
+                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReturn()));
                 },
               ),
               RoundedButton(
                 text: 'DELIVERY',
-                buttonColor: AppColors.blue['dark']!,
-                onPressed: () => {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) {
-                    return OrderDelivery();
-                  })),
+                buttonColor: AppColors.primary,
+                onPressed: () {
+                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery()));
                 },
               )
             ],

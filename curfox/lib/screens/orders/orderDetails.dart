@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:curfox/Infrastructure/models/order.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/customerInformation.dart';
 import 'package:curfox/screens/orders/components/layout.dart';
@@ -17,21 +17,21 @@ import 'package:flutter/widgets.dart';
 import 'package:page_transition/page_transition.dart';
 
 class OrderDetail extends StatefulWidget {
-  const OrderDetail({Key? key, required this.orderID, required this.orderType}) : super(key: key);
+  const OrderDetail({Key? key, required this.orderID}) : super(key: key);
   final String orderID;
-  final String orderType;
 
   @override
   _OrderDetailState createState() => _OrderDetailState();
 }
 
 class _OrderDetailState extends State<OrderDetail> {
+  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   late Future<Order> orderFuture;
 
   @override
   void initState() {
     super.initState();
-    orderFuture = OrderService.fetchOrderByID(widget.orderID);
+    _refresh();
   }
 
   Widget buildButtons(String key) {
@@ -43,7 +43,7 @@ class _OrderDetailState extends State<OrderDetail> {
       return Dispatched();
     } else if (key == Constants.orderKeys['deliveryPending']) {
       return DeliveryPending();
-    } else if (key == Constants.orderKeys['delivered']) {
+    } else if (key == Constants.orderKeys['delivered'] || key == Constants.orderKeys['delivered-pickup']) {
       return Delivered();
     } else if (key == Constants.orderKeys['partiallyDelivered']) {
       return PartialDelivery();
@@ -52,10 +52,16 @@ class _OrderDetailState extends State<OrderDetail> {
     }
   }
 
+  Future<Null> _refresh() async {
+    orderFuture = OrderService.fetchOrderByID(widget.orderID);
+    setState(() {});
+    return null;
+  }
+
   Future<bool> _onBackPressed() async {
     Navigator.pushReplacement(
       context,
-      PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: OrderList(orderType: widget.orderType)),
+      PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: OrderList()),
     );
     return false;
   }
@@ -64,27 +70,46 @@ class _OrderDetailState extends State<OrderDetail> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _onBackPressed,
-      child: OrderDetailLayout(
-        child: FutureBuilder<Order>(
-          future: orderFuture,
-          builder: (BuildContext context, AsyncSnapshot<Order> snapshot) {
-            if (snapshot.hasData) {
-              String key = snapshot.data!.status.key;
-              return Container(
-                height: MediaQuery.of(context).size.height * 0.5,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CustomerInformation(order: snapshot.data),
-                    buildButtons(key),
-                  ],
+      child: FutureBuilder<Order>(
+        future: orderFuture,
+        builder: (BuildContext context, AsyncSnapshot<Order> snapshot) {
+          if (snapshot.hasData) {
+            String key = snapshot.data!.status.key;
+            key = "key_14";
+            return OrderDetailLayout(
+              imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+              child: Container(
+                height: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                child: RefreshIndicator(
+                  key: _refreshIndicatorKey,
+                  onRefresh: _refresh,
+                  child: Center(
+                    child: NotificationListener<OverscrollIndicatorNotification>(
+                      onNotification: (overscroll) {
+                        overscroll.disallowGlow();
+                        return false;
+                      },
+                      child: ListView(
+                        shrinkWrap: true,
+                        children: [
+                          CustomerInformation(order: snapshot.data),
+                          buildButtons(key),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              );
-            } else {
-              return Container(height: MediaQuery.of(context).size.height * 0.5, child: LoadingIndicator());
-            }
-          },
-        ),
+              ),
+            );
+          } else {
+            return OrderDetailLayout(
+              child: Container(
+                height: 360,
+                child: LoadingIndicator(),
+              ),
+            );
+          }
+        },
       ),
     );
   }

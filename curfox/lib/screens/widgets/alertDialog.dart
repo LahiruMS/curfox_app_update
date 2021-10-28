@@ -15,20 +15,6 @@ Future showCoolAlert(BuildContext context, bool success, String alertMessage) as
   );
 }
 
-Future showCoolAlertComingSoon(BuildContext context) async {
-  await CoolAlert.show(
-    context: context,
-    text: "Launching Soon",
-    title: "",
-    autoCloseDuration: Duration(milliseconds: 2500),
-    backgroundColor: Colors.transparent,
-    lottieAsset: "assets/animations/rocket.json",
-    iconHeight: 120,
-    loopAnimation: false,
-    type: CoolAlertType.custom,
-  );
-}
-
 Future showConfirmDialog(BuildContext context, Function onConfirm) async {
   await CoolAlert.show(
     context: context,
@@ -36,10 +22,12 @@ Future showConfirmDialog(BuildContext context, Function onConfirm) async {
     title: "",
     backgroundColor: Colors.transparent,
     lottieAsset: "assets/animations/question.json",
-    iconHeight: 120,
+    iconHeight: 150,
     loopAnimation: true,
-    type: CoolAlertType.custom,
+    type: CoolAlertType.confirm,
     onConfirmBtnTap: onConfirm(),
+    confirmBtnText: "Yes",
     onCancelBtnTap: () => Navigator.of(context).pop(),
+    showButtons: true,
   );
 }

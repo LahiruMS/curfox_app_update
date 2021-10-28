@@ -37,7 +37,7 @@ class CoolAlertContainer extends StatelessWidget {
           SizedBox(
             height: 10.0,
           ),
-          //_buttons
+          options!.showButtons?_buttons:Container()
         ],
       ),
     );

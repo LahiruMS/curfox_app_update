@@ -1,9 +1,12 @@
-import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
+import 'orderAppBar.dart';
 
 class OrderDetailLayout extends StatefulWidget {
-  const OrderDetailLayout({Key? key, required this.child}) : super(key: key);
+  const OrderDetailLayout({Key? key, required this.child, this.imgFromTop = 360, this.appBarTitle = ""}) : super(key: key);
   final Widget child;
+  final String appBarTitle;
+  final double imgFromTop;
 
   @override
   _OrderDetailLayoutState createState() => _OrderDetailLayoutState();
@@ -13,71 +16,42 @@ class _OrderDetailLayoutState extends State<OrderDetailLayout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Color(0xFF1E73BE),
-        shape: ContinuousRectangleBorder(
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(60.0),
-            bottomRight: Radius.circular(60.0),
-          ),
-        ),
-        toolbarHeight: 90.0,
-        title: Stack(
-          children: [
-            Positioned.fill(
-              child: Align(
-                alignment: Alignment.center,
-                child: Text("PICKUP RIDER"),
-              ),
-            ),
-            Row(
-              children: [
-                Spacer(),
-                Padding(
-                    padding: EdgeInsets.only(right: 5.0),
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(18.0),
-                        child: Icon(
-                          Icons.home,
-                          size: 35,
-                        ),
-                      ),
-                    )),
-              ],
-            )
-          ],
-        ),
+      appBar: OrderAppBar(
+        title: widget.appBarTitle,
       ),
       body: ListView(
         children: [
-          Container(
-            width: double.infinity,
-            margin: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            padding: EdgeInsets.all(30),
-            child: widget.child,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(20)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.5),
-                  spreadRadius: 5,
-                  blurRadius: 7,
-                  offset: Offset(0, 3), // changes position of shadow
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                margin: EdgeInsets.fromLTRB(0, widget.imgFromTop, 40, 40),
+                width: MediaQuery.of(context).size.width * 0.9,
+                height: MediaQuery.of(context).size.width * 0.9,
+                child: Lottie.asset(
+                  'assets/animations/rider.json',
                 ),
-              ],
-            ),
+              ),
+              Container(
+                width: double.infinity,
+                margin: EdgeInsets.fromLTRB(20, 20, 20, 0),
+                padding: EdgeInsets.all(30),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.all(Radius.circular(20)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.3),
+                      blurRadius: 12,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: widget.child,
+              ),
+            ],
           ),
-          Image.asset(
-            "assets/images/riderimg.jpg",
-            width: 200,
-            height: 300,
-          )
         ],
       ),
     );

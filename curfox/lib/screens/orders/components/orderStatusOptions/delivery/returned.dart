@@ -1,3 +1,4 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
 
 class Returned extends StatelessWidget {
@@ -11,7 +12,7 @@ class Returned extends StatelessWidget {
         children: [
           Text(
             "RETURNED",
-            style: TextStyle(color: Color(0xFFBD3C3C), fontSize: 35, fontWeight: FontWeight.w900),
+            style: TextStyle(color: AppColors.red['light'], fontSize: 35, fontWeight: FontWeight.w900),
           ),
         ],
       ),

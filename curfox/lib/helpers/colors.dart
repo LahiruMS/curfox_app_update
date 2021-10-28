@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primary = const Color(0xFF265EF8);
+  static const primary = const Color(0xFF1d73be);
   static const success = const Color(0xFF26F837);
   static const fail = const Color(0xFFFF293A);
   static const red = {
-    "light": Color(0xFFcc0000),
+    "light": Color(0xFFcf625f),
     "dark": Color(0xFFa10000),
   };
   static const blue = {
@@ -14,5 +14,9 @@ class AppColors {
   };
   static const orange = {
     "light": Color(0xFFff7b29),
+  };
+
+  static const gray = {
+    "dark": Color(0xFF565656),
   };
 }

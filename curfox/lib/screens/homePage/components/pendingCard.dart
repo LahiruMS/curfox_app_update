@@ -1,3 +1,4 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
 
 class PendingCardWidget extends StatefulWidget {
@@ -19,9 +20,21 @@ class _PendingCardWidgetState extends State<PendingCardWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width/2.3,
+      width: MediaQuery.of(context).size.width / 2.3,
       margin: EdgeInsets.symmetric(horizontal: 6, vertical: 20),
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 5),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.gray['dark'],
+        borderRadius: BorderRadius.all(Radius.circular(15)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.5),
+            blurRadius: 12,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -37,8 +50,7 @@ class _PendingCardWidgetState extends State<PendingCardWidget> {
           ),
           Text(
             widget.amount,
-            style: TextStyle(
-                color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800),
+            style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -49,20 +61,6 @@ class _PendingCardWidgetState extends State<PendingCardWidget> {
                 fontSize: 20,
               ),
             ),
-          ),
-        ],
-      ),
-      alignment: Alignment.center,
-      //transform: Matrix4.rotationZ(0.3),
-      decoration: BoxDecoration(
-        color: Colors.black45,
-        borderRadius: BorderRadius.all(Radius.circular(15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
-            spreadRadius: 3,
-            blurRadius: 4,
-            offset: Offset(0, 2), // changes position of shadow
           ),
         ],
       ),
