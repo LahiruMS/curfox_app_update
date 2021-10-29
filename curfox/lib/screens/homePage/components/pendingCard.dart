@@ -21,7 +21,7 @@ class _PendingCardWidgetState extends State<PendingCardWidget> {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width / 2.3,
-      margin: EdgeInsets.symmetric(horizontal: 6, vertical: 20),
+      margin: EdgeInsets.symmetric(horizontal: 5, vertical: 20),
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 5),
       alignment: Alignment.center,
       decoration: BoxDecoration(

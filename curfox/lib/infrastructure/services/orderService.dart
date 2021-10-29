@@ -29,7 +29,6 @@ class OrderService {
         },
       );
       Map<String, dynamic> responseJson = json.decode(response.body);
-      print(response.statusCode);
       if (response.statusCode == 200) {
         List jsonResponseData = responseJson["data"];
         List<Order> orders = jsonResponseData.map((data) => Order.fromJson(data)).toList();
@@ -63,6 +62,36 @@ class OrderService {
       } else {
         print(response.statusCode);
         throw new Exception(responseJson['message']);
+      }
+    } catch (e) {
+      print(e);
+      throw new Exception(e);
+    }
+  }
+
+  static Future<String> updateOrderStatus(List<String> waybillNumbers, String statusKey) async {
+    try {
+      String? token = await CacheService.getJWTToken();
+      Map data = {
+        "waybill_numbers": waybillNumbers,
+        "status_key": statusKey,
+      };
+      final response = await http.post(
+        Uri.parse('${ApiConstants.baseUrl}${ApiConstants.orderStatusPath}'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: data,
+      );
+      Map<String, dynamic> responseJson = json.decode(response.body);
+      if (response.statusCode == 200) {
+        return "Success";
+      } else {
+        print(response.statusCode);
+        print(responseJson['message']);
+        return "False";
       }
     } catch (e) {
       print(e);

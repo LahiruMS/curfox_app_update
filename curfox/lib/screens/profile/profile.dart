@@ -30,9 +30,7 @@ class _ProfileState extends State<Profile> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title:
-
-        Stack(
+        title: Stack(
           children: [
             Positioned.fill(
               child: Align(
@@ -42,7 +40,6 @@ class _ProfileState extends State<Profile> {
             ),
             Row(
               children: [
-
                 GestureDetector(
                   onTap: () {
                     Navigator.of(context).pop();
@@ -65,89 +62,74 @@ class _ProfileState extends State<Profile> {
             bottomRight: Radius.circular(50.0),
           ),
         ),
-        toolbarHeight: 90.0,
+        toolbarHeight: MediaQuery.of(context).orientation == Orientation.portrait ? 90 : 70,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(
-              height: 50,
-            ),
-            Icon(
-              Icons.account_circle_rounded,
-              size: MediaQuery.of(context).size.width*0.3,
-              color: Colors.black87,
-            ),
-            //name profile
-            Text(
-              userDataMap['first_name'] ?? '',
-              style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
-            ),
-            SizedBox(height: 10,),
-            Container(
-              width: MediaQuery.of(context).size.width*0.4,
-              height: 13,
-              margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-              padding: EdgeInsets.all(30),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: Color(0xFF1E73BE),
-                borderRadius: BorderRadius.all(Radius.circular(200)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    spreadRadius: 5,
-                    blurRadius: 7,
-                    offset: Offset(0, 3),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.white,
+              AppColors.blue['bgGradient']!,
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: Center(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 50),
+                Icon(
+                  Icons.account_circle_rounded,
+                  size: MediaQuery.of(context).orientation == Orientation.portrait ? MediaQuery.of(context).size.width * 0.3 : MediaQuery.of(context).size.width * 0.15,
+                  color: Colors.black.withOpacity(0.85),
+                ),
+                SizedBox(height: 10),
+                Text(userDataMap['first_name'] ?? '', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
+                SizedBox(height: 20),
+                Container(
+                  width: MediaQuery.of(context).size.width * 0.4,
+                  height: 13,
+                  margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                  padding: EdgeInsets.all(30),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.all(Radius.circular(200)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.2),
+                        spreadRadius: 5,
+                        blurRadius: 7,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 45,
-            ),
-            dataView(
-              "Name",
-              "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} ",
-            ),
-
-            dataView(
-              "Email",
-              userDataMap['email'] ?? '',
-            ),
-
-            dataView(
-              "Warehouse",
-              "${userDataMap['phone'] ?? ''}",
-            ),
-
-            SizedBox(
-              height: 40,
-            ),
-            GestureDetector(
-              onTap: () async {
-                await CacheService.clearPref();
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Login()));
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.logout,
-                    size: 30,
+                ),
+                SizedBox(height: 45),
+                dataView("Name", "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
+                dataView("Email", userDataMap['email'] ?? ''),
+                dataView("Warehouse", "${userDataMap['phone'] ?? ''}"),
+                SizedBox(height: 40),
+                GestureDetector(
+                  onTap: () async {
+                    await CacheService.clearPref();
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Login()));
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.logout, size: 30),
+                      SizedBox(height: 60, width: 20),
+                      Text("Logout", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w800)),
+                    ],
                   ),
-                  SizedBox(
-                    height: 60,
-                    width: 20,
-                  ),
-                  Text(
-                    "Logout",
-                    style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w800),
-                  ),
-                ],
-              ),
-            )
-          ],
+                ),
+                SizedBox(height: 60),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -159,8 +141,8 @@ class _ProfileState extends State<Profile> {
       children: [
         Container(
           width: MediaQuery.of(context).size.width / 2.7,
-          height: MediaQuery.of(context).size.width / 8,
-          margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          height: 50,
+          margin: EdgeInsets.fromLTRB(MediaQuery.of(context).size.width * 0.05, 10, 15, 10),
           padding: EdgeInsets.all(1),
           child: Text(
             title,
@@ -179,12 +161,15 @@ class _ProfileState extends State<Profile> {
             ],
           ),
         ),
-        Container(
-          padding: EdgeInsets.all(18),
-          margin: EdgeInsets.only(bottom: 10),
-          child: Text(
-            value,
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+        Expanded(
+          child: Container(
+            padding: EdgeInsets.all(18),
+            margin: EdgeInsets.fromLTRB(0, 10, MediaQuery.of(context).size.width * 0.05, 10),
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+            ),
           ),
         ),
       ],

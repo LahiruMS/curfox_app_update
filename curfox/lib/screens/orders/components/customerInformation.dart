@@ -13,9 +13,12 @@ class CustomerInformation extends StatelessWidget {
           title,
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
         ),
-        Text(
-          value,
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+          ),
         )
       ],
     );

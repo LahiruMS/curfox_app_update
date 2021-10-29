@@ -104,7 +104,7 @@ class _HomePageState extends State<HomePage> {
               bottomRight: Radius.circular(50.0),
             ),
           ),
-          toolbarHeight: 90.0,
+          toolbarHeight: MediaQuery.of(context).orientation == Orientation.portrait ? 90 : 70,
         ),
         drawer: Profile(),
         body: RefreshIndicator(
@@ -117,73 +117,97 @@ class _HomePageState extends State<HomePage> {
               try {
                 if (snapshot.hasData) {
                   dynamic orderStats = fetchOrderStats(snapshot.data);
-                  return ListView(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              initializeHelperStates('Pickup');
-                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
-                            },
-                            child: PendingCardWidget(
-                              title: "Pending Pickup",
-                              amount: orderStats['toPickup'].toString(),
-                              types: "ORDERS",
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              initializeHelperStates('Delivery');
-                              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
-                            },
-                            child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
-                          ),
+                  return Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.white,
+                          AppColors.blue['bgGradient']!,
                         ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
                       ),
-                      TotalEarningCardWidget(
-                        title: "Total Earning",
-                        amount: "5432.56",
-                        currency: "LKR",
-                      ),
-                      CodDetailedDashboardWidget(depositTitle: "Total COD to be deposited", depositAmount: "240.00", handTitle: "Total COD in Hand", handAmount: "240.00"),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                    ),
+                    child: Center(
+                      child: ListView(
+                        shrinkWrap: true,
                         children: [
-                          GestureDetector(
-                            onTap: () {
-                              initializeHelperStates('Pickup');
-                              Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => OrderList(
-                                            selectedTab: 3,
-                                          )));
-                            },
-                            child: PickedupCardWidget(
-                              title: "Total Picked Up",
-                              amount: orderStats['pickedUp'].toString(),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  initializeHelperStates('Pickup');
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                },
+                                child: PendingCardWidget(
+                                  title: "Pending Pickup",
+                                  amount: orderStats['toPickup'].toString(),
+                                  types: "ORDERS",
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  initializeHelperStates('Delivery');
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                },
+                                child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
+                              ),
+                            ],
+                          ),
+                          Align(
+                            child: TotalEarningCardWidget(
+                              title: "Total Earning",
+                              amount: "5432.56",
+                              currency: "LKR",
                             ),
                           ),
-                          GestureDetector(
-                            onTap: () {
-                              initializeHelperStates('Delivery');
-                              Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => OrderList(
-                                            selectedTab: 3,
-                                          )));
-                            },
-                            child: PickedupCardWidget(
-                              title: "Total Delivered",
-                              amount: orderStats['delivered'].toString(),
+                          Align(
+                            child: CodDetailedDashboardWidget(
+                              depositTitle: "Total COD to be deposited",
+                              depositAmount: "240.00",
+                              handTitle: "Total COD in Hand",
+                              handAmount: "240.00",
                             ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  initializeHelperStates('Pickup');
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList(
+                                                selectedTab: 3,
+                                              )));
+                                },
+                                child: PickedupCardWidget(
+                                  title: "Total Picked Up",
+                                  amount: orderStats['pickedUp'].toString(),
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  initializeHelperStates('Delivery');
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList(
+                                                selectedTab: 3,
+                                              )));
+                                },
+                                child: PickedupCardWidget(
+                                  title: "Total Delivered",
+                                  amount: orderStats['delivered'].toString(),
+                                ),
+                              )
+                            ],
                           )
                         ],
-                      )
-                    ],
+                      ),
+                    ),
                   );
                 } else {
                   return LoadingIndicator();

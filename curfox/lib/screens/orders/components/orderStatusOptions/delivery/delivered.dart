@@ -14,12 +14,12 @@ class _DeliveredState extends State<Delivered> {
   Widget build(BuildContext context) {
     return Container(
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             "DELIVERED",
             style: TextStyle(color: AppColors.primary, fontSize: 35, fontWeight: FontWeight.w900),
           ),
+          Spacer(),
           CircleDone(),
         ],
       ),

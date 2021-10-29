@@ -33,7 +33,7 @@ class Order {
         customerAddress: json['customer_address'],
         customerPhone: json['customer_phone'],
         status: OrderStatus.fromJson(json['status']),
-        city: OrderCity.fromJson(json['city']));
+        city: OrderCity.fromJson(json['destination_city']));
   }
 }
 
@@ -79,27 +79,19 @@ class OrderStatus {
 }
 
 class OrderCity {
-  //final int id;
+  final int id;
   final String name;
-//  final String name;
 
-  OrderCity(
-      {
-      //required this.id,
-      required this.name
-      // required this.name,
+  OrderCity({required this.id, required this.name
       // required this.description,
-
       // required this.created_at,
       // required this.updated_at
       });
 
   factory OrderCity.fromJson(Map<String, dynamic> json) {
     return OrderCity(
-      // id: json['id'],
+      id: json['id'],
       name: json['name'],
-      // name: json['name'],
-
       // created_at: json['created_at'],
       // updated_at: json['updated_at'],
     );

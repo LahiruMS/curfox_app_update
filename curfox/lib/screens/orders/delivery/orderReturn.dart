@@ -53,7 +53,7 @@ class _OrderReturnState extends State<OrderReturn> {
                     );
                   }).toList(),
                   onChanged: (_) {},
-                  hint: Text("Select item  "),
+                  hint: Text("Select item"),
                   disabledHint: Text("Disabled"),
                   elevation: 8,
                   style: TextStyle(color: Colors.black, fontSize: 19),

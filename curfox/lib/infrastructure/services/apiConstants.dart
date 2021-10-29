@@ -4,5 +4,5 @@ class ApiConstants {
   static String loginPath = "/api/staff/login";
   //orders
   static String orderPath = "/api/rider/order";
-
+  static String orderStatusPath = "/api/rider/order/status-update";
 }

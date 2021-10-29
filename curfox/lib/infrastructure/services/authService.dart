@@ -37,7 +37,11 @@ class AuthService {
   }
 
   static Future<String?> resetPassword(String oldPassword, String currentPassword, String confirmPassword) async {
-    Map data = {'old_password': oldPassword, 'password': currentPassword, 'password_confirmation': confirmPassword};
+    Map data = {
+      'old_password': oldPassword,
+      'password': currentPassword,
+      'password_confirmation': confirmPassword,
+    };
     String? token = await CacheService.getJWTToken();
     final response = await http.post(
       Uri.parse('${ApiConstants.baseUrl}${ApiConstants.loginPath}'),

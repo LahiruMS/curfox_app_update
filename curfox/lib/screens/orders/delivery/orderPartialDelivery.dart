@@ -17,8 +17,8 @@ class _OrderPartialDeliveryState extends State<OrderPartialDelivery> {
 
   @override
   void dispose() {
-    super.dispose();
     _codController.dispose();
+    super.dispose();
   }
 
   @override

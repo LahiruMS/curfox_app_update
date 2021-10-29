@@ -11,6 +11,8 @@ class AppColors {
   static const blue = {
     "light": Color(0xFF454eff),
     "dark": Color(0xFF000b8a),
+    'bgGradient': Color(0xFFf2f3ff),
+    'bgGradientLight': Color(0xFFf5f6ff),
   };
   static const orange = {
     "light": Color(0xFFff7b29),

@@ -37,7 +37,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
         future: _getOrders(),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
-            if(snapshot.data!.isNotEmpty){
+            if (snapshot.data!.isNotEmpty) {
               return ListView.builder(
                   itemCount: snapshot.data!.length,
                   itemBuilder: (BuildContext context, int index) {
@@ -53,14 +53,21 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.white,
+                              AppColors.blue['bgGradientLight']!,
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
+                              color: Colors.grey.withOpacity(0.2),
                               blurRadius: 12,
                               offset: Offset(0, 2),
                             ),
                           ],
-                          color: Colors.white,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
@@ -79,7 +86,12 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                 height: double.infinity,
                                 decoration: BoxDecoration(
                                   color: statusColor,
-                                  borderRadius: BorderRadius.only(topRight: Radius.circular(10),bottomRight: Radius.circular(10),topLeft: Radius.circular(3),bottomLeft: Radius.circular(3),),
+                                  borderRadius: BorderRadius.only(
+                                    topRight: Radius.circular(10),
+                                    bottomRight: Radius.circular(10),
+                                    topLeft: Radius.circular(3),
+                                    bottomLeft: Radius.circular(3),
+                                  ),
                                 ),
                                 child: Center(
                                   child: Text(
@@ -94,10 +106,9 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                       ),
                     );
                   });
-            }else{
-              return NoOrderComponent(orderStatusKey : widget.orderStatusKey);
+            } else {
+              return NoOrderComponent(orderStatusKey: widget.orderStatusKey);
             }
-
           } else {
             return Padding(
               padding: const EdgeInsets.fromLTRB(0, 0, 0, 40),

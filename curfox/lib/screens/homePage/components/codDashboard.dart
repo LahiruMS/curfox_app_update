@@ -19,9 +19,9 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
+      width: MediaQuery.of(context).size.width*0.91,
       height: 110,
-      margin: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+      margin: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
       padding: EdgeInsets.fromLTRB(25, 20, 25, 20),
       alignment: Alignment.center,
       decoration: BoxDecoration(

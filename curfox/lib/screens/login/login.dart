@@ -18,9 +18,9 @@ class _LoginDemoState extends State<Login> {
 
   @override
   void dispose() {
-    super.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    super.dispose();
   }
 
   Widget buildTextField(String label, String hint, IconData icon, TextEditingController controller, bool obscureText) {
@@ -114,6 +114,7 @@ class _LoginDemoState extends State<Login> {
                         ),
                       ),
                     ),
+                    SizedBox(height:60),
                     // Padding(
                     //     padding: const EdgeInsets.only(top: 60),
                     //     child: Container(

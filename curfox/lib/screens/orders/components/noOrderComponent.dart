@@ -11,8 +11,8 @@ class NoOrderComponent extends StatelessWidget {
     return ListView(
       children: [
         Container(
-          width: MediaQuery.of(context).size.width * 0.7,
-          height: MediaQuery.of(context).size.width * 0.7,
+          width: MediaQuery.of(context).orientation==Orientation.portrait?MediaQuery.of(context).size.width * 0.7:MediaQuery.of(context).size.width * 0.3,
+          height: MediaQuery.of(context).orientation==Orientation.portrait?MediaQuery.of(context).size.width * 0.7:MediaQuery.of(context).size.width * 0.3,
           child: Lottie.asset(
             'assets/animations/emptyBox.json',
           ),

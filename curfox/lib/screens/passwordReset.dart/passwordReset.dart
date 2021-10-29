@@ -34,10 +34,10 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
 
   @override
   void dispose() {
-    super.dispose();
     _passwordControllerOld.dispose();
     _passwordController.dispose();
     _passwordControllerConfirm.dispose();
+    super.dispose();
   }
 
   @override

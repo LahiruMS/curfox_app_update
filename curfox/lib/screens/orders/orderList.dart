@@ -58,9 +58,18 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: OrderAppBar(),
+        appBar: OrderAppBar(context),
         body: Container(
-          color: Colors.white,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Colors.white,
+                AppColors.blue['bgGradient']!,
+              ],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+          ),
           child: Column(
             children: [
               Container(
@@ -75,8 +84,8 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                         decoration: BoxDecoration(
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
-                              blurRadius: 8,
+                              color: Colors.grey.withOpacity(0.25),
+                              blurRadius: 12,
                               offset: Offset(0, 2),
                             ),
                           ],
@@ -139,8 +148,8 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.grey.withOpacity(0.3),
-                            blurRadius: 8,
+                            color: Colors.grey.withOpacity(0.2),
+                            blurRadius: 12,
                             offset: Offset(0, 2),
                           ),
                         ],
