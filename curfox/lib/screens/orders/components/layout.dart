@@ -56,7 +56,7 @@ class _OrderDetailLayoutState extends State<OrderDetailLayout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: OrderAppBar(
+      appBar: orderAppBar(
         context,
         title: widget.appBarTitle,
       ),

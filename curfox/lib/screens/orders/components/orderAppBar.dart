@@ -4,7 +4,7 @@ import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
-AppBar OrderAppBar(BuildContext context, {String title = "", bool showBackArrow = false}) {
+AppBar orderAppBar(BuildContext context, {String title = "", bool showBackArrow = false}) {
   return AppBar(
     automaticallyImplyLeading: showBackArrow,
     backgroundColor: AppColors.primary,

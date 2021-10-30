@@ -31,15 +31,15 @@ class _LoginDemoState extends State<Login> {
         obscureText: obscureText,
         decoration: InputDecoration(
             enabledBorder: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(17.0)),
+              borderRadius: BorderRadius.all(Radius.circular(15)),
               borderSide: const BorderSide(
-                color: Colors.grey,
+                color: Colors.black54,
               ),
             ),
             focusedBorder: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(17.0)),
+              borderRadius: BorderRadius.all(Radius.circular(15)),
               borderSide: const BorderSide(
-                color: Colors.grey,
+                color: Colors.black54,
               ),
             ),
             prefixIcon: Icon(icon),
@@ -57,80 +57,92 @@ class _LoginDemoState extends State<Login> {
           progress = ProgressHUD.of(context);
           return Scaffold(
             backgroundColor: Colors.white,
-            body: Center(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 30.0),
-                      child: Center(
-                        child: Container(child: Image.asset('assets/images/curfox_logo.png', width: 300, height: 300, fit: BoxFit.fill)),
-                      ),
-                    ),
-                    buildTextField('Email', 'Enter valid email', Icons.person, _emailController, false),
-                    SizedBox(height: 20),
-                    buildTextField('Password', 'Enter correct password', Icons.lock, _passwordController, true),
-                    SizedBox(height: 40),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 5),
-                      child: Container(
-                        height: 50,
-                        width: 200,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
-                              blurRadius: 7,
-                              offset: Offset(0, 1),
-                            ),
-                          ],
+            body: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.white,
+                    AppColors.blue['bgGradient']!,
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
+              ),
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.only(top: 30.0),
+                        child: Center(
+                          child: Container(child: Image.asset('assets/images/curfox_logo.png', width: 300, height: 300, fit: BoxFit.fill)),
                         ),
-                        child: FlatButton(
-                          onPressed: () async {
-                            if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
-                              await showCoolAlert(context, false, 'Please fill all fields');
-                            } else {
-                              progress.show();
-                              String? authenticationMessage = await AuthService.login(_emailController.text, _passwordController.text);
-                              progress.dismiss();
-                              if (authenticationMessage == "Success") {
-                                Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
+                      ),
+                      buildTextField('Email', 'Enter valid email', Icons.person, _emailController, false),
+                      SizedBox(height: 20),
+                      buildTextField('Password', 'Enter correct password', Icons.lock, _passwordController, true),
+                      SizedBox(height: 40),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: Container(
+                          height: 50,
+                          width: 200,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(30),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withOpacity(0.3),
+                                blurRadius: 7,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
+                          ),
+                          child: FlatButton(
+                            onPressed: () async {
+                              if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+                                await showCoolAlert(context, false, 'Please fill all fields');
                               } else {
-                                await showCoolAlert(context, false, authenticationMessage!);
+                                progress.show();
+                                String? authenticationMessage = await AuthService.login(_emailController.text, _passwordController.text);
+                                progress.dismiss();
+                                if (authenticationMessage == "Success") {
+                                  Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
+                                } else {
+                                  await showCoolAlert(context, false, authenticationMessage!);
+                                }
                               }
-                            }
-                          },
-                          child: Text(
-                            'Login',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 23,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: 'OpenSans',
+                            },
+                            child: Text(
+                              'Login',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 23,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'OpenSans',
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(height:60),
-                    // Padding(
-                    //     padding: const EdgeInsets.only(top: 60),
-                    //     child: Container(
-                    //       child: TextButton(
-                    //         onPressed: () {
-                    //           Navigator.push(context, MaterialPageRoute(builder: (_) {
-                    //             return PasswordResetScreen();
-                    //           }));
-                    //         },
-                    //         child: Text(
-                    //           'Forgot Password',
-                    //           style: TextStyle(color: Colors.grey, fontSize: 15),
-                    //         ),
-                    //       ),
-                    //     ))
-                  ],
+                      SizedBox(height:60),
+                      // Padding(
+                      //     padding: const EdgeInsets.only(top: 60),
+                      //     child: Container(
+                      //       child: TextButton(
+                      //         onPressed: () {
+                      //           Navigator.push(context, MaterialPageRoute(builder: (_) {
+                      //             return PasswordResetScreen();
+                      //           }));
+                      //         },
+                      //         child: Text(
+                      //           'Forgot Password',
+                      //           style: TextStyle(color: Colors.grey, fontSize: 15),
+                      //         ),
+                      //       ),
+                      //     ))
+                    ],
+                  ),
                 ),
               ),
             ),

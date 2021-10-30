@@ -1,3 +1,4 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:cool_alert/cool_alert.dart';
 
@@ -27,6 +28,7 @@ Future showConfirmDialog(BuildContext context, Function onConfirm) async {
     type: CoolAlertType.confirm,
     onConfirmBtnTap: onConfirm(),
     confirmBtnText: "Yes",
+    confirmBtnColor: AppColors.primary,
     onCancelBtnTap: () => Navigator.of(context).pop(),
     showButtons: true,
   );

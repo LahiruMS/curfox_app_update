@@ -6,7 +6,6 @@ import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'helpers/appHttpOverrides.dart';
 import 'helpers/cacheService.dart';
 
@@ -43,7 +42,6 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
         primaryColor: AppColors.primary,
-
       ),
       home: FutureBuilder<bool>(
         future: checkLoginStatus(),

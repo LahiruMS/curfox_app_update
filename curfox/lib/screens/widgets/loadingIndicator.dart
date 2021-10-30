@@ -10,7 +10,7 @@ class LoadingIndicator extends StatelessWidget {
     return Center(
       child: SpinKitDualRing(
         color: AppColors.primary,
-        size: MediaQuery.of(context).orientation == Orientation.portrait ?MediaQuery.of(context).size.width * 0.15:MediaQuery.of(context).size.width * 0.06,
+        size: MediaQuery.of(context).orientation == Orientation.portrait ? MediaQuery.of(context).size.width * 0.15 : MediaQuery.of(context).size.width * 0.06,
       ),
     );
   }

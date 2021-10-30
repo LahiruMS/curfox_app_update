@@ -20,7 +20,7 @@ class NoOrderComponent extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(20, 30, 20, 30),
           child: Text(
-            'You have no ${orderStatusKey != "All" ? Constants.orderStatusRenderMap[orderStatusKey]!['name'].toString().toLowerCase() : "order"} items'.toUpperCase(),
+            'You have no ${orderStatusKey != "All" ? Constants.orderStatusRenderMap[orderStatusKey]!['name'].toString().toLowerCase()+" ":""}order items'.toUpperCase(),
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
           ),
