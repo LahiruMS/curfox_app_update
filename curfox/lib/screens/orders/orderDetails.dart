@@ -14,6 +14,7 @@ import 'package:curfox/screens/orders/orderList.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
 
 class OrderDetail extends StatefulWidget {
@@ -27,6 +28,7 @@ class OrderDetail extends StatefulWidget {
 class _OrderDetailState extends State<OrderDetail> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   late Future<Order> orderFuture;
+  dynamic progress;
 
   @override
   void initState() {
@@ -34,15 +36,19 @@ class _OrderDetailState extends State<OrderDetail> {
     _refresh();
   }
 
-  Widget buildButtons(String key) {
+  Widget buildButtons(String waybillNo, String key) {
     if (key == Constants.orderKeys['pickupPending']) {
-      return ConfirmPickup();
+      return ConfirmPickup(waybillNo: waybillNo, refresh: _refresh, progress: progress);
     } else if (key == Constants.orderKeys['pickedUp']) {
-      return PickedUp();
+      return PickedUp(waybillNo: waybillNo, refresh: _refresh, progress: progress);
     } else if (key == Constants.orderKeys['dispatched']) {
       return Dispatched();
     } else if (key == Constants.orderKeys['deliveryPending']) {
-      return DeliveryPending();
+      return DeliveryPending(
+        waybillNo: waybillNo,
+        refresh: _refresh,
+        progress: progress,
+      );
     } else if (key == Constants.orderKeys['delivered'] || key == Constants.orderKeys['delivered-pickup']) {
       return Delivered();
     } else if (key == Constants.orderKeys['partiallyDelivered']) {
@@ -70,46 +76,50 @@ class _OrderDetailState extends State<OrderDetail> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _onBackPressed,
-      child: FutureBuilder<Order>(
-        future: orderFuture,
-        builder: (BuildContext context, AsyncSnapshot<Order> snapshot) {
-          if (snapshot.hasData) {
-            String key = snapshot.data!.status.key;
-            return OrderDetailLayout(
-              imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
-              child: Container(
-                height: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
-                child: RefreshIndicator(
-                  key: _refreshIndicatorKey,
-                  onRefresh: _refresh,
-                  child: Center(
-                    child: NotificationListener<OverscrollIndicatorNotification>(
-                      onNotification: (overscroll) {
-                        overscroll.disallowGlow();
-                        return false;
-                      },
-                      child: ListView(
-                        shrinkWrap: true,
-                        children: [
-                          CustomerInformation(order: snapshot.data),
-                          buildButtons(key),
-                        ],
+      child: ProgressHUD(child: Builder(builder: (context) {
+        progress = ProgressHUD.of(context);
+        return FutureBuilder<Order>(
+          future: orderFuture,
+          builder: (BuildContext context, AsyncSnapshot<Order> snapshot) {
+            if (snapshot.hasData) {
+              String waybillNo = snapshot.data!.waybillNo;
+              String key = snapshot.data!.status.key;
+              return OrderDetailLayout(
+                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                child: Container(
+                  height: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                  child: RefreshIndicator(
+                    key: _refreshIndicatorKey,
+                    onRefresh: _refresh,
+                    child: Center(
+                      child: NotificationListener<OverscrollIndicatorNotification>(
+                        onNotification: (overscroll) {
+                          overscroll.disallowGlow();
+                          return false;
+                        },
+                        child: ListView(
+                          shrinkWrap: true,
+                          children: [
+                            CustomerInformation(order: snapshot.data),
+                            buildButtons(waybillNo, key),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            );
-          } else {
-            return OrderDetailLayout(
-              child: Container(
-                height: 360,
-                child: LoadingIndicator(),
-              ),
-            );
-          }
-        },
-      ),
+              );
+            } else {
+              return OrderDetailLayout(
+                child: Container(
+                  height: 360,
+                  child: LoadingIndicator(),
+                ),
+              );
+            }
+          },
+        );
+      })),
     );
   }
 }

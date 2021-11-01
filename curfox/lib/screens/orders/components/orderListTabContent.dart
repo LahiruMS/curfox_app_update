@@ -3,7 +3,9 @@ import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/noOrderComponent.dart';
+import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
 import 'package:curfox/screens/orders/orderDetails.dart';
+import 'package:curfox/screens/orders/orderReviews/orderRemarks.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
@@ -35,6 +37,11 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
     super.initState();
   }
 
+  Future<dynamic> _refresh() async {
+    setState(() {});
+    return false;
+  }
+
   Future<dynamic> _getOrders() async {
     return OrderService.fetchOrders(key: widget.orderStatusKey, day: StateHelpers.selectedDay);
   }
@@ -43,7 +50,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       key: _refreshIndicatorKey,
-      onRefresh: _getOrders,
+      onRefresh: _refresh,
       color: AppColors.primary,
       child: FutureBuilder<dynamic>(
         future: _getOrders(),
@@ -56,9 +63,6 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                   return false;
                 },
                 child: ListView.builder(
-                    physics: const ClampingScrollPhysics(),
-                    scrollDirection: Axis.vertical,
-                    shrinkWrap: true,
                     itemCount: snapshot.data!.length + 1,
                     itemBuilder: (BuildContext context, int index) {
                       if (index == 0) {
@@ -75,8 +79,16 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                             horizontalPadding: !submitSelected ? 30 : 40,
                                             paddingTop: 10,
                                             borderRadius: 10,
-                                            onPressed: () {
-                                              showConfirmDialog(context, () {});
+                                            onPressed: () async {
+                                              if (selectedWaybills.isNotEmpty) {
+                                                return showDialog(
+                                                    context: context,
+                                                    builder: (BuildContext context) {
+                                                      return OrderUpdateDialog(orderStatusKey: widget.orderStatusKey, selectedWaybills: selectedWaybills, refresh: _refresh);
+                                                    });
+                                              } else {
+                                                await showCoolAlert(context, false, "No waybills selected");
+                                              }
                                             },
                                           ),
                                         )
@@ -101,9 +113,11 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                             : Container();
                       } else {
                         String key = snapshot.data![index - 1].status.key;
-                        dynamic status = Constants.orderStatusRenderMap[key]!['name'];
-                        dynamic statusColor = Constants.orderStatusRenderMap[key]!['color'];
+                        dynamic status = Constants.orderStatusMap[key]!['name'];
+                        dynamic statusColor = Constants.orderStatusMap[key]!['color'];
                         String waybillNo = snapshot.data![index - 1].waybillNo;
+                        String orderID = snapshot.data![index - 1].id;
+                        List<dynamic> remarks = snapshot.data![index - 1].remarks;
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -178,13 +192,30 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                   child: Row(
                                     children: [
                                       Expanded(
-                                          flex: 3,
-                                          child: Padding(
-                                              padding: EdgeInsets.only(left: 20),
-                                              child: Text(
-                                                snapshot.data![index - 1].waybillNo,
-                                                style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
-                                              ))),
+                                        flex: 3,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(left: 20),
+                                          child: Text(
+                                            snapshot.data![index - 1].waybillNo,
+                                            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Container(
+                                          padding: EdgeInsets.only(left: 10, right: 10),
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReviews(orderID: orderID)));
+                                            },
+                                            child: Icon(
+                                              Icons.chat,
+                                              color: remarks.isNotEmpty ? AppColors.primary : Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                       Expanded(
                                         flex: 2,
                                         child: Container(

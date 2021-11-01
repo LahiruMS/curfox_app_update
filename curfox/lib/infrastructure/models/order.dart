@@ -9,31 +9,36 @@ class Order {
   final String customerPhone;
   final OrderStatus status;
   final OrderCity city;
+  final List<dynamic> remarks;
 
-  Order(
-      {required this.id,
-      required this.waybillNo,
-      required this.orderNo,
-      required this.orderableID,
-      required this.orderableType,
-      required this.customerName,
-      required this.customerAddress,
-      required this.customerPhone,
-      required this.status,
-      required this.city});
+  Order({
+    required this.id,
+    required this.waybillNo,
+    required this.orderNo,
+    required this.orderableID,
+    required this.orderableType,
+    required this.customerName,
+    required this.customerAddress,
+    required this.customerPhone,
+    required this.status,
+    required this.city,
+    required this.remarks,
+  });
 
   factory Order.fromJson(Map<String, dynamic> json) {
     return Order(
-        id: json['id'].toString(),
-        waybillNo: json['waybill_number'],
-        orderNo: json['order_no'],
-        orderableID: json['orderable_id'],
-        orderableType: json['orderable_type'],
-        customerName: json['customer_name'],
-        customerAddress: json['customer_address'],
-        customerPhone: json['customer_phone'],
-        status: OrderStatus.fromJson(json['status']),
-        city: OrderCity.fromJson(json['destination_city']));
+      id: json['id'].toString(),
+      waybillNo: json['waybill_number'],
+      orderNo: json['order_no'],
+      orderableID: json['orderable_id'],
+      orderableType: json['orderable_type'],
+      customerName: json['customer_name'],
+      customerAddress: json['customer_address'],
+      customerPhone: json['customer_phone'],
+      status: OrderStatus.fromJson(json['status']),
+      city: OrderCity.fromJson(json['destination_city']),
+      remarks: json['remark'],
+    );
   }
 }
 

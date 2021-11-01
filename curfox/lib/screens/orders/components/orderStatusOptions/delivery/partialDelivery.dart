@@ -12,7 +12,6 @@ class PartialDelivery extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-
             padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.orange['light'],

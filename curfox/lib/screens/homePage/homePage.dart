@@ -166,7 +166,7 @@ class _HomePageState extends State<HomePage> {
                             child: CodDetailedDashboardWidget(
                               depositTitle: "Total COD to be deposited",
                               depositAmount: "240.00",
-                              handTitle: "Total COD in Hand",
+                              handTitle: "Total COD in hand",
                               handAmount: "240.00",
                             ),
                           ),
@@ -180,7 +180,7 @@ class _HomePageState extends State<HomePage> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => OrderList(
-                                                selectedTab: 3,
+                                                selectedTab: 1,
                                               )));
                                 },
                                 child: PickedupCardWidget(
@@ -195,7 +195,7 @@ class _HomePageState extends State<HomePage> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => OrderList(
-                                                selectedTab: 3,
+                                                selectedTab: 1,
                                               )));
                                 },
                                 child: PickedupCardWidget(

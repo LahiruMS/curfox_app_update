@@ -12,16 +12,48 @@ class Constants {
     'returned': 'key_15',
   };
 
-  static final orderStatusRenderMap = {
-    'key_5': {'name': 'PENDING', 'color': AppColors.gray['dark']},
-    'key_6': {'name': 'PICKED UP', 'color': AppColors.primary},
-    'key_7': {'name': 'DELIVERED', 'color': AppColors.primary},
-    'key_8': {'name': 'DISPATCHED', 'color': AppColors.red['light']},
-    'key_12': {'name': 'PENDING', 'color': AppColors.gray['dark']},
-    'key_13': {'name': 'DELIVERED', 'color': AppColors.primary},
-    'key_14': {'name': 'PARTIAL', 'color': AppColors.orange['light']},
-    'key_15': {'name': 'RETURNED', 'color': AppColors.red['light']},
+  static final orderStatusMap = {
+    'key_5': {
+      'name': 'PENDING',
+      'color': AppColors.gray['dark'],
+      'possibleActions': ['key_6']
+    },
+    'key_6': {
+      'name': 'PICKED UP',
+      'color': AppColors.primary,
+      'possibleActions': ['key_7', 'key_8']
+    },
+    'key_7': {
+      'name': 'DELIVERED',
+      'color': AppColors.primary,
+      'possibleActions': [],
+    },
+    'key_8': {
+      'name': 'DISPATCHED',
+      'color': AppColors.red['light'],
+      'possibleActions': [],
+    },
+    'key_12': {
+      'name': 'PENDING',
+      'color': AppColors.gray['dark'],
+      'possibleActions': ['key_13', 'key_14', 'key_15']
+    },
+    'key_13': {
+      'name': 'DELIVERED',
+      'color': AppColors.primary,
+      'possibleActions': [],
+    },
+    'key_14': {
+      'name': 'PARTIAL',
+      'color': AppColors.orange['light'],
+      'possibleActions': [],
+    },
+    'key_15': {
+      'name': 'RETURNED',
+      'color': AppColors.red['light'],
+      'possibleActions': [],
+    },
   };
 
-  static final errorMessages = {'CURFOX-ERROR-DEFAULT': 'Something went wrong, Please try again!'};
+  static final errorMessages = {'CURFOX-ERROR-DEFAULT': 'Something went wrong, please try again!'};
 }

@@ -1,19 +1,24 @@
 import 'dart:typed_data';
-
 import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/orders/components/layout.dart';
+import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:signature/signature.dart';
 
 class OrderDelivery extends StatefulWidget {
-  const OrderDelivery({Key? key}) : super(key: key);
+  const OrderDelivery({Key? key, required this.waybillNo, required this.refresh}) : super(key: key);
+  final String waybillNo;
+  final Function refresh;
 
   @override
   _OrderDeliveryState createState() => _OrderDeliveryState();
 }
 
 class _OrderDeliveryState extends State<OrderDelivery> {
+  dynamic progress;
   TextEditingController _nameController = new TextEditingController();
   TextEditingController _idController = new TextEditingController();
   final SignatureController _controller = SignatureController(
@@ -61,101 +66,108 @@ class _OrderDeliveryState extends State<OrderDelivery> {
 
   @override
   Widget build(BuildContext context) {
-    return OrderDetailLayout(
-      appBarTitle: "DELIVERY",
-      imgFromTop: 590,
-      child: Container(
-        height: 590,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Receiver Name", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w900)),
-            SizedBox(height: 20),
-            buildTextField('Enter the name', _nameController),
-            SizedBox(height: 20),
-            Text("Receiver ID", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w900)),
-            SizedBox(height: 20),
-            buildTextField('Enter the ID', _idController),
-            SizedBox(height: 20),
-            Text("Signature", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w900)),
-            SizedBox(height: 20),
-            Container(
-              decoration: BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.25),
-                    blurRadius: 8,
-                    offset: Offset(0, 2),
+    return ProgressHUD(
+      child: Builder(builder: (context) {
+        progress = ProgressHUD.of(context);
+        return OrderDetailLayout(
+          appBarTitle: "DELIVERY",
+          imgFromTop: 590,
+          child: Container(
+            height: 590,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text("Receiver Name", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w900)),
+                SizedBox(height: 20),
+                buildTextField('Enter the name', _nameController),
+                SizedBox(height: 20),
+                Text("Receiver ID", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w900)),
+                SizedBox(height: 20),
+                buildTextField('Enter the ID', _idController),
+                SizedBox(height: 20),
+                Text("Signature", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w900)),
+                SizedBox(height: 20),
+                Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.25),
+                        blurRadius: 8,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.only(topRight: Radius.circular(10), topLeft: Radius.circular(10)),
-                    child: Signature(
-                      controller: _controller,
-                      height: 150,
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      backgroundColor: Colors.grey.shade400,
-                    ),
+                  child: Column(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.only(topRight: Radius.circular(10), topLeft: Radius.circular(10)),
+                        child: Signature(
+                          controller: _controller,
+                          height: 150,
+                          width: MediaQuery.of(context).size.width * 0.8,
+                          backgroundColor: Colors.grey.shade400,
+                        ),
+                      ),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        decoration: const BoxDecoration(borderRadius: BorderRadius.only(bottomRight: Radius.circular(10), bottomLeft: Radius.circular(10)), color: Colors.black),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          mainAxisSize: MainAxisSize.max,
+                          children: <Widget>[
+                            TextButton(
+                              child: Text("DONE"),
+                              onPressed: () async {
+                                if (_controller.isNotEmpty) {
+                                  final Uint8List? data = await _controller.toPngBytes();
+                                  if (data != null) {
+                                    await Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (BuildContext context) {
+                                          return Scaffold(
+                                            appBar: AppBar(),
+                                            body: Center(
+                                              child: Container(
+                                                color: Colors.grey[300],
+                                                child: Image.memory(data),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  }
+                                }
+                              },
+                            ),
+                            TextButton(
+                              child: Text("CLEAR"),
+                              onPressed: () {
+                                setState(() => _controller.clear());
+                              },
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
                   ),
-                  Container(
-                    width: MediaQuery.of(context).size.width * 0.8,
-                    decoration: const BoxDecoration(borderRadius: BorderRadius.only(bottomRight: Radius.circular(10), bottomLeft: Radius.circular(10)), color: Colors.black),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      mainAxisSize: MainAxisSize.max,
-                      children: <Widget>[
-                        TextButton(
-                          child: Text("DONE"),
-                          onPressed: () async {
-                            if (_controller.isNotEmpty) {
-                              final Uint8List? data = await _controller.toPngBytes();
-                              if (data != null) {
-                                await Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (BuildContext context) {
-                                      return Scaffold(
-                                        appBar: AppBar(),
-                                        body: Center(
-                                          child: Container(
-                                            color: Colors.grey[300],
-                                            child: Image.memory(data),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                );
-                              }
-                            }
-                          },
-                        ),
-                        TextButton(
-                          child: Text("CLEAR"),
-                          onPressed: () {
-                            setState(() => _controller.clear());
-                          },
-                        ),
-                      ],
-                    ),
-                  )
-                ],
-              ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                RoundedButton(
+                  text: 'CONFIRM DELIVERY',
+                  buttonColor: AppColors.primary,
+                  onPressed: () async {
+                    updateOrderStatus(context, [widget.waybillNo], Constants.orderKeys['delivered']!, "Order delivered", progress);
+                  },
+                  horizontalPadding: 50,
+                )
+              ],
             ),
-            SizedBox(
-              height: 20,
-            ),
-            RoundedButton(
-              text: 'CONFIRM DELIVERY',
-              buttonColor: AppColors.primary,
-              onPressed: () {},
-              horizontalPadding: 50,
-            )
-          ],
-        ),
-      ),
+          ),
+        );
+      }),
     );
   }
 }
