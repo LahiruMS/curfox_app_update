@@ -55,9 +55,10 @@ class _HomePageState extends State<HomePage> {
     };
   }
 
-  void initializeHelperStates(String orderType) {
+  void initializeHelperStates(String orderType, int index) {
     StateHelpers.selectedOrderType = orderType;
     StateHelpers.selectedDay = 'Today';
+    StateHelpers.selectedTabIndex = index;
   }
 
   Future<bool> _onBackPressed() async {
@@ -136,7 +137,7 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               GestureDetector(
                                 onTap: () {
-                                  initializeHelperStates('Pickup');
+                                  initializeHelperStates('Pickup', 0);
                                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
                                 child: PendingCardWidget(
@@ -147,7 +148,7 @@ class _HomePageState extends State<HomePage> {
                               ),
                               GestureDetector(
                                 onTap: () {
-                                  initializeHelperStates('Delivery');
+                                  initializeHelperStates('Delivery', 0);
                                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
                                 child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
@@ -174,13 +175,8 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               GestureDetector(
                                 onTap: () {
-                                  initializeHelperStates('Pickup');
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => OrderList(
-                                                selectedTab: 1,
-                                              )));
+                                  initializeHelperStates('Pickup', 1);
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Picked Up",
@@ -189,13 +185,8 @@ class _HomePageState extends State<HomePage> {
                               ),
                               GestureDetector(
                                 onTap: () {
-                                  initializeHelperStates('Delivery');
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => OrderList(
-                                                selectedTab: 1,
-                                              )));
+                                  initializeHelperStates('Delivery', 1);
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Delivered",

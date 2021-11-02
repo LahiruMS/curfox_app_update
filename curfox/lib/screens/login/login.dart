@@ -1,7 +1,7 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
-import 'package:curfox/screens/passwordReset.dart/passwordReset.dart';
+//import 'package:curfox/screens/passwordReset.dart/passwordReset.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
@@ -98,7 +98,7 @@ class _LoginDemoState extends State<Login> {
                               ),
                             ],
                           ),
-                          child: FlatButton(
+                          child: TextButton(
                             onPressed: () async {
                               if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
                                 await showCoolAlert(context, false, 'Please fill all fields');

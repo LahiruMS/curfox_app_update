@@ -4,9 +4,9 @@ import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
-AppBar orderAppBar(BuildContext context, {String title = "", bool showBackArrow = false, required Function onBackPressed}) {
+AppBar orderAppBar(BuildContext context, {String title = "", bool showHomeIcon = true, required Function onBackPressed}) {
   return AppBar(
-    automaticallyImplyLeading: showBackArrow,
+    automaticallyImplyLeading: false,
     backgroundColor: AppColors.primary,
     shape: ContinuousRectangleBorder(
       borderRadius: const BorderRadius.only(
@@ -36,24 +36,26 @@ AppBar orderAppBar(BuildContext context, {String title = "", bool showBackArrow 
               ),
             ),
             Spacer(),
-            Padding(
-              padding: EdgeInsets.only(right: 5.0),
-              child: GestureDetector(
-                onTap: () {
-                  Navigator.pushReplacement(
-                    context,
-                    PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: HomePage()),
-                  );
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: Icon(
-                    Icons.home,
-                    size: 35,
-                  ),
-                ),
-              ),
-            ),
+            showHomeIcon
+                ? Padding(
+                    padding: EdgeInsets.only(right: 5.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacement(
+                          context,
+                          PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: HomePage()),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(18.0),
+                        child: Icon(
+                          Icons.home,
+                          size: 35,
+                        ),
+                      ),
+                    ),
+                  )
+                : Container(),
           ],
         )
       ],

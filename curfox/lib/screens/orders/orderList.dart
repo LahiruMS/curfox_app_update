@@ -9,8 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
 class OrderList extends StatefulWidget {
-  const OrderList({Key? key, this.selectedTab = 0}) : super(key: key);
-  final int selectedTab;
+  const OrderList({Key? key}) : super(key: key);
 
   @override
   _OrderListState createState() => _OrderListState();
@@ -24,7 +23,12 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(vsync: this, initialIndex: widget.selectedTab, length: 4);
+    _tabController = TabController(vsync: this, initialIndex: StateHelpers.selectedTabIndex, length: 4);
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging) {
+        StateHelpers.selectedTabIndex = _tabController.index;
+      }
+    });
     _scrollController = ScrollController();
     _scrollController.addListener(() {
       double currentScrollPosition = _scrollController.position.pixels;

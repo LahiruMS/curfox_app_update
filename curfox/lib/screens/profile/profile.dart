@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/login/login.dart';
+import 'package:curfox/screens/orders/components/orderAppBar.dart';
 import 'package:flutter/material.dart';
 
 class Profile extends StatefulWidget {
@@ -28,42 +29,9 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Stack(
-          children: [
-            Positioned.fill(
-              child: Align(
-                alignment: Alignment.center,
-                child: Text("PROFILE"),
-              ),
-            ),
-            Row(
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
-                    size: 30,
-                  ),
-                ),
-                Spacer(),
-              ],
-            )
-          ],
-        ),
-        backgroundColor: AppColors.primary,
-        shape: ContinuousRectangleBorder(
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(50.0),
-            bottomRight: Radius.circular(50.0),
-          ),
-        ),
-        toolbarHeight: MediaQuery.of(context).orientation == Orientation.portrait ? 90 : 70,
-      ),
+      appBar: orderAppBar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
+        Navigator.of(context).pop();
+      }),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

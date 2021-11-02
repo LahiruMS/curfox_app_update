@@ -174,7 +174,7 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
                   height: 50,
                   width: 200,
                   decoration: BoxDecoration(color: Color(0xFF1E73BE), borderRadius: BorderRadius.circular(30)),
-                  child: FlatButton(
+                  child: TextButton(
                     onPressed: () async {
                       if (_passwordControllerOld.text.isEmpty || _passwordController.text.isEmpty || _passwordControllerConfirm.text.isEmpty) {
                         await showCoolAlert(context, false, 'Please fill all fields');
