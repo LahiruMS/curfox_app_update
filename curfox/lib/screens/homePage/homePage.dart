@@ -21,7 +21,6 @@ class _HomePageState extends State<HomePage> {
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   late Future<List<Order>> futureOrders;
-  late int totalPickups;
 
   @override
   void initState() {

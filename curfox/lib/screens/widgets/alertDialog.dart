@@ -26,7 +26,9 @@ Future showConfirmDialog(BuildContext context, Function onConfirm) async {
     iconHeight: 150,
     loopAnimation: true,
     type: CoolAlertType.confirm,
-    onConfirmBtnTap: onConfirm(),
+    onConfirmBtnTap: () {
+      onConfirm();
+    },
     confirmBtnText: "Yes",
     confirmBtnColor: AppColors.primary,
     onCancelBtnTap: () => Navigator.of(context).pop(),

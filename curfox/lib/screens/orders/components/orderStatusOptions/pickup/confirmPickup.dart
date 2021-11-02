@@ -23,7 +23,7 @@ class ConfirmPickup extends StatelessWidget {
               text: 'CONFIRM PICKUP',
               buttonColor: AppColors.primary,
               onPressed: () async {
-                updateOrderStatus(context, [waybillNo], Constants.orderKeys['pickedUp']!, "Order picked up", progress, refresh: refresh);
+                updateOrderStatus(context, [waybillNo], Constants.orderKeys['pickedUp']!, "Order picked up", progress, refresh: refresh, otherDetails: {}, onSuccess: () {});
               })
         ],
       ),

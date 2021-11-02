@@ -72,14 +72,15 @@ class OrderService {
     }
   }
 
-  static Future<String?> updateStatus(List<String> waybillNumbers, String statusKey) async {
+  static Future<String?> updateStatus(List<String> waybillNumbers, String statusKey, dynamic otherDetails) async {
     try {
       String? token = await CacheService.getJWTToken();
       Map data = {
         "waybill_numbers": waybillNumbers,
         "status_key": statusKey,
-        "other_details": {},
+        "other_details": otherDetails,
       };
+      print(data);
       final response = await http.post(
         Uri.parse('${ApiConstants.baseUrl}${ApiConstants.orderStatusPath}'),
         headers: {

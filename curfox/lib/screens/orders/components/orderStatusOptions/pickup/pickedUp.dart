@@ -5,6 +5,8 @@ import 'package:curfox/screens/orders/components/orderStatusOptions/components/c
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 
+import '../../../orderDelivery.dart';
+
 class PickedUp extends StatelessWidget {
   const PickedUp({Key? key, required this.waybillNo, required this.refresh, this.progress}) : super(key: key);
   final String waybillNo;
@@ -32,7 +34,7 @@ class PickedUp extends StatelessWidget {
                   text: 'DISPATCH',
                   buttonColor: AppColors.red['light']!,
                   onPressed: () {
-                    updateOrderStatus(context, [waybillNo], Constants.orderKeys['dispatched']!, "Order dispatched", progress, refresh: refresh);
+                    updateOrderStatus(context, [waybillNo], Constants.orderKeys['dispatched']!, "Order dispatched", progress, refresh: refresh, otherDetails: {}, onSuccess: () {});
                   }),
               SizedBox(width: 10),
               RoundedButton(
@@ -40,7 +42,7 @@ class PickedUp extends StatelessWidget {
                   buttonColor: AppColors.primary,
                   horizontalPadding: 35,
                   onPressed: () {
-                    updateOrderStatus(context, [waybillNo], Constants.orderKeys['delivered-pickup']!, "Order delivered", progress, refresh: refresh);
+                    Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: waybillNo, refresh: refresh, deliveryKey: Constants.orderKeys['delivered-pickup']!)));
                   }),
               Spacer(),
             ],

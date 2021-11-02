@@ -3,7 +3,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/models/orderReview.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/orderAppBar.dart';
-import 'package:curfox/screens/orders/orderReviews/components/remark.dart';
+import 'package:curfox/screens/orders/components/orderRemark.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
@@ -73,12 +73,8 @@ class _OrderReviewsState extends State<OrderReviews> {
     }
   }
 
-  bool updated = true;
   getRemarks() {
-    if (updated) {
-      updated = false;
-      return OrderService.getRemarks(widget.orderID);
-    }
+    return OrderService.getRemarks(widget.orderID);
   }
 
   Future<bool> _onBackPressed() async {
@@ -99,7 +95,9 @@ class _OrderReviewsState extends State<OrderReviews> {
           builder: (context) {
             progress = ProgressHUD.of(context);
             return Scaffold(
-              appBar: orderAppBar(context, title: "REMARKS"),
+              appBar: orderAppBar(context, title: "REMARKS", onBackPressed: () {
+                Navigator.of(context).pop();
+              }),
               body: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -264,10 +262,9 @@ class _OrderReviewsState extends State<OrderReviews> {
                                                               progress.dismiss();
                                                               if (message == "Success") {
                                                                 FocusScope.of(context).unfocus();
-                                                                updated = true;
-                                                                await showCoolAlert(context, true, "Remark added successfully");
                                                                 restorePostButton();
                                                                 scrollDown();
+                                                                await showCoolAlert(context, true, "Remark added successfully");
                                                               } else {
                                                                 await showCoolAlert(context, false, message!);
                                                               }

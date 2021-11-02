@@ -69,7 +69,6 @@ class _OrderUpdateDialogState extends State<OrderUpdateDialog> {
                       dropdownColor: Colors.white,
                       value: selectedStatus != "" ? selectedStatus : null,
                       items: actions.map<DropdownMenuItem<String>>((String value) {
-                        print(value);
                         return DropdownMenuItem<String>(
                           value: value,
                           child: Text(
@@ -100,8 +99,9 @@ class _OrderUpdateDialogState extends State<OrderUpdateDialog> {
                     horizontalPadding: 45,
                     onPressed: () {
                       if (selectedStatus != "") {
-                        updateOrderStatus(context, widget.selectedWaybills, selectedStatus, "Orders updated successfully", false, refresh: widget.refresh);
-                        Timer(Duration(milliseconds: 2000), () => Navigator.of(context).pop());
+                        updateOrderStatus(context, widget.selectedWaybills, selectedStatus, "Orders updated successfully", false, refresh: widget.refresh, otherDetails: {}, onSuccess: () {
+                          Navigator.of(context).pop();
+                        });
                       }
                     }),
                 SizedBox(

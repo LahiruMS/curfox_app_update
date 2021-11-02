@@ -73,7 +73,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: orderAppBar(context),
+        appBar: orderAppBar(context, onBackPressed: _onBackPressed),
         body: Builder(
           builder: (BuildContext context) {
             return Container(

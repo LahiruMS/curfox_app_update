@@ -7,6 +7,7 @@ import 'package:curfox/screens/orders/components/layout.dart';
 import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/delivered.dart';
 import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/deliveryPending.dart';
 import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/partialDelivery.dart';
+import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/returned.dart';
 import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/confirmPickup.dart';
 import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/pickedUp.dart';
 import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/dispatched.dart';
@@ -44,15 +45,13 @@ class _OrderDetailState extends State<OrderDetail> {
     } else if (key == Constants.orderKeys['dispatched']) {
       return Dispatched();
     } else if (key == Constants.orderKeys['deliveryPending']) {
-      return DeliveryPending(
-        waybillNo: waybillNo,
-        refresh: _refresh,
-        progress: progress,
-      );
+      return DeliveryPending(waybillNo: waybillNo, refresh: _refresh, progress: progress);
     } else if (key == Constants.orderKeys['delivered'] || key == Constants.orderKeys['delivered-pickup']) {
       return Delivered();
     } else if (key == Constants.orderKeys['partiallyDelivered']) {
       return PartialDelivery();
+    } else if (key == Constants.orderKeys['returned']) {
+      return Returned();
     } else {
       return Container();
     }
@@ -85,6 +84,7 @@ class _OrderDetailState extends State<OrderDetail> {
               String waybillNo = snapshot.data!.waybillNo;
               String key = snapshot.data!.status.key;
               return OrderDetailLayout(
+                onBackPressed: _onBackPressed,
                 imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
                 child: Container(
                   height: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
@@ -111,6 +111,7 @@ class _OrderDetailState extends State<OrderDetail> {
               );
             } else {
               return OrderDetailLayout(
+                onBackPressed: _onBackPressed,
                 child: Container(
                   height: 360,
                   child: LoadingIndicator(),

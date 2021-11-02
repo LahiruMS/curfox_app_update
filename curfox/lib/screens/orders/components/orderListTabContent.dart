@@ -5,7 +5,7 @@ import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/noOrderComponent.dart';
 import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
 import 'package:curfox/screens/orders/orderDetails.dart';
-import 'package:curfox/screens/orders/orderReviews/orderRemarks.dart';
+import 'package:curfox/screens/orders/orderRemarks.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';

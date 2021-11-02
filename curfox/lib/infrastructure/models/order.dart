@@ -10,20 +10,23 @@ class Order {
   final OrderStatus status;
   final OrderCity city;
   final List<dynamic> remarks;
+  final String createdAt;
+  final String updatedAt;
 
-  Order({
-    required this.id,
-    required this.waybillNo,
-    required this.orderNo,
-    required this.orderableID,
-    required this.orderableType,
-    required this.customerName,
-    required this.customerAddress,
-    required this.customerPhone,
-    required this.status,
-    required this.city,
-    required this.remarks,
-  });
+  Order(
+      {required this.id,
+      required this.waybillNo,
+      required this.orderNo,
+      required this.orderableID,
+      required this.orderableType,
+      required this.customerName,
+      required this.customerAddress,
+      required this.customerPhone,
+      required this.status,
+      required this.city,
+      required this.remarks,
+      required this.createdAt,
+      required this.updatedAt});
 
   factory Order.fromJson(Map<String, dynamic> json) {
     return Order(
@@ -38,44 +41,27 @@ class Order {
       status: OrderStatus.fromJson(json['status']),
       city: OrderCity.fromJson(json['destination_city']),
       remarks: json['remark'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
     );
   }
 }
 
 class OrderStatus {
-  //final int id;
   final String key;
   final String name;
-//  final String description;
-//   final bool is_branch_status;
-//  final bool is_core_status;
-//  final String icon;
+  final String description;
   final String color;
   final String createdAt;
   final String updatedAt;
 
-  OrderStatus(
-      {
-      //required this.id,
-      required this.key,
-      required this.name,
-      // required this.description,
-      // required this.is_branch_status,
-      // required this.is_core_status,
-      // required this.icon,
-      required this.color,
-      required this.createdAt,
-      required this.updatedAt});
+  OrderStatus({required this.key, required this.name, required this.description, required this.color, required this.createdAt, required this.updatedAt});
 
   factory OrderStatus.fromJson(Map<String, dynamic> json) {
     return OrderStatus(
-      // id: json['id'],
       key: json['key'],
       name: json['name'],
-      // description: json['description'],
-      // is_branch_status: json['is_branch_status'],
-      // is_core_status: json['is_core_status'],
-      // icon: json['icon'],
+      description: json['description'],
       color: json['color'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
@@ -87,18 +73,12 @@ class OrderCity {
   final int id;
   final String name;
 
-  OrderCity({required this.id, required this.name
-      // required this.description,
-      // required this.created_at,
-      // required this.updated_at
-      });
+  OrderCity({required this.id, required this.name});
 
   factory OrderCity.fromJson(Map<String, dynamic> json) {
     return OrderCity(
       id: json['id'],
       name: json['name'],
-      // created_at: json['created_at'],
-      // updated_at: json['updated_at'],
     );
   }
 }

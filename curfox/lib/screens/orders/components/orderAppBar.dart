@@ -4,7 +4,7 @@ import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
-AppBar orderAppBar(BuildContext context, {String title = "", bool showBackArrow = false}) {
+AppBar orderAppBar(BuildContext context, {String title = "", bool showBackArrow = false, required Function onBackPressed}) {
   return AppBar(
     automaticallyImplyLeading: showBackArrow,
     backgroundColor: AppColors.primary,
@@ -25,6 +25,16 @@ AppBar orderAppBar(BuildContext context, {String title = "", bool showBackArrow 
         ),
         Row(
           children: [
+            GestureDetector(
+              onTap: () {
+                onBackPressed();
+              },
+              child: Icon(
+                Icons.arrow_back,
+                color: Colors.white,
+                size: 30,
+              ),
+            ),
             Spacer(),
             Padding(
               padding: EdgeInsets.only(right: 5.0),

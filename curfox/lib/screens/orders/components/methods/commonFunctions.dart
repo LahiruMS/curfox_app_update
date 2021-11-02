@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 
-void updateOrderStatus(BuildContext context, List<String> waybills, String orderKey, String successMessage, dynamic progress, {dynamic refresh = false}) async {
+void updateOrderStatus(BuildContext context, List<String> waybills, String orderKey, String successMessage, dynamic progress,
+    {dynamic refresh = false, required dynamic otherDetails, required Function onSuccess}) async {
   try {
     try {
       progress.show();
     } catch (e) {}
-    String? message = await OrderService.updateStatus(waybills, orderKey);
+    String? message = await OrderService.updateStatus(waybills, orderKey, otherDetails);
     try {
       progress.dismiss();
     } catch (e) {}
@@ -16,6 +17,7 @@ void updateOrderStatus(BuildContext context, List<String> waybills, String order
       if (refresh != false) {
         refresh();
       }
+      onSuccess();
     } else {
       await showCoolAlert(context, false, message!);
     }

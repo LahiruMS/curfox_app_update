@@ -4,10 +4,11 @@ import 'package:lottie/lottie.dart';
 import 'orderAppBar.dart';
 
 class OrderDetailLayout extends StatefulWidget {
-  const OrderDetailLayout({Key? key, required this.child, this.imgFromTop = 360, this.appBarTitle = ""}) : super(key: key);
+  const OrderDetailLayout({Key? key, required this.child, this.imgFromTop = 360, this.appBarTitle = "", required this.onBackPressed}) : super(key: key);
   final Widget child;
   final String appBarTitle;
   final double imgFromTop;
+  final Function onBackPressed;
 
   @override
   _OrderDetailLayoutState createState() => _OrderDetailLayoutState();
@@ -59,6 +60,7 @@ class _OrderDetailLayoutState extends State<OrderDetailLayout> {
       appBar: orderAppBar(
         context,
         title: widget.appBarTitle,
+        onBackPressed: widget.onBackPressed
       ),
       body: Builder(
         builder: (context) {

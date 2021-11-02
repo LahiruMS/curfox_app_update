@@ -33,7 +33,7 @@ class CustomerInformation extends StatelessWidget {
           style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w900),
         ),
         SizedBox(height: 25),
-        buildInfoRow("Date", order!.status.updatedAt.substring(0, 10)),
+        buildInfoRow("Date", order!.updatedAt.substring(0, 10)),
         SizedBox(height: 5),
         buildInfoRow("Customer Name", order!.customerName),
         SizedBox(height: 5),

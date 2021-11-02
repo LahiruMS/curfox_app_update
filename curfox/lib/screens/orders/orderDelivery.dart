@@ -1,17 +1,18 @@
 import 'dart:typed_data';
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/orders/components/layout.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:signature/signature.dart';
 
 class OrderDelivery extends StatefulWidget {
-  const OrderDelivery({Key? key, required this.waybillNo, required this.refresh}) : super(key: key);
+  const OrderDelivery({Key? key, required this.waybillNo, required this.refresh, required this.deliveryKey}) : super(key: key);
   final String waybillNo;
   final Function refresh;
+  final String deliveryKey;
 
   @override
   _OrderDeliveryState createState() => _OrderDeliveryState();
@@ -72,6 +73,9 @@ class _OrderDeliveryState extends State<OrderDelivery> {
         return OrderDetailLayout(
           appBarTitle: "DELIVERY",
           imgFromTop: 590,
+          onBackPressed: () {
+            Navigator.of(context).pop();
+          },
           child: Container(
             height: 590,
             child: Column(
@@ -159,7 +163,18 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                   text: 'CONFIRM DELIVERY',
                   buttonColor: AppColors.primary,
                   onPressed: () async {
-                    updateOrderStatus(context, [widget.waybillNo], Constants.orderKeys['delivered']!, "Order delivered", progress);
+                    if (_nameController.text != "" && _idController.text != "") {
+                      updateOrderStatus(context, [widget.waybillNo], widget.deliveryKey, "Order delivered", progress,
+                          refresh: widget.refresh,
+                          otherDetails: {
+                            "receiver_name": _nameController.text,
+                            "receiver_id": _idController.text,
+                          }, onSuccess: () {
+                        Navigator.of(context).pop();
+                      });
+                    } else {
+                      await showCoolAlert(context, false, "Please fill in all the details");
+                    }
                   },
                   horizontalPadding: 50,
                 )

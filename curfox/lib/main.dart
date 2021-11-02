@@ -15,10 +15,11 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+
   Future<bool> checkLoginStatus() async {
+    await CacheService.checkFirstRun();
     bool status = await CacheService.getLoggedInStatus();
-    if (status == true) {
-    } else {
+    if (status != true) {
       status = false;
     }
     return status;

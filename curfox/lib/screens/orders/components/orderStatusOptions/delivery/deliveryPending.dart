@@ -1,10 +1,12 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
-import 'package:curfox/screens/orders/delivery/orderDelivery.dart';
+import 'package:curfox/screens/orders/orderDelivery.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
+
+import '../../../orderDeliveryPartial.dart';
 
 class DeliveryPending extends StatelessWidget {
   const DeliveryPending({Key? key, required this.waybillNo, required this.refresh, this.progress}) : super(key: key);
@@ -25,9 +27,7 @@ class DeliveryPending extends StatelessWidget {
             text: 'PARTIAL DELIVERY',
             buttonColor: AppColors.orange['light']!,
             onPressed: () {
-              showConfirmDialog(context, () {
-                updateOrderStatus(context, [waybillNo], Constants.orderKeys['partiallyDelivered']!, "Order partially delivered", progress, refresh: refresh);
-              });
+              Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNo: waybillNo, refresh: refresh)));
             },
           ),
           SizedBox(
@@ -41,7 +41,9 @@ class DeliveryPending extends StatelessWidget {
                 buttonColor: AppColors.red['light']!,
                 onPressed: () {
                   showConfirmDialog(context, () {
-                    updateOrderStatus(context, [waybillNo], Constants.orderKeys['returned']!, "Order returned", progress, refresh: refresh);
+                    updateOrderStatus(context, [waybillNo], Constants.orderKeys['returned']!, "Order returned", progress, refresh: refresh, otherDetails: {}, onSuccess: () {
+                      Navigator.of(context).pop();
+                    });
                   });
                 },
               ),
@@ -49,7 +51,7 @@ class DeliveryPending extends StatelessWidget {
                 text: 'DELIVERY',
                 buttonColor: AppColors.primary,
                 onPressed: () {
-                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: waybillNo, refresh: refresh)));
+                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: waybillNo, refresh: refresh, deliveryKey: Constants.orderKeys['delivered']!)));
                 },
               )
             ],
