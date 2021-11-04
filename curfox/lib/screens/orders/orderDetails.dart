@@ -87,9 +87,9 @@ class _OrderDetailState extends State<OrderDetail> {
               String key = snapshot.data!.status.key;
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
-                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 420,
+                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 500 : 420,
                 child: Container(
-                  height: key == Constants.orderKeys['deliveryPending'] ? 450 : 420,
+                  height: key == Constants.orderKeys['deliveryPending'] ? 500 : 420,
                   child: RefreshIndicator(
                     key: _refreshIndicatorKey,
                     onRefresh: _refresh,
