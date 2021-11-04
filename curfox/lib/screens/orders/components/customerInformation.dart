@@ -42,7 +42,7 @@ class CustomerInformation extends StatelessWidget {
         buildInfoRow("Phone Number", order!.customerPhone),
         SizedBox(height: 5),
         buildInfoRow("City", order!.city.name),
-        SizedBox(height: 30),
+        SizedBox(height: 5),
       ],
     );
   }

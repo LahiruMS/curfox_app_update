@@ -163,7 +163,7 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                   text: 'CONFIRM DELIVERY',
                   buttonColor: AppColors.primary,
                   onPressed: () async {
-                    if (_nameController.text != "" && _idController.text != "") {
+                    if (_nameController.text != "") {
                       updateOrderStatus(context, [widget.waybillNo], widget.deliveryKey, "Order delivered", progress,
                           refresh: widget.refresh,
                           otherDetails: {
@@ -173,7 +173,7 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                         Navigator.of(context).pop();
                       });
                     } else {
-                      await showCoolAlert(context, false, "Please fill in all the details");
+                      await showCoolAlert(context, false, "Please fill in the receiver's name");
                     }
                   },
                   horizontalPadding: 50,
