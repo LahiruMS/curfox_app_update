@@ -1,4 +1,4 @@
-# curfox
+# Curfox
 
 A new Flutter project.
 
