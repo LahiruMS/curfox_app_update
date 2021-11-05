@@ -37,8 +37,37 @@ android {
         applicationId "com.curfox.curfox"
         minSdkVersion 18
         targetSdkVersion 30
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+    }
+    flavorDimensions "app"
+    productFlavors {
+
+        dev {
+            dimension "app"
+            applicationId "com.curfox.dev"
+            versionCode 1
+            versionName "1.0"
+        }
+
+        mng {
+            dimension "app"
+            applicationId "com.curfox.mng"
+            versionCode 1
+            versionName "1.0"
+        }
+
+        jhatta {
+            dimension "app"
+            applicationId "com.curfox.jhatta"
+            versionCode 1
+            versionName "1.0"
+        }
+
+        blueWagon {
+            dimension "app"
+            applicationId "com.curfox.blueWagon"
+            versionCode 1
+            versionName "1.0"
+        }
     }
 
     buildTypes {

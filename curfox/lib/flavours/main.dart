@@ -1,21 +1,22 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:curfox/helpers/appConfig.dart';
+import 'package:curfox/helpers/appHttpOverrides.dart';
+import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/services/apiConstants.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
-import 'helpers/appHttpOverrides.dart';
-import 'helpers/cacheService.dart';
 
-void main() {
+void mainCommon(String appName) {
   HttpOverrides.global = new AppHttpOverrides();
-  runApp(MyApp());
+  ApiConstants.initBaseURL(appName);
 }
 
 class MyApp extends StatelessWidget {
-
   Future<bool> checkLoginStatus() async {
     await CacheService.checkFirstRun();
     bool status = await CacheService.getLoggedInStatus();
@@ -37,9 +38,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var config = AppConfig.of(context);
+    return _buildApp(config!.appDisplayName);
+  }
+
+  Widget _buildApp(String appName) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Curfox',
+      title: appName,
       theme: ThemeData(
         primarySwatch: Colors.blue,
         primaryColor: AppColors.primary,

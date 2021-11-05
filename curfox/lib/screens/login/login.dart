@@ -1,3 +1,4 @@
+import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
@@ -51,6 +52,7 @@ class _LoginDemoState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
+    var config = AppConfig.of(context);
     return ProgressHUD(
       child: Builder(
         builder: (context) {
@@ -75,7 +77,7 @@ class _LoginDemoState extends State<Login> {
                       Padding(
                         padding: const EdgeInsets.only(top: 30.0),
                         child: Center(
-                          child: Container(child: Image.asset('assets/images/curfox_logo.png', width: 300, height: 300, fit: BoxFit.fill)),
+                          child: Container(child: Image.asset('assets/images/${config!.appLogo}.png', width: 300, height: 300, fit: BoxFit.fill)),
                         ),
                       ),
                       buildTextField('Email', 'Enter valid email', Icons.person, _emailController, false),
@@ -125,7 +127,7 @@ class _LoginDemoState extends State<Login> {
                           ),
                         ),
                       ),
-                      SizedBox(height:60),
+                      SizedBox(height: 60),
                       // Padding(
                       //     padding: const EdgeInsets.only(top: 60),
                       //     child: Container(
