@@ -1,16 +1,15 @@
 import 'package:curfox/helpers/appConfig.dart';
+import 'package:curfox/infrastructure/services/apiConstants.dart';
 import 'package:flutter/material.dart';
 import 'main.dart';
 
 void main() {
-  String appName = "MNG";
   Widget configuredApp = AppConfig(
-    appDisplayName: appName,
+    appDisplayName: "MNG",
     appLogo: "mng_logo",
-    appInternalId: 2,
     child: MyApp(),
   );
 
-  mainCommon(appName);
+  mainCommon(apiUrl: ApiConstants.baseUrlMNG);
   runApp(configuredApp);
 }

@@ -11,16 +11,4 @@ class ApiConstants {
   static String orderPath = "/api/rider/order";
   static String orderStatusPath = "/api/admin/order/status-update";
   static String orderReviewPath = "/api/admin/order/orderID/remark";
-
-  static void initBaseURL(String appName){
-    if(appName=="Jhatta"){
-      baseUrl=baseUrlJhatta;
-    }else if(appName=="MNG"){
-      baseUrl=baseUrlMNG;
-    }else if(appName=="Blue Wagon"){
-      baseUrl=baseUrlBlueWagon;
-    }else{
-      baseUrl=baseUrlDev;
-    }
-  }
 }

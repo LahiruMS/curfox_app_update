@@ -11,9 +11,9 @@ import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 
-void mainCommon(String appName) {
+void mainCommon({required String apiUrl}) {
   HttpOverrides.global = new AppHttpOverrides();
-  ApiConstants.initBaseURL(appName);
+  ApiConstants.baseUrl = apiUrl;
 }
 
 class MyApp extends StatelessWidget {

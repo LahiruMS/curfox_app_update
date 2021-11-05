@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppConfig extends InheritedWidget {
-  AppConfig({required this.appDisplayName, required this.appLogo, required this.appInternalId, required Widget child}) : super(child: child);
+  AppConfig({required this.appDisplayName, required this.appLogo, required Widget child}) : super(child: child);
 
   final String appDisplayName;
   final String appLogo;
-  final int appInternalId;
 
   static AppConfig? of(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<AppConfig>();
