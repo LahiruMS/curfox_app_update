@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
@@ -17,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
+import 'orderRemarks.dart';
 
 class OrderDetail extends StatefulWidget {
   const OrderDetail({Key? key, required this.orderID}) : super(key: key);
@@ -85,9 +87,9 @@ class _OrderDetailState extends State<OrderDetail> {
               String key = snapshot.data!.status.key;
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
-                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 500 : 420,
                 child: Container(
-                  height: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                  height: key == Constants.orderKeys['deliveryPending'] ? 500 : 420,
                   child: RefreshIndicator(
                     key: _refreshIndicatorKey,
                     onRefresh: _refresh,
@@ -101,6 +103,43 @@ class _OrderDetailState extends State<OrderDetail> {
                           shrinkWrap: true,
                           children: [
                             CustomerInformation(order: snapshot.data),
+                            snapshot.data!.remarks.isNotEmpty
+                                ? Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Latest remark",
+                                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+                                      ),
+                                      Flexible(
+                                        child: Text(
+                                          snapshot.data!.remarks.last['remark'],
+                                          textAlign: TextAlign.right,
+                                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                                        ),
+                                      )
+                                    ],
+                                  )
+                                : Container(),
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(0, 10, 0, 0),
+                              child: Row(
+                                children: [
+                                  Spacer(),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReviews(orderID: widget.orderID)));
+                                    },
+                                    child: Icon(
+                                      Icons.chat,
+                                      color: snapshot.data!.remarks.isNotEmpty ? AppColors.primary : Colors.black,
+                                      size: 30,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 5),
                             buildButtons(waybillNo, key),
                           ],
                         ),
@@ -113,7 +152,7 @@ class _OrderDetailState extends State<OrderDetail> {
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
                 child: Container(
-                  height: 360,
+                  height: 420,
                   child: LoadingIndicator(),
                 ),
               );

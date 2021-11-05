@@ -7,19 +7,14 @@ import 'package:curfox/infrastructure/services/apiConstants.dart';
 import 'package:http/http.dart' as http;
 
 class OrderService {
-  static Future<List<Order>> fetchOrders({String key = 'All', String day = "Today"}) async {
+  static Future<List<Order>> fetchOrders({String key = 'All'}) async {
     try {
       String? token = await CacheService.getJWTToken();
-      Map<String, dynamic> queryParameters = {};
+      Map<String, dynamic> queryParameters = {
+        "noPagination":''
+      };
       if (key != "All") {
         queryParameters['filter[status]'] = key;
-      }
-      if (day == 'Today') {
-        String today = DateTime.now().toString().substring(0, 10);
-        queryParameters['filter[status_date]'] = '$today to $today';
-      } else {
-        String yesterday = DateTime.now().subtract(Duration(days: 1)).toString().substring(0, 10);
-        queryParameters['filter[status_date]'] = '$yesterday to $yesterday';
       }
       var uri = Uri.https(ApiConstants.baseUrl.replaceAll('https://', ''), ApiConstants.orderPath, queryParameters);
       final response = await http.get(
