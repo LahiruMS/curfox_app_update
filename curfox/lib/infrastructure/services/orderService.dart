@@ -117,7 +117,7 @@ class OrderService {
         'other_details[receiver_id]': otherDetails['receiver_id'],
         'waybill_numbers[]': waybillNumbers[0],
       });
-      print(request.fields);
+
       request.files.add(await http.MultipartFile.fromPath(
         'file',
         signature.path,
