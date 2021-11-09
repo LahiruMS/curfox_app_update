@@ -85,11 +85,24 @@ class _OrderDetailState extends State<OrderDetail> {
             if (snapshot.hasData) {
               String waybillNo = snapshot.data!.waybillNo;
               String key = snapshot.data!.status.key;
+              bool hasRemark = snapshot.data!.remarks.isNotEmpty;
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
-                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 500 : 420,
+                imgFromTop: key == Constants.orderKeys['deliveryPending']
+                    ? hasRemark
+                        ? 520
+                        : 480
+                    : hasRemark
+                        ? 450
+                        : 410,
                 child: Container(
-                  height: key == Constants.orderKeys['deliveryPending'] ? 500 : 420,
+                  height: key == Constants.orderKeys['deliveryPending']
+                      ? hasRemark
+                          ? 520
+                          : 480
+                      : hasRemark
+                          ? 450
+                          : 410,
                   child: RefreshIndicator(
                     key: _refreshIndicatorKey,
                     onRefresh: _refresh,
@@ -103,7 +116,7 @@ class _OrderDetailState extends State<OrderDetail> {
                           shrinkWrap: true,
                           children: [
                             CustomerInformation(order: snapshot.data),
-                            snapshot.data!.remarks.isNotEmpty
+                            hasRemark
                                 ? Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
@@ -121,8 +134,37 @@ class _OrderDetailState extends State<OrderDetail> {
                                     ],
                                   )
                                 : Container(),
+                            hasRemark
+                                ? Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Spacer(),
+                                          Text(
+                                            snapshot.data!.remarks.last['remarkBy']['first_name'] + " " + snapshot.data!.remarks.last['remarkBy']['last_name'],
+                                            textAlign: TextAlign.right,
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.primary),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 3),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Spacer(),
+                                          Text(
+                                            DateTime.parse(snapshot.data!.remarks.last['created_at']).toLocal().toString().substring(0, 16),
+                                            textAlign: TextAlign.right,
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black.withOpacity(0.7)),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  )
+                                : Container(),
                             Padding(
-                              padding: EdgeInsets.fromLTRB(0, 10, 0, 0),
+                              padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                               child: Row(
                                 children: [
                                   Spacer(),
@@ -152,7 +194,7 @@ class _OrderDetailState extends State<OrderDetail> {
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
                 child: Container(
-                  height: 420,
+                  height: 410,
                   child: LoadingIndicator(),
                 ),
               );
