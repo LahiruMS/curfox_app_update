@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/orders/components/layout.dart';
@@ -7,6 +9,7 @@ import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:signature/signature.dart';
+import 'package:path_provider/path_provider.dart';
 
 class OrderDelivery extends StatefulWidget {
   const OrderDelivery({Key? key, required this.waybillNo, required this.refresh, required this.deliveryKey}) : super(key: key);
@@ -29,6 +32,14 @@ class _OrderDeliveryState extends State<OrderDelivery> {
     onDrawStart: () => print('onDrawStart called!'),
     onDrawEnd: () => print('onDrawEnd called!'),
   );
+
+  Future<File> writeToFile(Uint8List? byteList) async {
+    Directory tempDir = await getTemporaryDirectory();
+    String tempPath = tempDir.path;
+    var filePath = tempPath + '/file_01.png';
+    File file = await File(filePath).writeAsBytes(byteList!);
+    return file;
+  }
 
   Widget buildTextField(String hint, TextEditingController controller) {
     return TextField(
@@ -164,14 +175,24 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                   buttonColor: AppColors.primary,
                   onPressed: () async {
                     if (_nameController.text != "") {
-                      updateOrderStatus(context, [widget.waybillNo], widget.deliveryKey, "Order delivered", progress,
-                          refresh: widget.refresh,
-                          otherDetails: {
-                            "receiver_name": _nameController.text,
-                            "receiver_id": _idController.text,
-                          }, onSuccess: () {
-                        Navigator.of(context).pop();
-                      });
+                      Uint8List? pngBytes = await _controller.toPngBytes();
+                      File signature = await writeToFile(pngBytes);
+                      updateOrderStatus(
+                        context,
+                        [widget.waybillNo],
+                        widget.deliveryKey,
+                        "Order delivered",
+                        progress,
+                        refresh: widget.refresh,
+                        otherDetails: {
+                          "receiver_name": _nameController.text,
+                          "receiver_id": _idController.text,
+                        },
+                        signature: signature,
+                        onSuccess: () {
+                          Navigator.of(context).pop();
+                        },
+                      );
                     } else {
                       await showCoolAlert(context, false, "Please fill in the receiver's name");
                     }
