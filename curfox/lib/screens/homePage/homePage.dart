@@ -57,7 +57,6 @@ class _HomePageState extends State<HomePage> {
 
   void initializeHelperStates(String orderType, int index) {
     StateHelpers.selectedOrderType = orderType;
-    StateHelpers.selectedDay = 'Today';
     StateHelpers.selectedTabIndex = index;
   }
 

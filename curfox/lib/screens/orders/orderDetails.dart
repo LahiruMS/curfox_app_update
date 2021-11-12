@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
@@ -17,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
+import 'orderRemarks.dart';
 
 class OrderDetail extends StatefulWidget {
   const OrderDetail({Key? key, required this.orderID}) : super(key: key);
@@ -83,11 +85,24 @@ class _OrderDetailState extends State<OrderDetail> {
             if (snapshot.hasData) {
               String waybillNo = snapshot.data!.waybillNo;
               String key = snapshot.data!.status.key;
+              bool hasRemark = snapshot.data!.remarks.isNotEmpty;
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
-                imgFromTop: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                imgFromTop: key == Constants.orderKeys['deliveryPending']
+                    ? hasRemark
+                        ? 520
+                        : 480
+                    : hasRemark
+                        ? 450
+                        : 410,
                 child: Container(
-                  height: key == Constants.orderKeys['deliveryPending'] ? 450 : 360,
+                  height: key == Constants.orderKeys['deliveryPending']
+                      ? hasRemark
+                          ? 520
+                          : 480
+                      : hasRemark
+                          ? 450
+                          : 410,
                   child: RefreshIndicator(
                     key: _refreshIndicatorKey,
                     onRefresh: _refresh,
@@ -101,6 +116,72 @@ class _OrderDetailState extends State<OrderDetail> {
                           shrinkWrap: true,
                           children: [
                             CustomerInformation(order: snapshot.data),
+                            hasRemark
+                                ? Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Latest remark",
+                                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+                                      ),
+                                      Flexible(
+                                        child: Text(
+                                          snapshot.data!.remarks.last['remark'],
+                                          textAlign: TextAlign.right,
+                                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                                        ),
+                                      )
+                                    ],
+                                  )
+                                : Container(),
+                            hasRemark
+                                ? Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Spacer(),
+                                          Text(
+                                            snapshot.data!.remarks.last['remarkBy']['first_name'] + " " + snapshot.data!.remarks.last['remarkBy']['last_name'],
+                                            textAlign: TextAlign.right,
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.primary),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 3),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Spacer(),
+                                          Text(
+                                            DateTime.parse(snapshot.data!.remarks.last['created_at']).toLocal().toString().substring(0, 16),
+                                            textAlign: TextAlign.right,
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black.withOpacity(0.7)),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  )
+                                : Container(),
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+                              child: Row(
+                                children: [
+                                  Spacer(),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReviews(orderID: widget.orderID)));
+                                    },
+                                    child: Icon(
+                                      Icons.chat,
+                                      color: snapshot.data!.remarks.isNotEmpty ? AppColors.primary : Colors.black,
+                                      size: 30,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 5),
                             buildButtons(waybillNo, key),
                           ],
                         ),
@@ -113,7 +194,7 @@ class _OrderDetailState extends State<OrderDetail> {
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
                 child: Container(
-                  height: 360,
+                  height: 410,
                   child: LoadingIndicator(),
                 ),
               );

@@ -34,6 +34,7 @@ dependencies:
   page_transition: ^2.0.4
   avatar_glow: ^2.0.1
   shared_preferences: ^2.0.5
+  path_provider:
   cool_alert:
     path: ./packages/flutter_cool_alert-master/
 

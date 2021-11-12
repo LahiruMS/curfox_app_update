@@ -1,6 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/noOrderComponent.dart';
 import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
@@ -43,7 +43,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   }
 
   Future<dynamic> _getOrders() async {
-    return OrderService.fetchOrders(key: widget.orderStatusKey, day: StateHelpers.selectedDay);
+    return OrderService.fetchOrders(key: widget.orderStatusKey);
   }
 
   @override
@@ -96,13 +96,19 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                   Container(
                                     margin: EdgeInsets.fromLTRB(0, 0, 20, 10),
                                     child: RoundedButton(
-                                      text: !submitSelected ? "Bulk Submit" : "Cancel",
+                                      text: !submitSelected ? "Select all" : "Cancel",
                                       buttonColor: !submitSelected ? AppColors.primary : AppColors.red['light']!,
-                                      horizontalPadding: !submitSelected ? 30 : 40,
+                                      horizontalPadding: !submitSelected ? 30 : 37,
                                       paddingTop: 10,
                                       borderRadius: 10,
                                       onPressed: () {
                                         setState(() {
+                                          selectedWaybills.clear();
+                                          if (!submitSelected) {
+                                            for (Order order in snapshot.data!) {
+                                              selectedWaybills.add(order.waybillNo);
+                                            }
+                                          }
                                           submitSelected = !submitSelected;
                                         });
                                       },
