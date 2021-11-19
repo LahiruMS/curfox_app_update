@@ -1,5 +1,6 @@
 class ApiConstants {
   static String baseUrlDev = "https://mng.dev-api.curfox.com";
+  static String baseUrlJhattaDev = "https://jhatta.dev-staff.curfox.com";
   static String baseUrlJhatta = "https://jhatta.api.curfox.com";
   static String baseUrlMNG = "https://mngdelivery.api.curfox.com";
   static String baseUrlBlueWagon = "https://bluewagon.api.curfox.com";

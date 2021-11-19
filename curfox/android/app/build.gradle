@@ -53,6 +53,13 @@ android {
             versionName flutterVersionName
         }
 
+        jhattaDev {
+            dimension "app"
+            applicationId "com.curfox.jhatta.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
         mng {
             dimension "app"
             applicationId "com.curfox.mng"
