@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/login/login.dart';
@@ -28,6 +29,7 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
+    var config = AppConfig.of(context);
     return Scaffold(
       appBar: orderAppBar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
         Navigator.of(context).pop();
@@ -51,14 +53,14 @@ class _ProfileState extends State<Profile> {
                 Icon(
                   Icons.account_circle_rounded,
                   size: MediaQuery.of(context).orientation == Orientation.portrait ? MediaQuery.of(context).size.width * 0.3 : MediaQuery.of(context).size.width * 0.15,
-                  color: Colors.black.withOpacity(0.85),
+                  color: Colors.black.withOpacity(0.75),
                 ),
                 SizedBox(height: 10),
-                Text(userDataMap['first_name'] ?? '', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
-                SizedBox(height: 20),
+                Text(userDataMap['first_name'] ?? '', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800)),
+                SizedBox(height: 8),
                 Container(
                   width: MediaQuery.of(context).size.width * 0.4,
-                  height: 13,
+                  height: 7,
                   margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                   padding: EdgeInsets.all(30),
                   alignment: Alignment.center,
@@ -75,7 +77,9 @@ class _ProfileState extends State<Profile> {
                     ],
                   ),
                 ),
-                SizedBox(height: 45),
+                SizedBox(height: 8),
+                Text(config!.appDisplayName, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+                SizedBox(height: 35),
                 dataView("Name", "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
                 dataView("Email", userDataMap['email'] ?? ''),
                 dataView("Warehouse", "${userDataMap['phone'] ?? ''}"),
@@ -85,13 +89,27 @@ class _ProfileState extends State<Profile> {
                     await CacheService.clearPref();
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Login()));
                   },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.logout, size: 30),
-                      SizedBox(height: 60, width: 20),
-                      Text("Logout", style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w800)),
-                    ],
+                  child: Container(
+                    width: MediaQuery.of(context).size.width*0.5,
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.75),
+                      borderRadius: BorderRadius.all(Radius.circular(10)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.5),
+                          blurRadius: 8,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.logout, size: 30, color: Colors.white,),
+                        SizedBox(height: 55, width: 20),
+                        Text("Logout", style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
+                      ],
+                    ),
                   ),
                 ),
                 SizedBox(height: 60),
@@ -119,7 +137,7 @@ class _ProfileState extends State<Profile> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.primary,
-            borderRadius: BorderRadius.all(Radius.circular(130)),
+            borderRadius: BorderRadius.all(Radius.circular(10)),
             boxShadow: [
               BoxShadow(
                 color: Colors.grey.withOpacity(0.5),
