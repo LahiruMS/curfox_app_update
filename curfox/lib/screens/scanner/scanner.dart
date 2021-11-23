@@ -57,7 +57,7 @@ class _ScannerState extends State<Scanner> {
         width: MediaQuery.of(context).orientation == Orientation.portrait ? 0 : 10,
       ),
       RoundedButton(
-        text: 'Clear waybills',
+        text: 'Clear Waybills',
         buttonColor: AppColors.red['light']!,
         horizontalPadding: 48,
         paddingTop: 0,
