@@ -1,8 +1,10 @@
+import 'package:curfox/helpers/customIcons.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
+import 'package:curfox/screens/homePage/components/modalBottomSheet.dart';
 import 'package:curfox/screens/orders/orderList.dart';
 import 'package:curfox/screens/profile/profile.dart';
 import 'package:curfox/screens/homePage/components/codDashboard.dart';
@@ -92,6 +94,14 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                   Spacer(),
+                  GestureDetector(
+                      onTap: () {
+                        showUtilityOptions(context);
+                      },
+                      child: Icon(
+                        CustomIcons.settings,
+                        size: 40,
+                      )),
                 ],
               )
             ],
