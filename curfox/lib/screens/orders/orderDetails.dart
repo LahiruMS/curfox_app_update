@@ -90,19 +90,19 @@ class _OrderDetailState extends State<OrderDetail> {
                 onBackPressed: _onBackPressed,
                 imgFromTop: key == Constants.orderKeys['deliveryPending']
                     ? hasRemark
-                        ? 520
-                        : 480
+                        ? 530
+                        : 500
                     : hasRemark
-                        ? 450
-                        : 410,
+                        ? 460
+                        : 420,
                 child: Container(
                   height: key == Constants.orderKeys['deliveryPending']
                       ? hasRemark
-                          ? 520
-                          : 480
+                          ? 530
+                          : 500
                       : hasRemark
-                          ? 450
-                          : 410,
+                          ? 460
+                          : 420,
                   child: RefreshIndicator(
                     key: _refreshIndicatorKey,
                     onRefresh: _refresh,
@@ -194,7 +194,7 @@ class _OrderDetailState extends State<OrderDetail> {
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
                 child: Container(
-                  height: 410,
+                  height: 420,
                   child: LoadingIndicator(),
                 ),
               );
