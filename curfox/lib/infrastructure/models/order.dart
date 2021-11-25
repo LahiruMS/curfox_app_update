@@ -7,6 +7,7 @@ class Order {
   final String customerName;
   final String customerAddress;
   final String customerPhone;
+  final int cod;
   final OrderStatus status;
   final OrderCity city;
   final List<dynamic> remarks;
@@ -22,6 +23,7 @@ class Order {
       required this.customerName,
       required this.customerAddress,
       required this.customerPhone,
+      required this.cod,
       required this.status,
       required this.city,
       required this.remarks,
@@ -38,6 +40,7 @@ class Order {
       customerName: json['customer_name'],
       customerAddress: json['customer_address'],
       customerPhone: json['customer_phone'],
+      cod: json['cod'],
       status: OrderStatus.fromJson(json['status']),
       city: OrderCity.fromJson(json['destination_city']),
       remarks: json['remark'],
