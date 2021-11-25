@@ -5,6 +5,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/orders/components/orderAppBar.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info/package_info.dart';
 
 class Profile extends StatefulWidget {
   @override
@@ -13,6 +14,8 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   Map<String, dynamic> userDataMap = {};
+  late String version;
+  late String buildNumber;
 
   @override
   void initState() {
@@ -22,6 +25,9 @@ class _ProfileState extends State<Profile> {
 
   getProfileData() async {
     String? userData = await CacheService.getUserData();
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    version = packageInfo.version;
+    buildNumber = packageInfo.buildNumber;
     setState(() {
       userDataMap = jsonDecode(userData!);
     });
@@ -79,6 +85,8 @@ class _ProfileState extends State<Profile> {
                 ),
                 SizedBox(height: 8),
                 Text(config!.appDisplayName, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+                SizedBox(height: 2),
+                Text("Version ${version} | Build ${buildNumber}", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                 SizedBox(height: 35),
                 dataView("Name", "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
                 dataView("Email", userDataMap['email'] ?? ''),
