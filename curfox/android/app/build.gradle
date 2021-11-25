@@ -42,6 +42,7 @@ android {
         applicationId "com.curfox.curfox"
         minSdkVersion 18
         targetSdkVersion 30
+        multiDexEnabled true
     }
     flavorDimensions "app"
     productFlavors {
@@ -104,4 +105,5 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'androidx.multidex:multidex:2.0.1'
 }
