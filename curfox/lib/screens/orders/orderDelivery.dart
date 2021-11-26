@@ -176,7 +176,10 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                   onPressed: () async {
                     if (_nameController.text != "") {
                       Uint8List? pngBytes = await _controller.toPngBytes();
-                      File signature = await writeToFile(pngBytes);
+                      dynamic signature = null;
+                      if (pngBytes != null) {
+                        signature = await writeToFile(pngBytes);
+                      }
                       updateOrderStatus(
                         context,
                         [widget.waybillNo],

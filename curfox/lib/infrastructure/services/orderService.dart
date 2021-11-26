@@ -92,7 +92,17 @@ class OrderService {
       } else {
         print(response.statusCode);
         print(responseJson['message']);
-        return Constants.errorMessages['CURFOX-ERROR-DEFAULT'];
+        String firstKey = '';
+        responseJson['message'].forEach((key, value) {
+          if(firstKey == ''){
+            firstKey = key;
+          }
+        });
+        try {
+          return responseJson['message'][firstKey]['error'];
+        } catch(err) {
+          return Constants.errorMessages['CURFOX-ERROR-DEFAULT'];
+        }
       }
     } catch (e) {
       print(e);
