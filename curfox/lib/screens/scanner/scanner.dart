@@ -3,6 +3,8 @@ import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
 import 'package:curfox/screens/orders/components/orderAppBar.dart';
+import 'package:curfox/screens/orders/orderDelivery.dart';
+import 'package:curfox/screens/orders/orderDeliveryPartial.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/cupertino.dart';
@@ -34,7 +36,7 @@ class _ScannerState extends State<Scanner> {
   }
 
   initActions() {
-    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'returned'];
+    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'delivered','delivered-pickup','partiallyDelivered','returned'];
     for (String status in possibleStatuses) {
       actions.add(Constants.orderKeys[status]!);
     }
@@ -69,6 +71,10 @@ class _ScannerState extends State<Scanner> {
         },
       ),
     ];
+  }
+
+  String capitalizeFirstLetter (String? word) {
+    return word.toString()[0] + word.toString().toLowerCase().substring(1);
   }
 
   Future<void> startScanning() async {
@@ -218,7 +224,7 @@ class _ScannerState extends State<Scanner> {
                               return DropdownMenuItem<String>(
                                 value: value,
                                 child: Text(
-                                  Constants.orderStatusMap[value]!['name'].toString()[0] + Constants.orderStatusMap[value]!['name'].toString().toLowerCase().substring(1),
+                                  value == Constants.orderKeys['delivered-pickup'] ? 'Delivered - Pickup-Rider': value == Constants.orderKeys['partiallyDelivered'] ? 'Partially Delivered' : capitalizeFirstLetter(Constants.orderStatusMap[value]!['name'].toString()),
                                   style: TextStyle(
                                     color: Colors.white,
                                   ),
@@ -230,7 +236,7 @@ class _ScannerState extends State<Scanner> {
                             return DropdownMenuItem<String>(
                               value: value,
                               child: Text(
-                                Constants.orderStatusMap[value]!['name'].toString()[0] + Constants.orderStatusMap[value]!['name'].toString().toLowerCase().substring(1),
+                                value == Constants.orderKeys['delivered-pickup'] ? 'Delivered - Pickup-Rider': value == Constants.orderKeys['partiallyDelivered'] ? 'Partially Delivered' : capitalizeFirstLetter(Constants.orderStatusMap[value]!['name'].toString()),
                               ),
                             );
                           }).toList(),
@@ -252,11 +258,31 @@ class _ScannerState extends State<Scanner> {
                         if (selectedWaybills.isEmpty) {
                           await showCoolAlert(context, false, 'Please scan waybills first');
                         } else {
-                          updateOrderStatus(context, selectedWaybills, selectedStatus, "Orders updated successfully", progress, otherDetails: {}, onSuccess: () {
-                            setState(() {
-                              selectedWaybills.clear();
+                          if (selectedStatus == Constants.orderKeys['delivered'] || selectedStatus == Constants.orderKeys['delivered-pickup'] || selectedStatus == Constants.orderKeys['partiallyDelivered']) {
+                            if (selectedWaybills.length > 1) {
+                              await showCoolAlert(context, false, 'Multiple waybills cannot be submitted under delivered and partially delivered options');
+                            } else {
+                              if (selectedStatus == Constants.orderKeys['delivered'] || selectedStatus == Constants.orderKeys['delivered-pickup']) {
+                                Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: selectedWaybills[0], deliveryKey: selectedStatus, refresh: () {
+                                  setState(() {
+                                    selectedWaybills.clear();
+                                  });
+                                })));
+                              }else{
+                                Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNo: selectedWaybills[0], refresh: () {
+                                  setState(() {
+                                    selectedWaybills.clear();
+                                  });
+                                })));
+                              }
+                            }
+                          } else {
+                            updateOrderStatus(context, selectedWaybills, selectedStatus, "Orders updated successfully", progress, otherDetails: {}, onSuccess: () {
+                              setState(() {
+                                selectedWaybills.clear();
+                              });
                             });
-                          });
+                          }
                         }
                       },
                       child: Container(

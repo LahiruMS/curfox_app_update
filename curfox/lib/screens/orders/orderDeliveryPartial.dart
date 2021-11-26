@@ -34,12 +34,12 @@ class _OrderDeliveryPartialState extends State<OrderDeliveryPartial> {
           progress = ProgressHUD.of(context);
           return OrderDetailLayout(
             appBarTitle: "PARTIAL DELIVERY",
-            imgFromTop: 380,
+            imgFromTop: 280,
             onBackPressed: (){
               Navigator.of(context).pop();
             },
             child: Container(
-              height: 380,
+              height: 280,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
