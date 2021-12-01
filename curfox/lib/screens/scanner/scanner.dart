@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
@@ -28,6 +29,7 @@ class _ScannerState extends State<Scanner> {
   String selectedStatus = "";
   List<String> actions = [];
   dynamic progress;
+  late AudioCache audioPlayer = new AudioCache();
 
   @override
   void initState() {
@@ -82,6 +84,7 @@ class _ScannerState extends State<Scanner> {
       FlutterBarcodeScanner.getBarcodeStreamReceiver("#ff6666", "Return", false, widget.scanType == 'Barcode Submit' ? ScanMode.BARCODE : ScanMode.QR)!.listen(
         (barcode) {
           if (!selectedWaybills.contains(barcode) && barcode != '-1') {
+            audioPlayer.play('audio/beep.mp3');
             setState(() {
               selectedWaybills.add(barcode);
             });
