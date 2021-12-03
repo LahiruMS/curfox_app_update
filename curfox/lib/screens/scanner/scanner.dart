@@ -95,7 +95,6 @@ class _ScannerState extends State<Scanner> {
               selectedWaybills.add(barcode);
             });
           }
-          print(barcode);
         },
       );
     } on PlatformException {
