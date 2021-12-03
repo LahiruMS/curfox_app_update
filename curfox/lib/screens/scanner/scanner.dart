@@ -1,12 +1,14 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
 import 'package:curfox/screens/orders/components/orderAppBar.dart';
 import 'package:curfox/screens/orders/orderDelivery.dart';
 import 'package:curfox/screens/orders/orderDeliveryPartial.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/rearButton.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:lottie/lottie.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:vibration/vibration.dart';
 
 class Scanner extends StatefulWidget {
   const Scanner({Key? key, required this.scanType}) : super(key: key);
@@ -85,6 +88,9 @@ class _ScannerState extends State<Scanner> {
         (barcode) {
           if (!selectedWaybills.contains(barcode) && barcode != '-1') {
             audioPlayer.play('audio/beep.mp3');
+            if (StateHelpers.appSettings['vibration']) {
+              Vibration.vibrate(duration: 500);
+            }
             setState(() {
               selectedWaybills.add(barcode);
             });
@@ -101,7 +107,7 @@ class _ScannerState extends State<Scanner> {
   Future<bool> _onBackPressed() async {
     Navigator.pushReplacement(
       context,
-      PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: HomePage()),
+      PageTransition(type: PageTransitionType.leftToRight, duration: Duration(milliseconds: 250), curve: Curves.ease, child: HomePage()),
     );
     return false;
   }
@@ -255,9 +261,10 @@ class _ScannerState extends State<Scanner> {
                         ),
                       ),
                     ),
-                    // SizedBox(height: 5,),
-                    GestureDetector(
-                      onTap: () async {
+                    RearButton(
+                      text: "Submit",
+                      color: AppColors.primary,
+                      onPressed: () async {
                         if (selectedWaybills.isEmpty) {
                           await showCoolAlert(context, false, 'Please scan waybills first');
                         } else {
@@ -288,39 +295,8 @@ class _ScannerState extends State<Scanner> {
                           }
                         }
                       },
-                      child: Container(
-                        height: 60,
-                        width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 5,
-                              offset: Offset(0, 1),
-                            ),
-                          ],
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Submit",
-                            style: TextStyle(
-                              fontSize: 20,
-                              color: Color(0xFFf0f0f0),
-                              fontFamily: 'OpenSans',
-                              fontWeight: FontWeight.w600,
-                              shadows: <Shadow>[
-                                Shadow(
-                                  offset: Offset(0, 0),
-                                  blurRadius: 15.0,
-                                  color: Colors.black38,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                    )
+
                   ],
                 ),
               ),

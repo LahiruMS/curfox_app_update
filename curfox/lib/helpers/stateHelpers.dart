@@ -3,4 +3,9 @@ class StateHelpers {
 
   //orderList screen
   static int selectedTabIndex = 0;
+
+  //settings
+  static Map<String,dynamic> appSettings = {
+    'vibration': true,
+  };
 }

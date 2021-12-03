@@ -86,7 +86,7 @@ class _ProfileState extends State<Profile> {
                 SizedBox(height: 8),
                 Text(config!.appDisplayName, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
                 SizedBox(height: 2),
-                Text("Version ${version} | Build ${buildNumber}", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                Text("Version $version | Build $buildNumber", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                 SizedBox(height: 35),
                 dataView("Name", "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
                 dataView("Email", userDataMap['email'] ?? ''),

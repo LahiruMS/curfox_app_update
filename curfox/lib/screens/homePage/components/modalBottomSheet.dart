@@ -1,7 +1,9 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/customIcons.dart';
 import 'package:curfox/screens/scanner/scanner.dart';
+import 'package:curfox/screens/settings/settings.dart';
 import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
 
 class MenuItems {
   String itemName;
@@ -13,8 +15,9 @@ class MenuItems {
 
 showUtilityOptions(BuildContext context) {
   List<MenuItems> menuItems = [
-    MenuItems(icon: CustomIcons.barcode, iconSize: 20, itemName: "Barcode Submit", color: AppColors.gray['dark']),
-    MenuItems(icon: CustomIcons.QRCode, iconSize: 26, itemName: "QR Submit", color: AppColors.gray['dark']),
+    MenuItems(icon: CustomIcons.barcode, iconSize: 20, itemName: "Barcode Submit", color: AppColors.gray['darker']),
+    MenuItems(icon: CustomIcons.QRCode, iconSize: 26, itemName: "QR Submit", color: AppColors.gray['darker']),
+    MenuItems(icon: Icons.app_settings_alt, iconSize: 26, itemName: "Settings", color: AppColors.gray['darker']),
   ];
   showModalBottomSheet(
     shape: RoundedRectangleBorder(
@@ -28,7 +31,7 @@ showUtilityOptions(BuildContext context) {
       return StatefulBuilder(
         builder: (context, setState) {
           return Container(
-            height: 200,
+            height: 260,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20),
@@ -79,7 +82,15 @@ showUtilityOptions(BuildContext context) {
                       ),
                       child: GestureDetector(
                         onTap: () async {
-                          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Scanner(scanType: menuItems[index].itemName)));
+                          Navigator.pushReplacement(
+                            context,
+                            PageTransition(
+                              type: PageTransitionType.rightToLeft,
+                              duration: Duration(milliseconds: 250),
+                              curve: Curves.ease,
+                              child: menuItems[index].itemName == 'Settings' ? Settings() : Scanner(scanType: menuItems[index].itemName),
+                            ),
+                          );
                         },
                         child: ListTile(
                           leading: Container(
