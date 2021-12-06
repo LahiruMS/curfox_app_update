@@ -20,5 +20,6 @@ class AppColors {
 
   static const gray = {
     "dark": Color(0xFF565656),
+    "darker": Color(0xFF292929),
   };
 }

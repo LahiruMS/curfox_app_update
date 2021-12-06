@@ -41,4 +41,9 @@ class CacheService {
     final storage = new FlutterSecureStorage();
     return await storage.read(key: 'user');
   }
+
+  static Future<String?> getAppSettings() async {
+    final storage = new FlutterSecureStorage();
+    return await storage.read(key: 'appSettings');
+  }
 }
