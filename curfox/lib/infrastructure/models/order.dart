@@ -34,7 +34,7 @@ class Order {
     return Order(
       id: json['id'].toString(),
       waybillNo: json['waybill_number'],
-      orderNo: json['order_no'],
+      orderNo: json['order_no'] != null ? json['order_no'] : '---',
       orderableID: json['orderable_id'],
       orderableType: json['orderable_type'],
       customerName: json['customer_name'],

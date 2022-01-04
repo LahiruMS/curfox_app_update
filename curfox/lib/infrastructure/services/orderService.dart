@@ -207,4 +207,28 @@ class OrderService {
       return Future.error(Constants.errorMessages['CURFOX-ERROR-DEFAULT']!);
     }
   }
+
+  static Future<dynamic> fetchOrderSummary() async {
+    try {
+      String? token = await CacheService.getJWTToken();
+      final response = await http.get(
+        Uri.parse('${ApiConstants.baseUrl}${ApiConstants.orderPath}/summary'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+      Map<String, dynamic> responseJson = json.decode(response.body);
+      if (response.statusCode == 200) {
+        return responseJson["data"];
+      } else {
+        print(response.statusCode);
+        return Future.error(responseJson['message']);
+      }
+    } catch (e) {
+      print(e);
+      return Future.error(Constants.errorMessages['CURFOX-ERROR-DEFAULT']!);
+    }
+  }
 }

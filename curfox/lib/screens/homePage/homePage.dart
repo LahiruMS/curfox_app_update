@@ -22,7 +22,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
-  late Future<List<Order>> futureOrders;
+  late Future<dynamic> futureOrders;
 
   @override
   void initState() {
@@ -31,30 +31,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<Null> _refresh() async {
-    futureOrders = OrderService.fetchOrders();
+    futureOrders = OrderService.fetchOrderSummary();
     setState(() {});
     return null;
-  }
-
-  dynamic fetchOrderStats(List<Order>? orderList) {
-    int toPickup = 0, toDeliver = 0, pickedUp = 0, delivered = 0;
-    orderList!.forEach((order) {
-      if (order.status.key == Constants.orderKeys['pickupPending']) {
-        toPickup += 1;
-      } else if (order.status.key == Constants.orderKeys['deliveryPending']) {
-        toDeliver++;
-      } else if (order.status.key == Constants.orderKeys['pickedUp']) {
-        pickedUp++;
-      } else if (order.status.key == Constants.orderKeys['delivered'] || order.status.key == Constants.orderKeys['delivered-pickup']) {
-        delivered++;
-      }
-    });
-    return {
-      "toPickup": toPickup,
-      "toDeliver": toDeliver,
-      "pickedUp": pickedUp,
-      "delivered": delivered,
-    };
   }
 
   void initializeHelperStates(String orderType, int index) {
@@ -120,12 +99,11 @@ class _HomePageState extends State<HomePage> {
           key: _refreshIndicatorKey,
           onRefresh: _refresh,
           color: AppColors.primary,
-          child: FutureBuilder<List<Order>>(
+          child: FutureBuilder<dynamic>(
             future: futureOrders,
             builder: (context, snapshot) {
               try {
                 if (snapshot.hasData) {
-                  dynamic orderStats = fetchOrderStats(snapshot.data);
                   return Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -151,7 +129,7 @@ class _HomePageState extends State<HomePage> {
                                 },
                                 child: PendingCardWidget(
                                   title: "Pending Pickup",
-                                  amount: orderStats['toPickup'].toString(),
+                                  amount: snapshot.data['pickup_pending']['count'].toString(),
                                   types: "ORDERS",
                                 ),
                               ),
@@ -160,7 +138,7 @@ class _HomePageState extends State<HomePage> {
                                   initializeHelperStates('Delivery', 0);
                                   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
-                                child: PendingCardWidget(title: "Pending Delivery", amount: orderStats['toDeliver'].toString(), types: "ORDERS"),
+                                child: PendingCardWidget(title: "Pending Delivery", amount: snapshot.data['delivery_pending']['count'].toString(), types: "ORDERS"),
                               ),
                             ],
                           ),
@@ -189,7 +167,7 @@ class _HomePageState extends State<HomePage> {
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Picked Up",
-                                  amount: orderStats['pickedUp'].toString(),
+                                  amount: snapshot.data['picked_up']['count'].toString(),
                                 ),
                               ),
                               GestureDetector(
@@ -199,7 +177,7 @@ class _HomePageState extends State<HomePage> {
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Delivered",
-                                  amount: orderStats['delivered'].toString(),
+                                  amount: snapshot.data['delivered']['count'].toString(),
                                 ),
                               )
                             ],
