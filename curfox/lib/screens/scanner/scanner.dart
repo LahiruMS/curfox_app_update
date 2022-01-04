@@ -2,6 +2,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
 import 'package:curfox/screens/orders/components/orderAppBar.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:lottie/lottie.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:vibration/vibration.dart';
 
 class Scanner extends StatefulWidget {
@@ -28,6 +31,7 @@ class Scanner extends StatefulWidget {
 }
 
 class _ScannerState extends State<Scanner> {
+  List<Order> selectedWaybillData = [];
   List<String> selectedWaybills = [];
   String selectedStatus = "";
   List<String> actions = [];
@@ -71,6 +75,7 @@ class _ScannerState extends State<Scanner> {
         borderRadius: 5,
         onPressed: () {
           setState(() {
+            selectedWaybillData.clear();
             selectedWaybills.clear();
           });
         },
@@ -85,14 +90,16 @@ class _ScannerState extends State<Scanner> {
   Future<void> startScanning() async {
     try {
       FlutterBarcodeScanner.getBarcodeStreamReceiver("#ff6666", "Return", false, widget.scanType == 'Barcode Submit' ? ScanMode.BARCODE : ScanMode.QR)!.listen(
-        (barcode) {
+        (barcode) async {
           if (!selectedWaybills.contains(barcode) && barcode != '-1') {
+            selectedWaybills.add(barcode);
             audioPlayer.play('audio/beep.mp3');
             if (StateHelpers.appSettings['vibration']) {
               Vibration.vibrate(duration: 500);
             }
+            List<Order> waybillData = await OrderService.fetchOrders('filter[waybill_number]=$barcode');
             setState(() {
-              selectedWaybills.add(barcode);
+              selectedWaybillData.add(waybillData[0]);
             });
           }
         },
@@ -151,7 +158,7 @@ class _ScannerState extends State<Scanner> {
                             height: MediaQuery.of(context).orientation == Orientation.portrait ? 0 : 25,
                           ),
                           Container(
-                            height: 50,
+                            height: 70,
                             width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
                               boxShadow: [
@@ -161,9 +168,9 @@ class _ScannerState extends State<Scanner> {
                                   offset: Offset(0, 2),
                                 ),
                               ],
-                              color: selectedWaybills.isEmpty ? AppColors.primary : Colors.white,
+                              color: selectedWaybillData.isEmpty ? AppColors.primary : Colors.white,
                             ),
-                            child: selectedWaybills.isEmpty
+                            child: selectedWaybillData.isEmpty
                                 ? Center(
                                     child: Text(
                                       'No Waybills Selected',
@@ -172,12 +179,12 @@ class _ScannerState extends State<Scanner> {
                                   )
                                 : ListView.builder(
                                     scrollDirection: Axis.horizontal,
-                                    itemCount: selectedWaybills.length,
+                                    itemCount: selectedWaybillData.length,
                                     itemBuilder: (context, index) {
                                       return Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 2),
                                         child: Container(
-                                          width: 100,
+                                          width: 160,
                                           decoration: BoxDecoration(
                                             color: AppColors.primary,
                                             boxShadow: [
@@ -188,12 +195,38 @@ class _ScannerState extends State<Scanner> {
                                               ),
                                             ],
                                           ),
-                                          child: Center(
-                                            child: Text(
-                                              selectedWaybills[index],
-                                              style: TextStyle(
-                                                color: Colors.white,
-                                              ),
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              launch("tel://${selectedWaybillData[index].customerPhone}");
+                                            },
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  selectedWaybillData[index].waybillNo,
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                                SizedBox(height: 3,),
+                                                Text(
+                                                  selectedWaybillData[index].customerName,
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 12
+                                                  ),
+                                                ),
+                                                SizedBox(height: 3,),
+                                                Text(
+                                                  selectedWaybillData[index].customerPhone,
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 12
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
                                         ),
@@ -264,22 +297,24 @@ class _ScannerState extends State<Scanner> {
                       text: "Submit",
                       color: AppColors.primary,
                       onPressed: () async {
-                        if (selectedWaybills.isEmpty) {
+                        if (selectedWaybillData.isEmpty) {
                           await showCoolAlert(context, false, 'Please scan waybills first');
                         } else {
                           if (selectedStatus == Constants.orderKeys['delivered'] || selectedStatus == Constants.orderKeys['delivered-pickup'] || selectedStatus == Constants.orderKeys['partiallyDelivered']) {
-                            if (selectedWaybills.length > 1) {
+                            if (selectedWaybillData.length > 1) {
                               await showCoolAlert(context, false, 'Multiple waybills cannot be submitted under delivered and partially delivered options');
                             } else {
                               if (selectedStatus == Constants.orderKeys['delivered'] || selectedStatus == Constants.orderKeys['delivered-pickup']) {
                                 Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: selectedWaybills[0], deliveryKey: selectedStatus, refresh: () {
                                   setState(() {
+                                    selectedWaybillData.clear();
                                     selectedWaybills.clear();
                                   });
                                 })));
                               }else{
                                 Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNo: selectedWaybills[0], refresh: () {
                                   setState(() {
+                                    selectedWaybillData.clear();
                                     selectedWaybills.clear();
                                   });
                                 })));
@@ -288,6 +323,7 @@ class _ScannerState extends State<Scanner> {
                           } else {
                             updateOrderStatus(context, selectedWaybills, selectedStatus, "Orders updated successfully", progress, otherDetails: {}, onSuccess: () {
                               setState(() {
+                                selectedWaybillData.clear();
                                 selectedWaybills.clear();
                               });
                             });
