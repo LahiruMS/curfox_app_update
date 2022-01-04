@@ -57,7 +57,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
     } else {
       tabs = [
         {'name': 'PENDING', 'key': Constants.orderKeys['deliveryPending']},
-        {'name': 'DELIVERED', 'key': Constants.orderKeys['delivered']},
+        {'name': 'DELIVERED', 'key': '${Constants.orderKeys['delivered-pickup']},${Constants.orderKeys['delivered']},${Constants.orderKeys['partiallyDelivered']}'},
         {'name': 'RETURNED', 'key': Constants.orderKeys['returned']},
         {'name': 'ALL', 'key': 'All'},
       ];
