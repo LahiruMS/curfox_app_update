@@ -1,5 +1,5 @@
 import 'package:curfox/helpers/appConfig.dart';
-import 'package:curfox/infrastructure/services/apiConstants.dart';
+import 'package:curfox/infrastructure/services/apiConfig.dart';
 import 'package:flutter/material.dart';
 import 'main.dart';
 
@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(apiUrl: ApiConstants.baseUrlMNG);
+  mainCommon(apiUrl: ApiConfig.baseUrlMNG);
   runApp(configuredApp);
 }

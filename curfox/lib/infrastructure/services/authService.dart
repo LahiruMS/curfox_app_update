@@ -1,66 +1,33 @@
 import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
-import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/infrastructure/services/apiConstants.dart';
-import 'package:http/http.dart' as http;
+import 'apiService.dart';
 
 class AuthService {
-  static Future<String?> login(email, password) async {
-    Map data = {
-      'email': email,
-      'password': password,
-    };
-    final response = await http.post(
-      Uri.parse('${ApiConstants.baseUrl}${ApiConstants.loginPath}'),
-      headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: data,
-      encoding: Encoding.getByName("utf-8"),
-    );
 
-    if (response.statusCode == 200) {
-      Map<String, dynamic> responseJson = jsonDecode(response.body);
-      Map<String, dynamic> user = responseJson['user'];
-      String token = responseJson['token'];
+  static String loginResource = "/staff/login";
+  static String resetPasswordResource = "/admin/staff/change-password";
+
+  static Future<String?> login(email, password) async {
+    Map payload = { 'email': email, 'password': password };
+    final response = await ApiService.post('$loginResource', 200, payload);
+    try {
+      Map<String, dynamic> user = response['user'];
+      String token = response['token'];
       await CacheService.savePref('token', token);
       await CacheService.savePref('user', jsonEncode(user));
       await CacheService.savePref('loggedIn', 'true');
       await CacheService.savePref('userPassword', password);
       return 'Success';
-    } else if (response.statusCode == 401) {
-      return 'Invalid credentials';
-    } else {
-      return Constants.errorMessages['CURFOX-ERROR-DEFAULT'];
+    } catch (e) {
+      return response;
     }
   }
 
   static Future<String?> resetPassword(String oldPassword, String currentPassword, String confirmPassword) async {
-    Map data = {
-      'old_password': oldPassword,
-      'password': currentPassword,
-      'password_confirmation': confirmPassword,
-    };
-    String? token = await CacheService.getJWTToken();
-    final response = await http.post(
-      Uri.parse('${ApiConstants.baseUrl}${ApiConstants.loginPath}'),
-      headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/x-www-form-urlencoded",
-        'Authorization': 'Bearer $token',
-      },
-      body: data,
-      encoding: Encoding.getByName("utf-8"),
-    );
-
-    if (response.statusCode == 200) {
+    Map payload = { 'old_password': oldPassword, 'password': currentPassword, 'password_confirmation': confirmPassword };
+    return await ApiService.post('$resetPasswordResource', 200, payload, onSuccess: () async {
       await CacheService.savePref('userPassword', confirmPassword);
       return 'Success';
-    } else if (response.statusCode == 401) {
-      return 'Unauthorized';
-    } else {
-      return Constants.errorMessages['CURFOX-ERROR-DEFAULT'];
-    }
+    });
   }
 }
