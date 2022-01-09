@@ -1,3 +1,5 @@
+import 'package:curfox/infrastructure/models/businessSetting.dart';
+
 class StateHelpers {
   static String selectedOrderType = "";
 
@@ -8,4 +10,5 @@ class StateHelpers {
   static Map<String,dynamic> appSettings = {
     'vibration': true,
   };
+  static late BusinessSetting businessSettings;
 }

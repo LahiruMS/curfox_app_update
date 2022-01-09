@@ -3,6 +3,7 @@ import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/homePage/components/modalBottomSheet.dart';
 import 'package:curfox/screens/orders/orderList.dart';
@@ -22,7 +23,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
-  late Future<dynamic> futureOrders;
+  late Future<dynamic> futureOrderSummary;
+  late Future<dynamic> futureFinanceDashboard;
 
   @override
   void initState() {
@@ -31,7 +33,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<Null> _refresh() async {
-    futureOrders = OrderService.fetchOrderSummary();
+    futureOrderSummary = OrderService.fetchOrderSummary();
+    futureFinanceDashboard = FinanceService.fetchRiderFinanceDashboardDetails();
     setState(() {});
     return null;
   }
@@ -100,7 +103,7 @@ class _HomePageState extends State<HomePage> {
           onRefresh: _refresh,
           color: AppColors.primary,
           child: FutureBuilder<dynamic>(
-            future: futureOrders,
+            future: futureOrderSummary,
             builder: (context, snapshot) {
               try {
                 if (snapshot.hasData) {
@@ -142,21 +145,36 @@ class _HomePageState extends State<HomePage> {
                               ),
                             ],
                           ),
-                          Align(
-                            child: TotalEarningCardWidget(
-                              title: "Total Earning",
-                              amount: "5432.56",
-                              currency: "LKR",
-                            ),
-                          ),
-                          Align(
-                            child: CodDetailedDashboardWidget(
-                              depositTitle: "Total COD to be deposited",
-                              depositAmount: "240.00",
-                              handTitle: "Total COD in hand",
-                              handAmount: "240.00",
-                            ),
-                          ),
+                          FutureBuilder(
+                              future: futureFinanceDashboard,
+                              builder: (BuildContext context, AsyncSnapshot<dynamic>snapshot) {
+                                if (snapshot.hasData) {
+                                  return Column(
+                                    children: [
+                                      Align(
+                                        child: TotalEarningCardWidget(
+                                          title: "Total Earning",
+                                          amount: snapshot.data['total_earnings'].toStringAsFixed(2),
+                                          currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                        ),
+                                      ),
+                                      Align(
+                                        child: CodDetailedDashboardWidget(
+                                          depositTitle: "Total COD to be deposited",
+                                          depositAmount: snapshot.data['total_cod_to_deposit'].toStringAsFixed(2),
+                                          handTitle: "Total COD in hand",
+                                          handAmount: snapshot.data['total_cod_in_hand'].toStringAsFixed(2),
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                } else {
+                                  return Container(
+                                    height: MediaQuery.of(context).size.height*0.3,
+                                    child: LoadingIndicator(),
+                                  );
+                                }
+                              }),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
