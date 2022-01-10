@@ -4,7 +4,6 @@ import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/orders/components/orderAppBar.dart';
 import 'package:curfox/screens/orders/components/orderListTabContent.dart';
-import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
