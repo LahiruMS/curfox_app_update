@@ -12,7 +12,6 @@ import 'package:curfox/screens/orders/orderDeliveryPartial.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/rearButton.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';

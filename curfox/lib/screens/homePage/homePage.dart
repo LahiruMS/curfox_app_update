@@ -1,8 +1,6 @@
 import 'package:curfox/helpers/customIcons.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
-import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/homePage/components/modalBottomSheet.dart';

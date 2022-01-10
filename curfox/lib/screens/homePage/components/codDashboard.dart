@@ -1,6 +1,5 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 class CodDetailedDashboardWidget extends StatefulWidget {
   final String depositTitle;
