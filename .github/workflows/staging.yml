@@ -31,10 +31,10 @@ jobs:
           channel: 'stable'
       - run: flutter upgrade
       - run: flutter build apk --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
-      - run: flutter build apk --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
         env:
-          CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
-          CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
+            CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
+            CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
+      - run: flutter build apk --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
       - uses: actions/upload-artifact@v2
         with:
           name: MNG Staging
