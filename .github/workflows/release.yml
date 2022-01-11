@@ -29,14 +29,13 @@ jobs:
       - uses: subosito/flutter-action@v1.1.1
         with:
           channel: 'stable'
-      - run: flutter upgrade
       - run: flutter build apk --release -t lib/flavours/main_mng.dart --flavor mng
       - run: flutter build apk --release -t lib/flavours/main_jhatta.dart --flavor jhatta
       - run: flutter build apk --release -t lib/flavours/main_blueWagon.dart --flavor blueWagon
       - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
         env:
-          SLIIT_EATS_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
-          SLIIT_EATS_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
+          CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
+          CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
       - uses: actions/upload-artifact@v2
         with:
           name: MNG Release
