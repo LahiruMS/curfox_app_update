@@ -5,8 +5,10 @@ import 'package:curfox/helpers/appHttpOverrides.dart';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
-import 'package:curfox/infrastructure/services/apiConstants.dart';
+import 'package:curfox/infrastructure/services/apiConfig.dart';
+import 'package:curfox/infrastructure/models/businessSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
+import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
@@ -15,7 +17,7 @@ import 'package:flutter/material.dart';
 void mainCommon({required String apiUrl}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
-  ApiConstants.baseUrl = apiUrl;
+  ApiConfig.baseUrl = apiUrl;
   String? appSettings = await CacheService.getAppSettings();
   if (appSettings != null) {
     StateHelpers.appSettings = jsonDecode(appSettings);
@@ -38,6 +40,7 @@ class MyApp extends StatelessWidget {
     String? password = await CacheService.getUserPassword();
     String? authenticationMessage = await AuthService.login(email, password);
     if (authenticationMessage == "Success") {
+      StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
       Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
     }
   }

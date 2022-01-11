@@ -15,7 +15,6 @@ import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/dispa
 import 'package:curfox/screens/orders/orderList.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
 import 'orderRemarks.dart';
