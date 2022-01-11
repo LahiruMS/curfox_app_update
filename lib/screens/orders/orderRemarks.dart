@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/models/orderReview.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
-import 'package:curfox/screens/orders/components/orderAppBar.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/orders/components/orderRemark.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
@@ -95,7 +95,7 @@ class _OrderReviewsState extends State<OrderReviews> {
           builder: (context) {
             progress = ProgressHUD.of(context);
             return Scaffold(
-              appBar: orderAppBar(context, title: "REMARKS", onBackPressed: () {
+              appBar: customAppbar(context, title: "REMARKS", onBackPressed: () {
                 Navigator.of(context).pop();
               }),
               body: Container(
