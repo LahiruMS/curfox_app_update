@@ -1,0 +1,45 @@
+name: CI Release
+
+on:
+  push:
+    branches:
+      - development
+  pull_request:
+    branches:
+      - development
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    env:
+      ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+    steps:
+      - name: Decode Key
+        run: |
+          TMP_KEYSTORE_FILE_PATH="${RUNNER_TEMP}"/keystore
+          mkdir "${TMP_KEYSTORE_FILE_PATH}"
+          echo $ENCODED_STRING | base64 -di > "${TMP_KEYSTORE_FILE_PATH}"/key.jks
+        env:
+          ENCODED_STRING: ${{ secrets.CURFOX_RIDER_KEY_JKS }}
+      - uses: actions/checkout@v1
+      - uses: actions/setup-java@v1
+        with:
+          java-version: '12.x'
+      - uses: subosito/flutter-action@v1.1.1
+        with:
+          channel: 'stable'
+      - run: flutter upgrade
+      - run: flutter run --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
+      - run: flutter run --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
+        env:
+          SLIIT_EATS_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
+          SLIIT_EATS_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
+      - uses: actions/upload-artifact@v2
+        with:
+          name: MNG Staging
+          path: build/app/outputs/flutter-apk/app-mngdev-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: Jhatta Staging
+          path: build/app/outputs/flutter-apk/app-jhattadev-release.apk
