@@ -1,0 +1,50 @@
+name: CI Release
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    env:
+      ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+      CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
+      CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
+      ENCODED_STRING: ${{ secrets.CURFOX_RIDER_KEY_JKS }}
+    steps:
+      - name: Decode Key
+        run: |
+          TMP_KEYSTORE_FILE_PATH="${RUNNER_TEMP}"/keystore
+          mkdir "${TMP_KEYSTORE_FILE_PATH}"
+          echo $ENCODED_STRING | base64 -di > "${TMP_KEYSTORE_FILE_PATH}"/key.jks
+      - uses: actions/checkout@v1
+      - uses: actions/setup-java@v1
+        with:
+          java-version: '12.x'
+      - uses: subosito/flutter-action@v1.1.1
+        with:
+          channel: 'stable'
+      - run: flutter upgrade
+      - run: flutter build apk --release -t lib/flavours/main_mng.dart --flavor mng
+      - run: flutter build apk --release -t lib/flavours/main_jhatta.dart --flavor jhatta
+      - run: flutter build apk --release -t lib/flavours/main_blueWagon.dart --flavor blueWagon
+      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
+      - uses: actions/upload-artifact@v2
+        with:
+          name: MNG Release
+          path: build/app/outputs/flutter-apk/app-mng-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: Jhatta Release
+          path: build/app/outputs/flutter-apk/app-jhatta-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: BlueWagon Release
+          path: build/app/outputs/flutter-apk/app-bluewagon-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: Demo Release
+          path: build/app/outputs/flutter-apk/app-demo-release.apk
