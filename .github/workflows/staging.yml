@@ -30,8 +30,8 @@ jobs:
         with:
           channel: 'stable'
       - run: flutter upgrade
-      - run: flutter run --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
-      - run: flutter run --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
+      - run: flutter build apk --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
+      - run: flutter build apk --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
         env:
           SLIIT_EATS_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
           SLIIT_EATS_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
