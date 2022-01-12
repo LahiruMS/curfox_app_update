@@ -84,6 +84,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        redbox {
+            dimension "app"
+            applicationId "com.curfox.redbox"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {
