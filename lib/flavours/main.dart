@@ -1,0 +1,82 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:curfox/helpers/appConfig.dart';
+import 'package:curfox/helpers/appHttpOverrides.dart';
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/services/apiConfig.dart';
+import 'package:curfox/infrastructure/models/businessSetting.dart';
+import 'package:curfox/infrastructure/services/authService.dart';
+import 'package:curfox/infrastructure/services/settingService.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/screens/login/login.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:flutter/material.dart';
+
+void mainCommon({required String apiUrl}) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  HttpOverrides.global = new AppHttpOverrides();
+  ApiConfig.baseUrl = apiUrl;
+  String? appSettings = await CacheService.getAppSettings();
+  if (appSettings != null) {
+    StateHelpers.appSettings = jsonDecode(appSettings);
+  }
+}
+
+class MyApp extends StatelessWidget {
+  Future<bool> checkLoginStatus() async {
+    await CacheService.checkFirstRun();
+    bool status = await CacheService.getLoggedInStatus();
+    if (status != true) {
+      status = false;
+    }
+    return status;
+  }
+
+  loginProcedure(BuildContext context) async {
+    String? userData = await CacheService.getUserData();
+    String email = jsonDecode(userData!)['email'];
+    String? password = await CacheService.getUserPassword();
+    String? authenticationMessage = await AuthService.login(email, password);
+    if (authenticationMessage == "Success") {
+      StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var config = AppConfig.of(context);
+    return _buildApp(config!.appDisplayName);
+  }
+
+  Widget _buildApp(String appName) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: appName,
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        primaryColor: AppColors.primary,
+      ),
+      home: FutureBuilder<bool>(
+        future: checkLoginStatus(),
+        builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+          if (snapshot.hasData) {
+            if (snapshot.data == true) {
+              loginProcedure(context);
+              return LoadingIndicator();
+            } else {
+              return Login();
+            }
+          } else if (snapshot.hasError) {
+            print(snapshot.error);
+            return LoadingIndicator();
+          } else {
+            return LoadingIndicator();
+          }
+        },
+      ),
+    );
+  }
+}

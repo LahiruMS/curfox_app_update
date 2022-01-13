@@ -1,0 +1,128 @@
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterRoot = localProperties.getProperty('flutter.sdk')
+if (flutterRoot == null) {
+    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+
+
+android {
+    compileSdkVersion 30
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.curfox.curfox"
+        minSdkVersion 18
+        targetSdkVersion 30
+        multiDexEnabled true
+    }
+    flavorDimensions "app"
+    productFlavors {
+
+        mngDev {
+            dimension "app"
+            applicationId "com.curfox.mng.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        jhattaDev {
+            dimension "app"
+            applicationId "com.curfox.jhatta.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        demo {
+            dimension "app"
+            applicationId "com.curfox.demo"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        mng {
+            dimension "app"
+            applicationId "com.curfox.mng"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+            flutter.target "lib/flavours/main_mng.dart"
+        }
+
+        jhatta {
+            dimension "app"
+            applicationId "com.curfox.jhatta"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        blueWagon {
+            dimension "app"
+            applicationId "com.curfox.blueWagon"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        redbox {
+            dimension "app"
+            applicationId "com.curfox.redbox"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+    }
+
+    signingConfigs {
+        release {
+            def tmpFilePath = System.getProperty("user.home") + "/work/_temp/keystore/"
+            def allFilesFromDir = new File(tmpFilePath).listFiles()
+            if(allFilesFromDir != null)
+                storeFile allFilesFromDir.first()
+            storePassword = System.getenv("CURFOX_RIDER_ALIAS_PASSWORD")
+            keyAlias = "upload"
+            keyPassword = System.getenv("CURFOX_RIDER_KEY_PASSWORD")
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'androidx.multidex:multidex:2.0.1'
+}

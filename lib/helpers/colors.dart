@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  static const primary = const Color(0xFF1d73be);
+  static const success = const Color(0xFF26F837);
+  static const fail = const Color(0xFFFF293A);
+  static const red = {
+    "light": Color(0xFFcf625f),
+    "dark": Color(0xFFa10000),
+  };
+  static const blue = {
+    "light": Color(0xFF454eff),
+    "dark": Color(0xFF000b8a),
+    'bgGradient': Color(0xFFf2f3ff),
+    'bgGradientLight': Color(0xFFf5f6ff),
+  };
+  static const orange = {
+    "light": Color(0xFFff7b29),
+  };
+
+  static const gray = {
+    "dark": Color(0xFF565656),
+    "darker": Color(0xFF292929),
+  };
+}
