@@ -152,16 +152,16 @@ class _HomePageState extends State<HomePage> {
                                       Align(
                                         child: TotalEarningCardWidget(
                                           title: "Total Earning",
-                                          amount: snapshot.data['total_earnings'].toStringAsFixed(2),
+                                          amount: snapshot.data['total_earnings']['sum'] != null ? snapshot.data['total_earnings']['sum'].toStringAsFixed(2) : "0.00",
                                           currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
                                         ),
                                       ),
                                       Align(
                                         child: CodDetailedDashboardWidget(
                                           depositTitle: "Total COD to be deposited",
-                                          depositAmount: snapshot.data['total_cod_to_deposit'].toStringAsFixed(2),
+                                          depositAmount:  snapshot.data['total_cod_to_deposit']['sum'] != null ? snapshot.data['total_cod_to_deposit']['sum'].toStringAsFixed(2) : "0.00",
                                           handTitle: "Total COD in hand",
-                                          handAmount: snapshot.data['total_cod_in_hand'].toStringAsFixed(2),
+                                          handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? snapshot.data['total_cod_in_hand']['sum'].toStringAsFixed(2) : "0.00",
                                         ),
                                       ),
                                     ],

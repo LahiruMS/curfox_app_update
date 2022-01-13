@@ -6,7 +6,7 @@ import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
-import 'package:curfox/screens/orders/components/orderAppBar.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/orders/orderDelivery.dart';
 import 'package:curfox/screens/orders/orderDeliveryPartial.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
@@ -126,7 +126,7 @@ class _ScannerState extends State<Scanner> {
           builder: (context) {
             progress = ProgressHUD.of(context);
             return Scaffold(
-              appBar: orderAppBar(context, title: 'Scan Waybills', onBackPressed: _onBackPressed, showHomeIcon: false),
+              appBar: customAppbar(context, title: 'Scan Waybills', onBackPressed: _onBackPressed, showHomeIcon: false),
               body: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(

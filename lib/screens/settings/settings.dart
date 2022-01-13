@@ -3,7 +3,7 @@ import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
-import 'package:curfox/screens/orders/components/orderAppBar.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/customCard.dart';
 import 'package:curfox/screens/widgets/rearButton.dart';
@@ -45,7 +45,7 @@ class _SettingsState extends State<Settings> {
           builder: (context) {
             progress = ProgressHUD.of(context);
             return Scaffold(
-              appBar: orderAppBar(context, title: 'Settings', onBackPressed: _onBackPressed, showHomeIcon: false),
+              appBar: customAppbar(context, title: 'Settings', onBackPressed: _onBackPressed, showHomeIcon: false),
               body: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(

@@ -1,7 +1,7 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'orderAppBar.dart';
+import '../../widgets/customAppbar.dart';
 
 class OrderDetailLayout extends StatefulWidget {
   const OrderDetailLayout({Key? key, required this.child, this.imgFromTop = 360, this.appBarTitle = "", required this.onBackPressed}) : super(key: key);
@@ -57,7 +57,7 @@ class _OrderDetailLayoutState extends State<OrderDetailLayout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: orderAppBar(
+      appBar: customAppbar(
         context,
         title: widget.appBarTitle,
         onBackPressed: widget.onBackPressed

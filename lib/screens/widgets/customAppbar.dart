@@ -4,7 +4,7 @@ import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
-AppBar orderAppBar(BuildContext context, {String title = "", bool showHomeIcon = true, required Function onBackPressed}) {
+AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon = true, required Function onBackPressed}) {
   return AppBar(
     automaticallyImplyLeading: false,
     backgroundColor: AppColors.primary,

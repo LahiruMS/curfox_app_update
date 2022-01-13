@@ -3,7 +3,8 @@ import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/screens/login/login.dart';
-import 'package:curfox/screens/orders/components/orderAppBar.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/warehouses/warehouseList.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info/package_info.dart';
 
@@ -37,7 +38,7 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     var config = AppConfig.of(context);
     return Scaffold(
-      appBar: orderAppBar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
+      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
         Navigator.of(context).pop();
       }),
       body: Container(
@@ -55,7 +56,7 @@ class _ProfileState extends State<Profile> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(height: 50),
+                SizedBox(height: 30),
                 Icon(
                   Icons.account_circle_rounded,
                   size: MediaQuery.of(context).orientation == Orientation.portrait ? MediaQuery.of(context).size.width * 0.3 : MediaQuery.of(context).size.width * 0.15,
@@ -90,7 +91,12 @@ class _ProfileState extends State<Profile> {
                 SizedBox(height: 35),
                 dataView("Name", "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
                 dataView("Email", userDataMap['email'] ?? ''),
-                dataView("Warehouse", "${userDataMap['phone'] ?? ''}"),
+                GestureDetector(
+                  onTap: (){
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => WarehouseList()));
+                  },
+                  child: dataView("Warehouses", "${userDataMap['assigned_warehouse_count'] ?? '0'} warehouses", valueColor: AppColors.primary),
+                ),
                 SizedBox(height: 40),
                 GestureDetector(
                   onTap: () async {
@@ -98,7 +104,7 @@ class _ProfileState extends State<Profile> {
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Login()));
                   },
                   child: Container(
-                    width: MediaQuery.of(context).size.width*0.5,
+                    width: MediaQuery.of(context).size.width * 0.5,
                     decoration: BoxDecoration(
                       color: Colors.black.withOpacity(0.75),
                       borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -113,7 +119,11 @@ class _ProfileState extends State<Profile> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.logout, size: 30, color: Colors.white,),
+                        Icon(
+                          Icons.logout,
+                          size: 30,
+                          color: Colors.white,
+                        ),
                         SizedBox(height: 55, width: 20),
                         Text("Logout", style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
                       ],
@@ -129,7 +139,7 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  Row dataView(String title, String value) {
+  Row dataView(String title, String value, {Color valueColor = Colors.black}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -162,7 +172,7 @@ class _ProfileState extends State<Profile> {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500, color: valueColor),
             ),
           ),
         ),

@@ -2,7 +2,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
-import 'package:curfox/screens/orders/components/orderAppBar.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/orders/components/orderListTabContent.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
@@ -76,7 +76,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: orderAppBar(context, onBackPressed: _onBackPressed),
+        appBar: customAppbar(context, onBackPressed: _onBackPressed),
         body: Builder(
           builder: (BuildContext context) {
             return Container(
