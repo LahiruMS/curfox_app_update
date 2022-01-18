@@ -92,12 +92,19 @@ android {
             versionName flutterVersionName
         }
 
+        zeebo {
+            dimension "app"
+            applicationId "com.curfox.zeebo"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
         dianasia {
             dimension "app"
             applicationId "com.curfox.dianasia"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
-        }
+        }        
     }
 
     signingConfigs {

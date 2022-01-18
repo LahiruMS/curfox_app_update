@@ -1,4 +1,5 @@
 import 'package:curfox/helpers/customIcons.dart';
+import 'package:curfox/helpers/mixins.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
@@ -152,16 +153,16 @@ class _HomePageState extends State<HomePage> {
                                       Align(
                                         child: TotalEarningCardWidget(
                                           title: "Total Earning",
-                                          amount: snapshot.data['total_earnings']['sum'] != null ? snapshot.data['total_earnings']['sum'].toStringAsFixed(2) : "0.00",
+                                          amount: snapshot.data['total_earnings']['sum'] != null ? numberWithCommas(snapshot.data['total_earnings']['sum']) : "0.00",
                                           currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
                                         ),
                                       ),
                                       Align(
                                         child: CodDetailedDashboardWidget(
                                           depositTitle: "Total COD to be deposited",
-                                          depositAmount:  snapshot.data['total_cod_to_deposit']['sum'] != null ? snapshot.data['total_cod_to_deposit']['sum'].toStringAsFixed(2) : "0.00",
+                                          depositAmount:  snapshot.data['total_cod_to_deposit']['sum'] != null ? numberWithCommas(snapshot.data['total_cod_to_deposit']['sum']): "0.00",
                                           handTitle: "Total COD in hand",
-                                          handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? snapshot.data['total_cod_in_hand']['sum'].toStringAsFixed(2) : "0.00",
+                                          handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? numberWithCommas(snapshot.data['total_cod_in_hand']['sum']) : "0.00",
                                         ),
                                       ),
                                     ],

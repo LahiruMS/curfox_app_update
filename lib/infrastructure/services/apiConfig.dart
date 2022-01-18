@@ -7,6 +7,7 @@ class ApiConfig {
   static String baseUrlBlueWagon = "https://bluewagon.api.curfox.com/api";
   static String baseUrlRedbox = "https://redbox.api.curfox.com/api";
   static String baseUrlDianasia = "https://dianasia.api.curfox.com/api";
+  static String baseUrlZeebo = "https://zeebo.api.curfox.com/api";
 
   static String baseUrl = "";
 }
