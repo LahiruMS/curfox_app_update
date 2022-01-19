@@ -155,7 +155,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                         controller: _tabController,
                         children: tabs
                             .map((tab) => OrderListTabContent(
-                                  orderStatusKey: tab['key'].contains(',') ? tab['key'].split(',')[1] : tab['key'],
+                                  orderStatusKey: tab['key'],
                                 ))
                             .toList(),
                       ),
