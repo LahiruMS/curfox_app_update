@@ -90,7 +90,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                             itemCount: orders.length + 1,
                             itemBuilder: (BuildContext context, int index) {
                               if (index == 0) {
-                                return !noFurtherUpdates.contains(widget.orderStatusKey)
+                                return !noFurtherUpdates.contains( widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
                                     ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
@@ -129,8 +129,8 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                 setState(() {
                                                   selectedWaybills.clear();
                                                   if (!submitSelected) {
-                                                    for (Order order in snapshot.data!) {
-                                                      selectedWaybills.add(order.waybillNo);
+                                                    for (dynamic order in snapshot.data["data"]!) {
+                                                      selectedWaybills.add(order['waybill_number']);
                                                     }
                                                   }
                                                   submitSelected = !submitSelected;
@@ -298,7 +298,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     ),
                   );
                 } else {
-                  return NoOrderComponent(orderStatusKey: widget.orderStatusKey);
+                  return NoOrderComponent(orderStatusKey:  widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey);
                 }
               } else {
                 return Padding(
