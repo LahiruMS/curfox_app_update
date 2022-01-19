@@ -101,13 +101,13 @@ class _DepositListState extends State<DepositList> {
                                         return Row(
                                           mainAxisAlignment: MainAxisAlignment.end,
                                           children: [
-                                            selectedDeposits.length > 0
-                                                ? Container(
+                                           Container(
                                                     margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
                                                     child: RoundedButton(
                                                       text: "Make Payment",
-                                                      buttonColor: AppColors.primary,
-                                                      horizontalPadding: 30,
+                                                      buttonColor:   selectedDeposits.length > 0
+                                                          ? AppColors.primary : AppColors.gray['dark']!,
+                                                      horizontalPadding: 20,
                                                       paddingTop: 10,
                                                       borderRadius: 10,
                                                       onPressed: () async {
@@ -117,19 +117,17 @@ class _DepositListState extends State<DepositList> {
                                                               builder: (BuildContext context) {
                                                                 return MakePaymentModal(selectedDeposits: selectedDeposits, refresh: _refresh);
                                                               });
-                                                        } else {
-                                                          await showCoolAlert(context, false, "No deposits selected");
                                                         }
                                                       },
                                                     ),
-                                                  )
-                                                : Container(),
+                                                  ),
                                             Container(
+                                              width:118,
                                               margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
                                               child: RoundedButton(
                                                 text: selectedDeposits.length == 0 ? "Select all" : "Deselect all",
                                                 buttonColor: selectedDeposits.length == 0 ? AppColors.primary : AppColors.red['light']!,
-                                                horizontalPadding: 37,
+                                                horizontalPadding: 20,
                                                 paddingTop: 10,
                                                 borderRadius: 10,
                                                 onPressed: () {
