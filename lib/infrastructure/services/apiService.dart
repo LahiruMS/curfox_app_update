@@ -92,7 +92,7 @@ class ApiService {
   static multipartRequest(requestType, url, payload, file) async {
     final request = http.MultipartRequest(requestType, url);
     request.headers.addAll(await buildHeaders(formData: true));
-    request.fields.addAll(payload);
+    request.fields.addAll(Map<String, String>.from(payload));
     if (file != null) {
       request.files.add(await http.MultipartFile.fromPath(
         'file',

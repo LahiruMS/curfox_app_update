@@ -56,8 +56,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: appName,
       theme: ThemeData(
-        primarySwatch: Colors.blue,
-        primaryColor: AppColors.primary,
+        colorScheme: ThemeData().colorScheme.copyWith(
+          primary: AppColors.primary,
+        ),
       ),
       home: FutureBuilder<bool>(
         future: checkLoginStatus(),

@@ -33,6 +33,8 @@ jobs:
       - run: flutter build apk --release -t lib/flavours/main_blueWagon.dart --flavor blueWagon
       - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
       - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redbox
+      - run: flutter build apk --release -t lib/flavours/main_dianasia.dart --flavor dianasia
+      - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
       - uses: actions/upload-artifact@v2
         with:
           name: MNG Release
@@ -53,3 +55,11 @@ jobs:
         with:
           name: Redbox Release
           path: build/app/outputs/flutter-apk/app-redbox-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: Dian Asia Release
+          path: build/app/outputs/flutter-apk/app-dianasia-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: Zeebo Release
+          path: build/app/outputs/flutter-apk/app-zeebo-release.apk

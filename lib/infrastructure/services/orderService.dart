@@ -8,15 +8,8 @@ class OrderService {
   static String orderPath = "/admin/order";
   static String riderOrderPath = "/rider/order";
 
-  static Future<List<Order>> fetchOrders(filterQuery) async {
-    final response = await ApiService.get('$riderOrderPath?$filterQuery&noPagination', 200);
-    try {
-      List data = response["data"];
-      return data.map((data) => Order.fromJson(data)).toList();
-    } catch (e) {
-      print(e);
-      return response;
-    }
+  static Future<dynamic> fetchOrders(filterQuery, { page = 1, perPage = 10, noPagination = false}) async {
+    return await ApiService.get('$riderOrderPath?$filterQuery&page=$page&paginate=$perPage${noPagination?'&noPagination':''}', 200);
   }
 
   static Future<Order> fetchOrderByID(String orderID) async {

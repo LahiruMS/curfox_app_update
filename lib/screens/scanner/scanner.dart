@@ -96,7 +96,8 @@ class _ScannerState extends State<Scanner> {
             if (StateHelpers.appSettings['vibration']) {
               Vibration.vibrate(duration: 500);
             }
-            List<Order> waybillData = await OrderService.fetchOrders('filter[waybill_number]=$barcode');
+            List data = (await OrderService.fetchOrders('filter[waybill_number]=$barcode'))['data'];
+            List<Order> waybillData = data.map((json) => Order.fromJson(json)).toList();
             setState(() {
               selectedWaybillData.add(waybillData[0]);
             });
