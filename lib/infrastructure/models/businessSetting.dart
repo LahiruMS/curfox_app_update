@@ -2,10 +2,10 @@ class BusinessSetting {
   final String companyLogo;
   final String companyName;
   final String companyPhone;
-  final String companyAddress;
-  final String companyHotline;
+  final String? companyAddress;
+  final String? companyHotline;
   final String companyCurrency;
-  final String companyEmail;
+  final String? companyEmail;
 
   BusinessSetting({
     required this.companyLogo,
