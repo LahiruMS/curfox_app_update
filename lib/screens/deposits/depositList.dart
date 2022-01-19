@@ -101,7 +101,7 @@ class _DepositListState extends State<DepositList> {
                                         return Row(
                                           mainAxisAlignment: MainAxisAlignment.end,
                                           children: [
-                                            selectedDeposits.length>0
+                                            selectedDeposits.length > 0
                                                 ? Container(
                                                     margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
                                                     child: RoundedButton(
@@ -127,14 +127,14 @@ class _DepositListState extends State<DepositList> {
                                             Container(
                                               margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
                                               child: RoundedButton(
-                                                text: selectedDeposits.length  == 0 ? "Select all" : "Deselect all",
-                                                buttonColor: selectedDeposits.length  == 0 ? AppColors.primary : AppColors.red['light']!,
+                                                text: selectedDeposits.length == 0 ? "Select all" : "Deselect all",
+                                                buttonColor: selectedDeposits.length == 0 ? AppColors.primary : AppColors.red['light']!,
                                                 horizontalPadding: 37,
                                                 paddingTop: 10,
                                                 borderRadius: 10,
                                                 onPressed: () {
                                                   setState(() {
-                                                    if (selectedDeposits.length  == 0) {
+                                                    if (selectedDeposits.length == 0) {
                                                       for (dynamic deposit in snapshot.data["data"]!) {
                                                         selectedDeposits.add(deposit['id'].toString());
                                                       }
@@ -170,33 +170,32 @@ class _DepositListState extends State<DepositList> {
                                                     });
                                                   },
                                                   child: AnimatedContainer(
-                                                    width: 35,
-                                                    height: 35,
-                                                    duration: Duration(milliseconds: 200),
-                                                    decoration: BoxDecoration(
-                                                      color: selectedDeposits.contains(id) ? AppColors.primary : Colors.white,
-                                                      borderRadius: BorderRadius.circular(5),
-                                                      boxShadow: [
-                                                        BoxShadow(
-                                                          color: Colors.grey.withOpacity(0.3),
-                                                          blurRadius: 8,
-                                                          offset: Offset(1, 1),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    child:Icon(
-                                                            Icons.check,
-                                                            color: selectedDeposits.contains(id) ? Colors.white : Colors.black,
-                                                          )
-                                                  ),
+                                                      width: 35,
+                                                      height: 35,
+                                                      duration: Duration(milliseconds: 200),
+                                                      decoration: BoxDecoration(
+                                                        color: selectedDeposits.contains(id) ? AppColors.primary : Colors.white,
+                                                        borderRadius: BorderRadius.circular(5),
+                                                        boxShadow: [
+                                                          BoxShadow(
+                                                            color: Colors.grey.withOpacity(0.3),
+                                                            blurRadius: 8,
+                                                            offset: Offset(1, 1),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      child: Icon(
+                                                        Icons.check,
+                                                        color: selectedDeposits.contains(id) ? Colors.white : Colors.black,
+                                                      )),
                                                 ),
                                               ),
                                             ),
                                             AnimatedContainer(
                                               duration: Duration(milliseconds: 200),
-                                              width: MediaQuery.of(context).size.width - 60 ,
+                                              width: MediaQuery.of(context).size.width - 60,
                                               child: Container(
-                                                margin: EdgeInsets.only(left: 20 , top: 10, right: 20, bottom: 10),
+                                                margin: EdgeInsets.only(left: 20, top: 10, right: 20, bottom: 10),
                                                 width: double.infinity,
                                                 height: 50,
                                                 decoration: BoxDecoration(
@@ -241,23 +240,39 @@ class _DepositListState extends State<DepositList> {
                                                     ),
                                                     Expanded(
                                                       flex: 2,
-                                                      child: Container(
-                                                        height: double.infinity,
-                                                        decoration: BoxDecoration(
-                                                          color: statusColor,
-                                                          borderRadius: BorderRadius.only(
-                                                            topRight: Radius.circular(10),
-                                                            bottomRight: Radius.circular(10),
-                                                            topLeft: Radius.circular(3),
-                                                            bottomLeft: Radius.circular(3),
+                                                      child: Stack(
+                                                        children: [
+                                                          Container(
+                                                            height: double.infinity,
+                                                            decoration: BoxDecoration(
+                                                              color: statusColor,
+                                                              borderRadius: BorderRadius.only(
+                                                                topRight: Radius.circular(10),
+                                                                bottomRight: Radius.circular(10),
+                                                                topLeft: Radius.circular(3),
+                                                                bottomLeft: Radius.circular(3),
+                                                              ),
+                                                            ),
+                                                            child: Center(
+                                                              child: Text(
+                                                                status,
+                                                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                                                              ),
+                                                            ),
                                                           ),
-                                                        ),
-                                                        child: Center(
-                                                          child: Text(
-                                                            status,
-                                                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                                                          ),
-                                                        ),
+                                                          deposits[index - 1].isReversed
+                                                              ? Positioned(
+                                                                  top: 0,
+                                                                  bottom: 0,
+                                                                  left: 0,
+                                                                  child: Container(
+                                                                    height: double.infinity,
+                                                                    width: 5,
+                                                                    color: AppColors.red['light']!,
+                                                                  ),
+                                                                )
+                                                              : Container(),
+                                                        ],
                                                       ),
                                                     )
                                                   ],
