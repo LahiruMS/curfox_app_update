@@ -129,8 +129,8 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                 setState(() {
                                                   selectedWaybills.clear();
                                                   if (!submitSelected) {
-                                                    for (Order order in snapshot.data!) {
-                                                      selectedWaybills.add(order.waybillNo);
+                                                    for (dynamic order in snapshot.data["data"]!) {
+                                                      selectedWaybills.add(order['waybill_number']);
                                                     }
                                                   }
                                                   submitSelected = !submitSelected;
