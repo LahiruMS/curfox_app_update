@@ -2,7 +2,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
-import 'package:curfox/screens/orders/components/noOrderComponent.dart';
+import 'package:curfox/screens/widgets/noDataComponent.dart';
 import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
 import 'package:curfox/screens/orders/orderDetails.dart';
 import 'package:curfox/screens/orders/orderRemarks.dart';
@@ -254,7 +254,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     }),
               );
             } else {
-              return NoOrderComponent(orderStatusKey: widget.orderStatusKey);
+              return NoDataComponent(orderStatusKey: widget.orderStatusKey, animationFile: 'emptyBox');
             }
           } else {
             return Padding(

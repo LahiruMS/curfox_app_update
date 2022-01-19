@@ -3,6 +3,7 @@ import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
+import 'package:curfox/screens/deposits/depositList.dart';
 import 'package:curfox/screens/homePage/components/modalBottomSheet.dart';
 import 'package:curfox/screens/orders/orderList.dart';
 import 'package:curfox/screens/profile/profile.dart';
@@ -145,30 +146,40 @@ class _HomePageState extends State<HomePage> {
                           ),
                           FutureBuilder(
                               future: futureFinanceDashboard,
-                              builder: (BuildContext context, AsyncSnapshot<dynamic>snapshot) {
+                              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                                 if (snapshot.hasData) {
                                   return Column(
                                     children: [
                                       Align(
-                                        child: TotalEarningCardWidget(
-                                          title: "Total Earning",
-                                          amount: snapshot.data['total_earnings']['sum'] != null ? snapshot.data['total_earnings']['sum'].toStringAsFixed(2) : "0.00",
-                                          currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+                                          },
+                                          child: TotalEarningCardWidget(
+                                            title: "Total Earning",
+                                            amount: snapshot.data['total_earnings']['sum'] != null ? snapshot.data['total_earnings']['sum'].toStringAsFixed(2) : "0.00",
+                                            currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                          ),
                                         ),
                                       ),
                                       Align(
-                                        child: CodDetailedDashboardWidget(
-                                          depositTitle: "Total COD to be deposited",
-                                          depositAmount:  snapshot.data['total_cod_to_deposit']['sum'] != null ? snapshot.data['total_cod_to_deposit']['sum'].toStringAsFixed(2) : "0.00",
-                                          handTitle: "Total COD in hand",
-                                          handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? snapshot.data['total_cod_in_hand']['sum'].toStringAsFixed(2) : "0.00",
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+                                          },
+                                          child: CodDetailedDashboardWidget(
+                                            depositTitle: "Total COD to be deposited",
+                                            depositAmount: snapshot.data['total_cod_to_deposit']['sum'] != null ? snapshot.data['total_cod_to_deposit']['sum'].toStringAsFixed(2) : "0.00",
+                                            handTitle: "Total COD in hand",
+                                            handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? snapshot.data['total_cod_in_hand']['sum'].toStringAsFixed(2) : "0.00",
+                                          ),
                                         ),
                                       ),
                                     ],
                                   );
                                 } else {
                                   return Container(
-                                    height: MediaQuery.of(context).size.height*0.3,
+                                    height: MediaQuery.of(context).size.height * 0.3,
                                     child: LoadingIndicator(),
                                   );
                                 }

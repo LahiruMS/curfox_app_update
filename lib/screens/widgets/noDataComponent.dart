@@ -2,9 +2,11 @@ import 'package:curfox/helpers/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
-class NoOrderComponent extends StatelessWidget {
-  const NoOrderComponent({Key? key, required this.orderStatusKey}) : super(key: key);
+class NoDataComponent extends StatelessWidget {
+  const NoDataComponent({Key? key, this.orderStatusKey = 'All', required this.animationFile, this.text = ''}) : super(key: key);
   final String orderStatusKey;
+  final String animationFile;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +16,7 @@ class NoOrderComponent extends StatelessWidget {
           width: MediaQuery.of(context).orientation==Orientation.portrait?MediaQuery.of(context).size.width * 0.7:MediaQuery.of(context).size.width * 0.3,
           height: MediaQuery.of(context).orientation==Orientation.portrait?MediaQuery.of(context).size.width * 0.7:MediaQuery.of(context).size.width * 0.3,
           child: Lottie.asset(
-            'assets/animations/emptyBox.json',
+            'assets/animations/${animationFile}.json',
           ),
         ),
         Padding(
