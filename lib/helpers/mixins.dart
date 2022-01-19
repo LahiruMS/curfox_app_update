@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'constants.dart';
 
 convertAndNotifyError(dynamic error){
@@ -14,4 +15,9 @@ convertAndNotifyError(dynamic error){
     });
     return error['message'][firstKey]['error'];
   }
+}
+
+numberWithCommas(num){
+  dynamic formatter = NumberFormat('#,##,000.00');
+  return formatter.format(num);
 }
