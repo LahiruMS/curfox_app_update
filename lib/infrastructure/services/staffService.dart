@@ -3,7 +3,7 @@ import 'apiService.dart';
 
 class StaffService {
 
-  static String staffResource = "/staff";
+  static String staffResource = "/admin/staff";
 
   static Future<String?> updateFCMToken() async {
     String? firebaseToken = await FirebaseMessaging.instance.getToken();
