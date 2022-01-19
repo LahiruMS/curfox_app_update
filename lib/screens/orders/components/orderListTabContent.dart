@@ -57,7 +57,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   }
 
   Future<dynamic> _getOrders() async {
-    return await OrderService.fetchOrders('filter[status]=${widget.orderStatusKey}', page: page);
+    return await OrderService.fetchOrders(widget.orderStatusKey != 'All' ? 'filter[status]=${widget.orderStatusKey}' : '', page: page);
   }
 
   @override
