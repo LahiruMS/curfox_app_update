@@ -23,12 +23,10 @@ void mainCommon({required String apiUrl}) async {
   HttpOverrides.global = new AppHttpOverrides();
   await dotenv.load(fileName: ".env");
   await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform());
-  await FCMService.initialize();
   ApiConfig.baseUrl = apiUrl;
   String? appSettings = await CacheService.getAppSettings();
-  if (appSettings != null) {
-    StateHelpers.appSettings = jsonDecode(appSettings);
-  }
+  if (appSettings != null) StateHelpers.appSettings = jsonDecode(appSettings);
+  if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
 }
 
 class MyApp extends StatelessWidget {

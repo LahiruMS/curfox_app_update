@@ -14,6 +14,11 @@ jobs:
       CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
       CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
       ENCODED_STRING: ${{ secrets.CURFOX_RIDER_KEY_JKS }}
+      CURFOX_FIREBASE_API_KEY: ${{ secrets.CURFOX_FIREBASE_API_KEY }}
+      CURFOX_FIREBASE_APP_ID: ${{ secrets.CURFOX_FIREBASE_APP_ID }}
+      CURFOX_FIREBASE_PROJECT_ID: ${{ secrets.CURFOX_FIREBASE_PROJECT_ID }}
+      CURFOX_FIREBASE_BUCKET: ${{ secrets.CURFOX_FIREBASE_BUCKET }}
+      CURFOX_FCM_SENDER_ID: ${{ secrets.CURFOX_FCM_SENDER_ID }}
     steps:
       - name: Decode Key
         run: |
@@ -27,6 +32,15 @@ jobs:
       - uses: subosito/flutter-action@v1.1.1
         with:
           channel: 'stable'
+      - name: Create env file
+        run: |
+          touch .env
+          echo CURFOX_FIREBASE_API_KEY=$CURFOX_FIREBASE_API_KEY >> .env
+          echo CURFOX_FIREBASE_APP_ID=$CURFOX_FIREBASE_APP_ID >> .env
+          echo CURFOX_FIREBASE_PROJECT_ID=$CURFOX_FIREBASE_PROJECT_ID >> .env
+          echo CURFOX_FIREBASE_BUCKET=$CURFOX_FIREBASE_BUCKET >> .env
+          echo CURFOX_FCM_SENDER_ID=$CURFOX_FCM_SENDER_ID >> .env
+          cat .env
       - run: flutter upgrade
       - run: flutter build apk --release -t lib/flavours/main_mng.dart --flavor mng
       - run: flutter build apk --release -t lib/flavours/main_jhatta.dart --flavor jhatta

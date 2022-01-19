@@ -2,16 +2,15 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-
 class FCMService {
 
   static final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
   FlutterLocalNotificationsPlugin();
 
   static const AndroidNotificationChannel channel = AndroidNotificationChannel(
-    'high_importance_channel', // id
-    'High Importance Notifications', // title
-    'This channel is used for important notifications.', // description
+    'high_importance_channel',
+    'High Importance Notifications',
+    'This channel is used for important notifications.',
     importance: Importance.max,
   );
   static Future initialize() async {
@@ -52,13 +51,11 @@ class FCMService {
   }
 
   static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-    print("Handling a background message: ${message.notification?.title}");
+    print("Handling a background message: ${message.notification!.title}");
   }
 
   static listener() async {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async{
-      print('Got a message whilst in the foreground!');
-      print('Message data: ${message.notification?.title}');
       var initializationSettingsAndroid = AndroidInitializationSettings("ic_launcher");
       var initializationSettingsIOS = new IOSInitializationSettings();
       var initializationSettings = new InitializationSettings(
@@ -67,13 +64,9 @@ class FCMService {
       );
       flutterLocalNotificationsPlugin.initialize(
         initializationSettings,
-
       );
-
-      print(message.notification);
       if (message.notification != null) {
         print('Message also contained a notification: ${message.notification}');
-
 
         const AndroidNotificationDetails androidPlatformChannelSpecifics =
         AndroidNotificationDetails(
@@ -85,7 +78,7 @@ class FCMService {
         const NotificationDetails platformChannelSpecifics =
         NotificationDetails(android: androidPlatformChannelSpecifics);
         await flutterLocalNotificationsPlugin.show(
-            0, message.notification?.title, message.notification?.body, platformChannelSpecifics,
+            0, message.notification!.title, message.notification!.body, platformChannelSpecifics,
             payload: 'item x');
 
       }
@@ -95,12 +88,4 @@ class FCMService {
 
   }
 
-
-
-
 }
-
-
-
-
-
