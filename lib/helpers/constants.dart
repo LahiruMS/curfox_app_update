@@ -55,5 +55,23 @@ class Constants {
     },
   };
 
+  static final financeStatusMap = {
+    'f_key_1': {
+      'name': 'PENDING',
+      'color': AppColors.gray['dark'],
+      'possibleActions': ['f_key_2']
+    },
+    'f_key_2': {
+      'name': 'DEPOSITED',
+      'color': AppColors.primary,
+      'possibleActions': [],
+    },
+    'f_key_3': {
+      'name': 'APPROVED',
+      'color': AppColors.cyan['light'],
+      'possibleActions': [],
+    },
+  };
+
   static final errorMessages = {'CURFOX-ERROR-DEFAULT': 'Something went wrong, please try again!'};
 }

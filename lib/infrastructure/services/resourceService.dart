@@ -1,12 +1,14 @@
-import 'package:curfox/infrastructure/models/data/warehouse.dart';
+import 'package:curfox/infrastructure/models/payment.dart';
+import 'package:curfox/infrastructure/models/warehouse.dart';
 import 'apiService.dart';
 
 class ResourceService {
 
-  static const warehouseResource = '/admin/warehouse';
+  static const _warehouseResource = '/admin/warehouse';
+  static const _paymentMethodResource = '/admin/payment-method';
 
   static Future<List<Warehouse>> fetchAssignedWarehouses(filterQuery) async {
-    final response = await ApiService.get('$warehouseResource/assigned-warehouses?$filterQuery', 200);
+    final response = await ApiService.get('$_warehouseResource/assigned-warehouses?$filterQuery', 200);
     try{
       List data = response["data"];
       return data.map((data) => Warehouse.fromJson(data)).toList();
@@ -14,4 +16,15 @@ class ResourceService {
       return response;
     }
   }
+
+  static Future<List<Payment>> fetchPaymentMethods() async {
+    final response = await ApiService.get('$_paymentMethodResource', 200);
+    try {
+      List responseData = response['data'];
+      return responseData.map((data) => Payment.fromJson(data)).toList();
+    }catch(e){
+      return response;
+    }
+  }
+
 }

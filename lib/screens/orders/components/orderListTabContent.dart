@@ -297,7 +297,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     ),
                   );
                 } else {
-                  return NoDataComponent(orderStatusKey:  widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey, animationFile: '',);
+                 return NoOrderComponent(orderStatusKey:  widget.allOrders? 'All' : (widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey));
                 }
               } else {
                 return Padding(

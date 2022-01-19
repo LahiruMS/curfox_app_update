@@ -152,18 +152,28 @@ class _HomePageState extends State<HomePage> {
                                   return Column(
                                     children: [
                                       Align(
-                                        child: TotalEarningCardWidget(
-                                          title: "Total Earning",
-                                          amount: snapshot.data['total_earnings']['rider_commission'] != null ? numberWithCommas(snapshot.data['total_earnings']['rider_commission']) : "0.00",
-                                          currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+                                          },
+                                          child: TotalEarningCardWidget(
+                                            title: "Total Earning",
+                                            amount: snapshot.data['total_earnings']['rider_commission'] != null ? numberWithCommas(snapshot.data['total_earnings']['rider_commission']) : "0.00",
+                                            currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                          ),
                                         ),
                                       ),
                                       Align(
-                                        child: CodDetailedDashboardWidget(
-                                          depositTitle: "Total COD to be deposited",
-                                          depositAmount:  snapshot.data['total_cod_to_deposit']['deposit_amount'] != null ? numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']): "0.00",
-                                          handTitle: "Total COD in hand",
-                                          handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? numberWithCommas(snapshot.data['total_cod_in_hand']['sum']) : "0.00",
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+                                          },
+                                          child: CodDetailedDashboardWidget(
+                                            depositTitle: "Total COD to be deposited",
+                                            depositAmount:  snapshot.data['total_cod_to_deposit']['deposit_amount'] != null ? numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']): "0.00",
+                                            handTitle: "Total COD in hand",
+                                            handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? numberWithCommas(snapshot.data['total_cod_in_hand']['sum']) : "0.00",
+                                          ),
                                         ),
                                       ),
                                     ],

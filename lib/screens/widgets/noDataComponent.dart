@@ -22,7 +22,7 @@ class NoDataComponent extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(20, 30, 20, 30),
           child: Text(
-            'You have no ${orderStatusKey != "All" ? Constants.orderStatusMap[orderStatusKey]!['name'].toString().toLowerCase()+" ":""}order items'.toUpperCase(),
+            text != ''? text : 'You have no ${orderStatusKey != "All" ? Constants.orderStatusMap[orderStatusKey]!['name'].toString().toLowerCase()+" ":""}order items'.toUpperCase(),
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
           ),
