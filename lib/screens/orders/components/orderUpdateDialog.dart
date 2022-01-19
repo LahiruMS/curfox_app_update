@@ -63,7 +63,7 @@ class _OrderUpdateDialogState extends State<OrderUpdateDialog> {
                       value: value,
                       child: Text(
                         Constants.orderStatusMap[value]!['name'].toString()[0] + Constants.orderStatusMap[value]!['name'].toString().toLowerCase().substring(1),
-                        style: TextStyle(color: Colors.black, fontSize: 18),
+                        style: TextStyle(color: Colors.black, fontSize: 16),
                       ),
                     );
                   }).toList(),

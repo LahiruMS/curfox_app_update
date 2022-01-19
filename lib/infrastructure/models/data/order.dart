@@ -1,4 +1,5 @@
-import 'package:curfox/infrastructure/models/status.dart';
+
+import 'package:curfox/infrastructure/models/data/status.dart';
 
 class Order {
   final String id;

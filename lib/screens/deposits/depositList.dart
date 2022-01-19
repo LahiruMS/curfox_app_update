@@ -1,6 +1,7 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/infrastructure/models/deposit.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/data/deposit.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/screens/deposits/components/makePaymentModal.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
@@ -222,9 +223,19 @@ class _DepositListState extends State<DepositList> {
                                                       flex: 3,
                                                       child: Padding(
                                                         padding: EdgeInsets.only(left: 20),
-                                                        child: Text(
-                                                          deposits[index - 1].refNo,
-                                                          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          mainAxisAlignment: MainAxisAlignment.center,
+                                                          children: [
+                                                            Text(
+                                                              deposits[index - 1].refNo,
+                                                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
+                                                            ),
+                                                            Text(
+                                                              "${StateHelpers.businessSettings.companyCurrency} ${deposits[index - 1].depositAmount.toString()}",
+                                                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 13),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
                                                     ),

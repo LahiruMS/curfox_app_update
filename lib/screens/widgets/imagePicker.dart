@@ -1,110 +1,43 @@
-import 'package:curfox/infrastructure/models/app/MenuItem.dart';
+import 'dart:io';
+import 'package:curfox/infrastructure/models/app/callbacks.dart';
 import 'package:flutter/material.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/app/menuItem.dart';
+import 'package:image_picker/image_picker.dart';
+import 'modalBottomSheet.dart';
 
-showImagePickerOptions(BuildContext context) {
-  final menuItems = [
-    MenuItem(icon: Icons.camera, itemName: "Camera", color: Colors.blue),
-    MenuItem(icon: Icons.policy, itemName: "Gallery", color: Colors.blue),
-  ];
-  showModalBottomSheet(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          topRight: Radius.circular(20),
-          topLeft: Radius.circular(20),
-        ),
+showImagePickerOptions(BuildContext context, FileCallback setImage) {
+  final picker = ImagePicker();
+  showModalSheet(
+    context,
+    [
+      MenuItem(
+        icon: Icons.camera_alt,
+        iconSize: 25,
+        itemName: "Camera",
+        color: AppColors.gray['darker'],
+        onTap: () async {
+          Navigator.of(context).pop();
+          final pickedFile = await picker.getImage(source: ImageSource.camera);
+          if (pickedFile != null) {
+            setImage(File(pickedFile.path));
+          }
+        },
       ),
-      context: context,
-      builder: (context1) {
-        return StatefulBuilder(builder: (context2, setState) {
-          return Container(
-            height: 95.0 * (menuItems.length),
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.only(
-                topRight: Radius.circular(20),
-                topLeft: Radius.circular(20),
-              ),
-              gradient: new LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black45,
-                  Colors.black,
-                ],
-              ),
-            ),
-            child: ListView(
-              children: [
-                SizedBox(
-                  height: 20,
-                ),
-                Center(
-                  child: Container(
-                    height: 4,
-                    width: 50,
-                    decoration: BoxDecoration(
-                      color: Colors.lightBlue,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.white10,
-                          spreadRadius: 3,
-                          blurRadius: 2,
-                          offset: Offset(0, 0),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 15,
-                ),
-                ListView.builder(
-                  itemCount: menuItems.length,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: (context3, index) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 5,
-                      ),
-                      child: GestureDetector(
-                        onTap: () async {},
-                        child: ListTile(
-                          leading: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(30),
-                              color: menuItems[index].color.shade100,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black12.withOpacity(0.05),
-                                  spreadRadius: 3,
-                                  blurRadius: 2,
-                                  offset: Offset(0, 0),
-                                ),
-                              ],
-                            ),
-                            height: 40,
-                            width: 40,
-                            child: Icon(
-                              menuItems[index].icon,
-                              size: MediaQuery.of(context).orientation == Orientation.portrait ? MediaQuery.of(context).size.width * 0.06 : MediaQuery.of(context).size.height * 0.065,
-                              color: Colors.black,
-                            ),
-                          ),
-                          title: Text(
-                            menuItems[index].itemName,
-                            style: TextStyle(
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          );
-        });
-      });
+      MenuItem(
+        icon: Icons.storage,
+        iconSize: 25,
+        itemName: "Gallery",
+        color: AppColors.gray['darker'],
+        onTap: () async {
+          Navigator.of(context).pop();
+          final pickedFile = await picker.getImage(source: ImageSource.gallery);
+          if (pickedFile != null) {
+            setImage(File(pickedFile.path));
+          }
+        },
+      ),
+    ],
+    200,
+  );
 }

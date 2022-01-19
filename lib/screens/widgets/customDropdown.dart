@@ -15,7 +15,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 30),
+      padding: EdgeInsets.symmetric(horizontal: 20),
       width: MediaQuery.of(context).size.width * 0.65,
       decoration: BoxDecoration(
         color: Colors.transparent,
@@ -31,7 +31,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
           hint: Text(widget.hint),
           disabledHint: Text("Disabled"),
           elevation: 0,
-          style: TextStyle(color: Colors.black, fontSize: 19),
+          style: TextStyle(color: Colors.black, fontSize: 16),
           icon: Icon(Icons.arrow_drop_down_circle),
         ),
       ),

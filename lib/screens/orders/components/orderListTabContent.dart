@@ -90,7 +90,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                             itemCount: orders.length + 1,
                             itemBuilder: (BuildContext context, int index) {
                               if (index == 0) {
-                                return !widget.allOrders && !noFurtherUpdates.contains( widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
+                                return !widget.allOrders && !noFurtherUpdates.contains(widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
                                     ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
@@ -298,7 +298,8 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     ),
                   );
                 } else {
-                  return NoOrderComponent(orderStatusKey:  widget.allOrders? 'All' : (widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey));
+                  return NoDataComponent(
+                      orderStatusKey: widget.allOrders ? 'All' : (widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey), animationFile: 'emptyBox');
                 }
               } else {
                 return Padding(

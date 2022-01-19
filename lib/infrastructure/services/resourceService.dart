@@ -1,5 +1,5 @@
-import 'package:curfox/infrastructure/models/payment.dart';
-import 'package:curfox/infrastructure/models/warehouse.dart';
+import 'package:curfox/infrastructure/models/data/payment.dart';
+import 'package:curfox/infrastructure/models/data/warehouse.dart';
 import 'apiService.dart';
 
 class ResourceService {

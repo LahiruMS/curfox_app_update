@@ -1,4 +1,3 @@
-import 'package:curfox/infrastructure/models/deposit.dart';
 import 'apiService.dart';
 
 class FinanceService {
@@ -17,5 +16,14 @@ class FinanceService {
 
   static Future<dynamic> fetchDeposits(filterQuery, { page = 1, perPage = 10, noPagination = false}) async {
     return await ApiService.get('$_adminRiderFinanceResource?$filterQuery&page=$page&paginate=$perPage${noPagination?'&noPagination':''}', 200);
+  }
+
+  static Future<dynamic> makePayment(String transactionNo, int paymentMethodId, String remark, List selectedDeposits) async {
+    Map payload = {"transaction_number": transactionNo, "payment_method_id": paymentMethodId, "comment": remark, 'rider_deposit_ids': selectedDeposits, 'status_key': 'f_key_2'};
+    return await ApiService.post('$_adminRiderFinanceResource/status-update', 202, payload, onSuccess: () => 'Success');
+  }
+
+  static Future<dynamic> uploadRiderDepositSlip(String id, dynamic file) async {
+    return await ApiService.post('$_adminRiderFinanceResource/$id/deposit-upload', 200, {}, onSuccess: () => 'Success', formData: true, file: file);
   }
 }

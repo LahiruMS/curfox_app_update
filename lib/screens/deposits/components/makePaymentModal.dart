@@ -1,12 +1,15 @@
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/infrastructure/models/payment.dart';
+import 'package:curfox/infrastructure/models/data/payment.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/infrastructure/services/resourceService.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/customDropdown.dart';
 import 'package:curfox/screens/widgets/entryField.dart';
+import 'package:curfox/screens/widgets/imagePicker.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
+import 'dart:io';
 
 class MakePaymentModal extends StatefulWidget {
   const MakePaymentModal({Key? key, required this.selectedDeposits, required this.refresh}) : super(key: key);
@@ -22,6 +25,7 @@ class _MakePaymentModalState extends State<MakePaymentModal> {
   final TextEditingController _remarkController = new TextEditingController();
   late Future<List<Payment>> future;
   dynamic selectedPaymentMethod;
+  dynamic selectedImage;
 
   @override
   void initState() {
@@ -36,13 +40,19 @@ class _MakePaymentModalState extends State<MakePaymentModal> {
     super.dispose();
   }
 
+  void setImage(File image) {
+    setState(() {
+      selectedImage = image;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10.0))),
         contentPadding: EdgeInsets.zero,
         content: Container(
-          height: MediaQuery.of(context).orientation == Orientation.portrait ? 400 : MediaQuery.of(context).size.height,
+          height: MediaQuery.of(context).orientation == Orientation.portrait ? 450 : MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -72,7 +82,7 @@ class _MakePaymentModalState extends State<MakePaymentModal> {
                               value: value.id.toString(),
                               child: Text(
                                 value.name,
-                                style: TextStyle(color: Colors.black, fontSize: 18),
+                                style: TextStyle(color: Colors.black, fontSize: 16),
                               ),
                             );
                           }).toList(),
@@ -93,19 +103,63 @@ class _MakePaymentModalState extends State<MakePaymentModal> {
                           padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
                           child: EntryField(controller: _remarkController, obscureText: false, label: 'Enter remarks', hint: 'Enter remarks', borderRadius: 10),
                         ),
-                        SizedBox(
-                          height: 10,
+                        Container(
+                          width: MediaQuery.of(context).size.width,
+                          margin: EdgeInsets.fromLTRB(28, 0, 28, 0),
+                          child: RoundedButton(
+                            text: selectedImage == null ? 'Upload Payment Slip' : 'Remove Payment Slip',
+                            buttonColor: selectedImage == null ? AppColors.gray['dark']! : AppColors.red['light']!,
+                            borderRadius: 10,
+                            onPressed: () {
+                              if (selectedImage == null) {
+                                showImagePickerOptions(context, setImage);
+                              } else {
+                                setState(() {
+                                  selectedImage = null;
+                                });
+                              }
+                            },
+                          ),
                         ),
-                        RoundedButton(
+                        Container(
+                          width: MediaQuery.of(context).size.width,
+                          margin: EdgeInsets.fromLTRB(28, 0, 28, 0),
+                          child: RoundedButton(
                             text: 'Make Payment',
                             buttonColor: AppColors.primary,
                             horizontalPadding: 45,
+                            borderRadius: 10,
                             onPressed: () async {
                               if (selectedPaymentMethod != null) {
+                                String res = await FinanceService.makePayment(_transactionNoController.text, int.parse(selectedPaymentMethod), _remarkController.text, widget.selectedDeposits);
+                                if (res == 'Success') {
+                                  if (selectedImage != null) {
+                                    List errors = [];
+                                    for (dynamic deposit in widget.selectedDeposits) {
+                                      String imageRes = await FinanceService.uploadRiderDepositSlip(deposit, selectedImage);
+                                      if (imageRes != "Success") {
+                                        errors.add(imageRes);
+                                      }
+                                    }
+                                    if (errors.length == 0) {
+                                      await showCoolAlert(context, true, 'Payment made successfully');
+                                      Navigator.of(context).pop();
+                                      widget.refresh();
+                                    } else {
+                                      await showCoolAlert(context, false, errors[0]);
+                                    }
+                                  } else {
+                                    await showCoolAlert(context, true, res);
+                                  }
+                                } else {
+                                  await showCoolAlert(context, false, res);
+                                }
                               } else {
                                 await showCoolAlert(context, false, 'Please select a payment method');
                               }
-                            }),
+                            },
+                          ),
+                        ),
                       ],
                     ),
                   ),
