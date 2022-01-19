@@ -1,5 +1,5 @@
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 

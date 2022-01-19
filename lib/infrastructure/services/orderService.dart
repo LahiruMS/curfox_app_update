@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/apiService.dart';
-import 'package:curfox/infrastructure/models/order.dart';
-import 'package:curfox/infrastructure/models/orderReview.dart';
+import 'package:curfox/infrastructure/models/data/orderReview.dart';
 
 class OrderService {
 

@@ -1,4 +1,4 @@
-import 'package:curfox/infrastructure/models/warehouse.dart';
+import 'package:curfox/infrastructure/models/data/warehouse.dart';
 import 'apiService.dart';
 
 class ResourceService {

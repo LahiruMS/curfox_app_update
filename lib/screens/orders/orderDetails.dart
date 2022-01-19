@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/customerInformation.dart';
 import 'package:curfox/screens/orders/components/layout.dart';

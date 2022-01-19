@@ -1,6 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/widgets/noDataComponent.dart';
 import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
@@ -12,7 +12,6 @@ import 'package:curfox/screens/widgets/paginationBar.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import 'dart:math' as math;
 
 class OrderListTabContent extends StatefulWidget {
   const OrderListTabContent({Key? key, required this.orderStatusKey}) : super(key: key);
@@ -298,7 +297,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     ),
                   );
                 } else {
-                  return NoOrderComponent(orderStatusKey:  widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey);
+                  return NoDataComponent(orderStatusKey:  widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey, animationFile: '',);
                 }
               } else {
                 return Padding(
