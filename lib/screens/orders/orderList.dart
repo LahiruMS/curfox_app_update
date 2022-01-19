@@ -51,14 +51,14 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
         {'name': 'PENDING', 'key': Constants.orderKeys['pickupPending']},
         {'name': 'PICKED UP', 'key': Constants.orderKeys['pickedUp']},
         {'name': 'DISPATCHED', 'key': Constants.orderKeys['dispatched']},
-        {'name': 'ALL', 'key': 'All'},
+        {'name': 'ALL', 'key': '${Constants.orderKeys['pickupPending']},${Constants.orderKeys['pickedUp']},${Constants.orderKeys['dispatched']}'},
       ];
     } else {
       tabs = [
         {'name': 'PENDING', 'key': Constants.orderKeys['deliveryPending']},
         {'name': 'DELIVERED', 'key': '${Constants.orderKeys['delivered-pickup']},${Constants.orderKeys['delivered']},${Constants.orderKeys['partiallyDelivered']}'},
         {'name': 'RETURNED', 'key': Constants.orderKeys['returned']},
-        {'name': 'ALL', 'key': 'All'},
+        {'name': 'ALL', 'key': '${Constants.orderKeys['deliveryPending']},${Constants.orderKeys['delivered-pickup']},${Constants.orderKeys['delivered']},${Constants.orderKeys['partiallyDelivered']},${Constants.orderKeys['returned']}'},
       ];
     }
   }
@@ -156,6 +156,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                         children: tabs
                             .map((tab) => OrderListTabContent(
                                   orderStatusKey: tab['key'],
+                                  allOrders: tab['name']=='ALL',
                                 ))
                             .toList(),
                       ),

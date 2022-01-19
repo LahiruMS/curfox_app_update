@@ -12,11 +12,11 @@ import 'package:curfox/screens/widgets/paginationBar.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import 'dart:math' as math;
 
 class OrderListTabContent extends StatefulWidget {
-  const OrderListTabContent({Key? key, required this.orderStatusKey}) : super(key: key);
+  const OrderListTabContent({Key? key, required this.orderStatusKey, this.allOrders = false}) : super(key: key);
   final String orderStatusKey;
+  final bool allOrders;
 
   @override
   _OrderListTabContentState createState() => _OrderListTabContentState();
@@ -57,7 +57,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   }
 
   Future<dynamic> _getOrders() async {
-    return await OrderService.fetchOrders(widget.orderStatusKey != 'All' ? 'filter[status]=${widget.orderStatusKey}' : '', page: page);
+    return await OrderService.fetchOrders('filter[status]=${widget.orderStatusKey}', page: page);
   }
 
   @override
@@ -90,7 +90,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                             itemCount: orders.length + 1,
                             itemBuilder: (BuildContext context, int index) {
                               if (index == 0) {
-                                return !noFurtherUpdates.contains( widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
+                                return !widget.allOrders && !noFurtherUpdates.contains( widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
                                     ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
@@ -298,7 +298,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     ),
                   );
                 } else {
-                  return NoOrderComponent(orderStatusKey:  widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey);
+                  return NoOrderComponent(orderStatusKey:  widget.allOrders? 'All' : (widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey));
                 }
               } else {
                 return Padding(
