@@ -291,7 +291,7 @@ class _DepositListState extends State<DepositList> {
                           );
                         } else {
                           return NoDataComponent(
-                            animationFile: 'emptyBox',
+                            animationFile: 'money',
                             text: 'You have no deposits created',
                           );
                         }
