@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - development
-  pull_request:
-    branches:
-      - development
 
 jobs:
   build:
@@ -32,7 +29,6 @@ jobs:
           channel: 'stable'
       - run: flutter upgrade
       - run: flutter build apk --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
-      - run: flutter build apk --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
       - uses: BetaHuhn/do-spaces-action@v2
         with:
           access_key: ${{ secrets.DO_ACCESS_KEY}}
@@ -41,6 +37,7 @@ jobs:
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-mngdev-release.apk
           out_dir: apk
+      - run: flutter build apk --release -t lib/flavours/main_jhatta_dev.dart --flavor jhattaDev
       - uses: BetaHuhn/do-spaces-action@v2
         with:
           access_key: ${{ secrets.DO_ACCESS_KEY}}
