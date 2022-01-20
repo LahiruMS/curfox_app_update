@@ -82,59 +82,62 @@ class _HomePageState extends State<HomePage> {
                   Spacer(),
                   GestureDetector(
                       onTap: () {
-                        showModalSheet(context, [
-                          MenuItem(
-                            icon: CustomIcons.barcode,
-                            iconSize: 20,
-                            itemName: "Barcode Submit",
-                            color: AppColors.gray['darker'],
-                            onTap: () async {
-                              Navigator.pushReplacement(
-                                context,
-                                PageTransition(
-                                  type: PageTransitionType.rightToLeft,
-                                  duration: Duration(milliseconds: 250),
-                                  curve: Curves.ease,
-                                  child: Scanner(scanType: "Barcode Submit"),
-                                ),
-                              );
-                            },
-                          ),
-                          MenuItem(
-                            icon: CustomIcons.QRCode,
-                            iconSize: 26,
-                            itemName: "QR Submit",
-                            color: AppColors.gray['darker'],
-                            onTap: () async {
-                              Navigator.pushReplacement(
-                                context,
-                                PageTransition(
-                                  type: PageTransitionType.rightToLeft,
-                                  duration: Duration(milliseconds: 250),
-                                  curve: Curves.ease,
-                                  child: Scanner(scanType: "QR Submit"),
-                                ),
-                              );
-                            },
-                          ),
-                          MenuItem(
-                            icon: Icons.app_settings_alt,
-                            iconSize: 26,
-                            itemName: "Settings",
-                            color: AppColors.gray['darker'],
-                            onTap: () async {
-                              Navigator.pushReplacement(
-                                context,
-                                PageTransition(
-                                  type: PageTransitionType.rightToLeft,
-                                  duration: Duration(milliseconds: 250),
-                                  curve: Curves.ease,
-                                  child: Settings(),
-                                ),
-                              );
-                            },
-                          ),
-                        ], 260);
+                        showModalSheet(
+                            context,
+                            [
+                              MenuItem(
+                                icon: CustomIcons.barcode,
+                                iconSize: 20,
+                                itemName: "Barcode Submit",
+                                color: AppColors.gray['darker'],
+                                onTap: () async {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageTransition(
+                                      type: PageTransitionType.rightToLeft,
+                                      duration: Duration(milliseconds: 250),
+                                      curve: Curves.ease,
+                                      child: Scanner(scanType: "Barcode Submit"),
+                                    ),
+                                  );
+                                },
+                              ),
+                              MenuItem(
+                                icon: CustomIcons.QRCode,
+                                iconSize: 26,
+                                itemName: "QR Submit",
+                                color: AppColors.gray['darker'],
+                                onTap: () async {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageTransition(
+                                      type: PageTransitionType.rightToLeft,
+                                      duration: Duration(milliseconds: 250),
+                                      curve: Curves.ease,
+                                      child: Scanner(scanType: "QR Submit"),
+                                    ),
+                                  );
+                                },
+                              ),
+                              MenuItem(
+                                icon: Icons.app_settings_alt,
+                                iconSize: 26,
+                                itemName: "Settings",
+                                color: AppColors.gray['darker'],
+                                onTap: () async {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageTransition(
+                                      type: PageTransitionType.rightToLeft,
+                                      duration: Duration(milliseconds: 250),
+                                      curve: Curves.ease,
+                                      child: Settings(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                            260);
                       },
                       child: Icon(
                         CustomIcons.settings,
@@ -208,15 +211,10 @@ class _HomePageState extends State<HomePage> {
                                   return Column(
                                     children: [
                                       Align(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
-                                          },
-                                          child: TotalEarningCardWidget(
-                                            title: "Total Earning",
-                                            amount: snapshot.data['total_earnings']['rider_commission'] != null ? numberWithCommas(snapshot.data['total_earnings']['rider_commission']) : "0.00",
-                                            currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
-                                          ),
+                                        child: TotalEarningCardWidget(
+                                          title: "Total Earning",
+                                          amount: numberWithCommas(snapshot.data['total_earnings']['rider_commission']),
+                                          currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
                                         ),
                                       ),
                                       Align(
@@ -226,10 +224,9 @@ class _HomePageState extends State<HomePage> {
                                           },
                                           child: CodDetailedDashboardWidget(
                                             depositTitle: "Total COD to be deposited",
-                                            depositAmount:
-                                                snapshot.data['total_cod_to_deposit']['deposit_amount'] != null ? numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']) : "0.00",
+                                            depositAmount: numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']),
                                             handTitle: "Total COD in hand",
-                                            handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? numberWithCommas(snapshot.data['total_cod_in_hand']['sum']) : "0.00",
+                                            handAmount: numberWithCommas(snapshot.data['total_cod_in_hand']['sum']),
                                           ),
                                         ),
                                       ),

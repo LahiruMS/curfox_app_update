@@ -24,4 +24,7 @@ class AppColors {
   static const cyan = {
     'light': Color(0xFF5ae0f0)
   };
+  static const green = {
+    'dark': Color(0xFF00c46f)
+  };
 }

@@ -10,6 +10,7 @@ class Constants {
     'delivered': 'key_13',
     'partiallyDelivered': 'key_14',
     'returned': 'key_15',
+    'returnToClient': 'key_20',
   };
 
   static final orderStatusMap = {
@@ -49,6 +50,11 @@ class Constants {
       'possibleActions': [],
     },
     'key_15': {
+      'name': 'RETURNED',
+      'color': AppColors.red['light'],
+      'possibleActions': [],
+    },
+    'key_20': {
       'name': 'RETURNED',
       'color': AppColors.red['light'],
       'possibleActions': [],

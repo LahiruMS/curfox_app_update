@@ -3,9 +3,9 @@ import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/models/data/deposit.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/screens/deposits/components/generateDepositButton.dart';
 import 'package:curfox/screens/deposits/components/makePaymentModal.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
-import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/widgets/noDataComponent.dart';
@@ -98,50 +98,58 @@ class _DepositListState extends State<DepositList> {
                                     itemCount: deposits.length + 1,
                                     itemBuilder: (BuildContext context, int index) {
                                       if (index == 0) {
-                                        return Row(
-                                          mainAxisAlignment: MainAxisAlignment.end,
+                                        return Column(
+                                          crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                           Container(
-                                                    margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
-                                                    child: RoundedButton(
-                                                      text: "Make Payment",
-                                                      buttonColor:   selectedDeposits.length > 0
-                                                          ? AppColors.primary : AppColors.gray['dark']!,
-                                                      horizontalPadding: 20,
-                                                      paddingTop: 10,
-                                                      borderRadius: 10,
-                                                      onPressed: () async {
-                                                        if (selectedDeposits.isNotEmpty) {
-                                                          return showDialog(
-                                                              context: context,
-                                                              builder: (BuildContext context) {
-                                                                return MakePaymentModal(selectedDeposits: selectedDeposits, refresh: _refresh);
-                                                              });
-                                                        }
-                                                      },
-                                                    ),
-                                                  ),
-                                            Container(
-                                              width:118,
-                                              margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
-                                              child: RoundedButton(
-                                                text: selectedDeposits.length == 0 ? "Select all" : "Deselect all",
-                                                buttonColor: selectedDeposits.length == 0 ? AppColors.primary : AppColors.red['light']!,
-                                                horizontalPadding: 20,
-                                                paddingTop: 10,
-                                                borderRadius: 10,
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (selectedDeposits.length == 0) {
-                                                      for (dynamic deposit in snapshot.data["data"]!) {
-                                                        selectedDeposits.add(deposit['id'].toString());
+                                            Padding(
+                                              padding: const EdgeInsets.fromLTRB(0,0,20,0),
+                                              child: GenerateDepositButton(),
+                                            ),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.end,
+                                              children: [
+                                                Container(
+                                                  margin: EdgeInsets.fromLTRB(0, 0, 10, 10),
+                                                  child: RoundedButton(
+                                                    text: "Make Payment",
+                                                    buttonColor: selectedDeposits.length > 0 ? AppColors.primary : AppColors.gray['dark']!,
+                                                    horizontalPadding: 20,
+                                                    paddingTop: 10,
+                                                    borderRadius: 5,
+                                                    onPressed: () async {
+                                                      if (selectedDeposits.isNotEmpty) {
+                                                        return showDialog(
+                                                            context: context,
+                                                            builder: (BuildContext context) {
+                                                              return MakePaymentModal(selectedDeposits: selectedDeposits, refresh: _refresh);
+                                                            });
                                                       }
-                                                    } else {
-                                                      selectedDeposits.clear();
-                                                    }
-                                                  });
-                                                },
-                                              ),
+                                                    },
+                                                  ),
+                                                ),
+                                                Container(
+                                                  width: 118,
+                                                  margin: EdgeInsets.fromLTRB(0, 0, 20, 10),
+                                                  child: RoundedButton(
+                                                    text: selectedDeposits.length == 0 ? "Select all" : "Deselect all",
+                                                    buttonColor: selectedDeposits.length == 0 ? AppColors.primary : AppColors.red['light']!,
+                                                    horizontalPadding: 20,
+                                                    paddingTop: 10,
+                                                    borderRadius: 5,
+                                                    onPressed: () {
+                                                      setState(() {
+                                                        if (selectedDeposits.length == 0) {
+                                                          for (dynamic deposit in snapshot.data["data"]!) {
+                                                            selectedDeposits.add(deposit['id'].toString());
+                                                          }
+                                                        } else {
+                                                          selectedDeposits.clear();
+                                                        }
+                                                      });
+                                                    },
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ],
                                         );
@@ -303,9 +311,15 @@ class _DepositListState extends State<DepositList> {
                             ),
                           );
                         } else {
-                          return NoDataComponent(
-                            animationFile: 'money',
-                            text: 'You have no deposits created',
+                          return Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              NoDataComponent(
+                                animationFile: 'money',
+                                text: 'You have no deposits created',
+                              ),
+                              GenerateDepositButton(),
+                            ],
                           );
                         }
                       } else {
