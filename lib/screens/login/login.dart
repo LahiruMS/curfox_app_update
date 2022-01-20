@@ -1,12 +1,12 @@
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
-import 'package:curfox/infrastructure/models/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/businessSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
-//import 'package:curfox/screens/passwordReset.dart/passwordReset.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/entryField.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
@@ -25,32 +25,6 @@ class _LoginDemoState extends State<Login> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  Widget buildTextField(String label, String hint, IconData icon, TextEditingController controller, bool obscureText) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 50.0, right: 50.0, top: 0.0, bottom: 0),
-      child: TextField(
-        controller: controller,
-        obscureText: obscureText,
-        decoration: InputDecoration(
-            enabledBorder: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(15)),
-              borderSide: const BorderSide(
-                color: Colors.black54,
-              ),
-            ),
-            focusedBorder: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(15)),
-              borderSide: const BorderSide(
-                color: Colors.black54,
-              ),
-            ),
-            prefixIcon: Icon(icon),
-            labelText: label,
-            hintText: hint),
-      ),
-    );
   }
 
   @override
@@ -83,70 +57,75 @@ class _LoginDemoState extends State<Login> {
                           child: Container(child: Image.asset('assets/images/${config!.appLogo}.png', width: 300, height: 300, fit: BoxFit.fill)),
                         ),
                       ),
-                      buildTextField('Email', 'Enter valid email', Icons.person, _emailController, false),
-                      SizedBox(height: 20),
-                      buildTextField('Password', 'Enter correct password', Icons.lock, _passwordController, true),
-                      SizedBox(height: 40),
                       Padding(
-                        padding: const EdgeInsets.only(top: 5),
+                        padding: const EdgeInsets.fromLTRB(50, 0, 50, 0),
                         child: Container(
-                          height: 50,
-                          width: 200,
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            borderRadius: BorderRadius.circular(30),
+                            color: AppColors.blue['bgGradient']!,
+                            borderRadius: BorderRadius.circular(15),
                             boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.3),
-                                blurRadius: 7,
-                                offset: Offset(0, 1),
-                              ),
+                              BoxShadow(spreadRadius: 0, color: Colors.black.withOpacity(0.02), blurRadius: 3),
+                              BoxShadow(spreadRadius: 2, color: Colors.black.withOpacity(0.03), blurRadius: 12),
+                              BoxShadow(spreadRadius: 0, color: Colors.black.withOpacity(0.08), blurRadius: 12, offset: Offset(0,12)),
                             ],
                           ),
-                          child: TextButton(
-                            onPressed: () async {
-                              if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
-                                await showCoolAlert(context, false, 'Please fill all fields');
-                              } else {
-                                progress.show();
-                                String? authenticationMessage = await AuthService.login(_emailController.text, _passwordController.text);
-                                progress.dismiss();
-                                if (authenticationMessage == "Success") {
-                                  StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
-                                  Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
-                                } else {
-                                  await showCoolAlert(context, false, authenticationMessage!);
-                                }
-                              }
-                            },
-                            child: Text(
-                              'Login',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 23,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'OpenSans',
+                          child: Column(
+                            children: [
+                              SizedBox(height: 40),
+                              EntryField(controller: _emailController, obscureText: false, label: 'Email', hint: 'Enter valid email', icon: Icons.person),
+                              SizedBox(height: 20),
+                              EntryField(controller: _passwordController, obscureText: true, label: 'Password', hint: 'Enter correct password', icon: Icons.lock),
+                              SizedBox(height: 30),
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(60,0,60,0),
+                                child: Container(
+                                  height: 45,
+                                  width: MediaQuery.of(context).size.width,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary,
+                                    borderRadius: BorderRadius.circular(30),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.grey.withOpacity(0.3),
+                                        blurRadius: 7,
+                                        offset: Offset(0, 1),
+                                      ),
+                                    ],
+                                  ),
+                                  child: TextButton(
+                                    onPressed: () async {
+                                      if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+                                        await showCoolAlert(context, false, 'Please fill all fields');
+                                      } else {
+                                        progress.show();
+                                        String? authenticationMessage = await AuthService.login(_emailController.text, _passwordController.text);
+                                        progress.dismiss();
+                                        if (authenticationMessage == "Success") {
+                                          StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+                                          Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
+                                        } else {
+                                          await showCoolAlert(context, false, authenticationMessage!);
+                                        }
+                                      }
+                                    },
+                                    child: Text(
+                                      'Login',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 21,
+                                        fontWeight: FontWeight.bold,
+                                        fontFamily: 'OpenSans',
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
+                              SizedBox(height: 40),
+                            ],
                           ),
                         ),
                       ),
-                      SizedBox(height: 60),
-                      // Padding(
-                      //     padding: const EdgeInsets.only(top: 60),
-                      //     child: Container(
-                      //       child: TextButton(
-                      //         onPressed: () {
-                      //           Navigator.push(context, MaterialPageRoute(builder: (_) {
-                      //             return PasswordResetScreen();
-                      //           }));
-                      //         },
-                      //         child: Text(
-                      //           'Forgot Password',
-                      //           style: TextStyle(color: Colors.grey, fontSize: 15),
-                      //         ),
-                      //       ),
-                      //     ))
+                      SizedBox(height: 30),
                     ],
                   ),
                 ),

@@ -37,6 +37,7 @@ class _RoundedButtonState extends State<RoundedButton> {
         ),
         child: Text(
           widget.text,
+          textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500, fontSize: 15),
         ),
       ),

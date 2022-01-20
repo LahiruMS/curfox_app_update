@@ -1,9 +1,14 @@
 import 'package:curfox/helpers/customIcons.dart';
+import 'package:curfox/helpers/mixins.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/app/menuItem.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
-import 'package:curfox/screens/homePage/components/modalBottomSheet.dart';
+import 'package:curfox/screens/deposits/depositList.dart';
+import 'package:curfox/screens/scanner/scanner.dart';
+import 'package:curfox/screens/settings/settings.dart';
+import 'package:curfox/screens/widgets/modalBottomSheet.dart';
 import 'package:curfox/screens/orders/orderList.dart';
 import 'package:curfox/screens/profile/profile.dart';
 import 'package:curfox/screens/homePage/components/codDashboard.dart';
@@ -12,6 +17,7 @@ import 'package:curfox/screens/homePage/components/pendingCard.dart';
 import 'package:curfox/screens/homePage/components/pickedUpCards.dart';
 import 'package:curfox/screens/homePage/components/totalEarning.dart';
 import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -76,7 +82,62 @@ class _HomePageState extends State<HomePage> {
                   Spacer(),
                   GestureDetector(
                       onTap: () {
-                        showUtilityOptions(context);
+                        showModalSheet(
+                            context,
+                            [
+                              MenuItem(
+                                icon: CustomIcons.barcode,
+                                iconSize: 20,
+                                itemName: "Barcode Submit",
+                                color: AppColors.gray['darker'],
+                                onTap: () async {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageTransition(
+                                      type: PageTransitionType.rightToLeft,
+                                      duration: Duration(milliseconds: 250),
+                                      curve: Curves.ease,
+                                      child: Scanner(scanType: "Barcode Submit"),
+                                    ),
+                                  );
+                                },
+                              ),
+                              MenuItem(
+                                icon: CustomIcons.QRCode,
+                                iconSize: 26,
+                                itemName: "QR Submit",
+                                color: AppColors.gray['darker'],
+                                onTap: () async {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageTransition(
+                                      type: PageTransitionType.rightToLeft,
+                                      duration: Duration(milliseconds: 250),
+                                      curve: Curves.ease,
+                                      child: Scanner(scanType: "QR Submit"),
+                                    ),
+                                  );
+                                },
+                              ),
+                              MenuItem(
+                                icon: Icons.app_settings_alt,
+                                iconSize: 26,
+                                itemName: "Settings",
+                                color: AppColors.gray['darker'],
+                                onTap: () async {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageTransition(
+                                      type: PageTransitionType.rightToLeft,
+                                      duration: Duration(milliseconds: 250),
+                                      curve: Curves.ease,
+                                      child: Settings(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                            260);
                       },
                       child: Icon(
                         CustomIcons.settings,
@@ -145,30 +206,35 @@ class _HomePageState extends State<HomePage> {
                           ),
                           FutureBuilder(
                               future: futureFinanceDashboard,
-                              builder: (BuildContext context, AsyncSnapshot<dynamic>snapshot) {
+                              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                                 if (snapshot.hasData) {
                                   return Column(
                                     children: [
                                       Align(
                                         child: TotalEarningCardWidget(
                                           title: "Total Earning",
-                                          amount: snapshot.data['total_earnings']['sum'] != null ? snapshot.data['total_earnings']['sum'].toStringAsFixed(2) : "0.00",
+                                          amount: numberWithCommas(snapshot.data['total_earnings']['rider_commission']),
                                           currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
                                         ),
                                       ),
                                       Align(
-                                        child: CodDetailedDashboardWidget(
-                                          depositTitle: "Total COD to be deposited",
-                                          depositAmount:  snapshot.data['total_cod_to_deposit']['sum'] != null ? snapshot.data['total_cod_to_deposit']['sum'].toStringAsFixed(2) : "0.00",
-                                          handTitle: "Total COD in hand",
-                                          handAmount: snapshot.data['total_cod_in_hand']['sum'] != null ? snapshot.data['total_cod_in_hand']['sum'].toStringAsFixed(2) : "0.00",
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+                                          },
+                                          child: CodDetailedDashboardWidget(
+                                            depositTitle: "Total COD to be deposited",
+                                            depositAmount: numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']),
+                                            handTitle: "Total COD in hand",
+                                            handAmount: numberWithCommas(snapshot.data['total_cod_in_hand']['sum']),
+                                          ),
                                         ),
                                       ),
                                     ],
                                   );
                                 } else {
                                   return Container(
-                                    height: MediaQuery.of(context).size.height*0.3,
+                                    height: MediaQuery.of(context).size.height * 0.3,
                                     child: LoadingIndicator(),
                                   );
                                 }

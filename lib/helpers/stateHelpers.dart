@@ -1,4 +1,4 @@
-import 'package:curfox/infrastructure/models/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/businessSetting.dart';
 
 class StateHelpers {
   static String selectedOrderType = "";

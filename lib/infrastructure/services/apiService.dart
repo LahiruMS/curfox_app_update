@@ -19,7 +19,7 @@ class ApiService {
       }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> post(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file = null }) async {
+  static Future<dynamic> post(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
@@ -34,7 +34,7 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> put(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file = null }) async {
+  static Future<dynamic> put(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
@@ -92,7 +92,7 @@ class ApiService {
   static multipartRequest(requestType, url, payload, file) async {
     final request = http.MultipartRequest(requestType, url);
     request.headers.addAll(await buildHeaders(formData: true));
-    request.fields.addAll(payload);
+    request.fields.addAll(Map<String, String>.from(payload));
     if (file != null) {
       request.files.add(await http.MultipartFile.fromPath(
         'file',

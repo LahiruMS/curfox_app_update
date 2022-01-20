@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'constants.dart';
 
 convertAndNotifyError(dynamic error){
@@ -14,4 +15,20 @@ convertAndNotifyError(dynamic error){
     });
     return error['message'][firstKey]['error'];
   }
+  Map<String, dynamic> tempmap = {};
+  if (error['message'].runtimeType == tempmap.runtimeType){
+    String firstError = '';
+    error['message'].forEach((key, value) {
+      if (firstError == '') {
+        firstError = value['error'];
+      }
+    });
+    return firstError;
+  }
+}
+
+numberWithCommas(num){
+  if(num==null) num=0;
+  dynamic formatter = NumberFormat('#,##,000.00');
+  return formatter.format(num);
 }

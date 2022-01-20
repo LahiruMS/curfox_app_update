@@ -176,7 +176,7 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                   onPressed: () async {
                     if (_nameController.text != "") {
                       Uint8List? pngBytes = await _controller.toPngBytes();
-                      dynamic signature = null;
+                      dynamic signature;
                       if (pngBytes != null) {
                         signature = await writeToFile(pngBytes);
                       }
