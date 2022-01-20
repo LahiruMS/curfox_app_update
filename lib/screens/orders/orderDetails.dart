@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/customerInformation.dart';
 import 'package:curfox/screens/orders/components/layout.dart';
@@ -84,7 +84,7 @@ class _OrderDetailState extends State<OrderDetail> {
             if (snapshot.hasData) {
               String waybillNo = snapshot.data!.waybillNo;
               String key = snapshot.data!.status.key;
-              bool hasRemark = snapshot.data!.remarks.isNotEmpty;
+              bool hasRemark = snapshot.data!.remarks!.isNotEmpty;
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
                 imgFromTop: key == Constants.orderKeys['deliveryPending']
@@ -108,7 +108,7 @@ class _OrderDetailState extends State<OrderDetail> {
                     child: Center(
                       child: NotificationListener<OverscrollIndicatorNotification>(
                         onNotification: (overscroll) {
-                          overscroll.disallowGlow();
+                          overscroll.disallowIndicator();
                           return false;
                         },
                         child: ListView(
@@ -125,7 +125,7 @@ class _OrderDetailState extends State<OrderDetail> {
                                       ),
                                       Flexible(
                                         child: Text(
-                                          snapshot.data!.remarks.last['remark'],
+                                          snapshot.data!.remarks!.last['remark'],
                                           textAlign: TextAlign.right,
                                           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                                         ),
@@ -141,7 +141,7 @@ class _OrderDetailState extends State<OrderDetail> {
                                         children: [
                                           Spacer(),
                                           Text(
-                                            snapshot.data!.remarks.last['remarkBy']['first_name'] + " " + snapshot.data!.remarks.last['remarkBy']['last_name'],
+                                            snapshot.data!.remarks!.last['remarkBy']['first_name'] + " " + snapshot.data!.remarks?.last['remarkBy']['last_name'],
                                             textAlign: TextAlign.right,
                                             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.primary),
                                           ),
@@ -153,7 +153,7 @@ class _OrderDetailState extends State<OrderDetail> {
                                         children: [
                                           Spacer(),
                                           Text(
-                                            DateTime.parse(snapshot.data!.remarks.last['created_at']).toLocal().toString().substring(0, 16),
+                                            DateTime.parse(snapshot.data!.remarks!.last['created_at']).toLocal().toString().substring(0, 16),
                                             textAlign: TextAlign.right,
                                             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black.withOpacity(0.7)),
                                           ),
@@ -173,7 +173,7 @@ class _OrderDetailState extends State<OrderDetail> {
                                     },
                                     child: Icon(
                                       Icons.chat,
-                                      color: snapshot.data!.remarks.isNotEmpty ? AppColors.primary : Colors.black,
+                                      color: snapshot.data!.remarks!.isNotEmpty ? AppColors.primary : Colors.black,
                                       size: 30,
                                     ),
                                   ),

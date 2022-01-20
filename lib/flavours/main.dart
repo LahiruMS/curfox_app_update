@@ -6,7 +6,7 @@ import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/services/apiConfig.dart';
-import 'package:curfox/infrastructure/models/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/businessSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';

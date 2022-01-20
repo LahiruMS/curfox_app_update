@@ -1,24 +1,8 @@
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/helpers/customIcons.dart';
-import 'package:curfox/screens/scanner/scanner.dart';
-import 'package:curfox/screens/settings/settings.dart';
+import 'package:curfox/infrastructure/models/app/menuItem.dart';
 import 'package:flutter/material.dart';
-import 'package:page_transition/page_transition.dart';
 
-class MenuItems {
-  String itemName;
-  IconData icon;
-  double iconSize;
-  Color? color;
-  MenuItems({required this.icon, required this.iconSize, required this.itemName, required this.color});
-}
-
-showUtilityOptions(BuildContext context) {
-  List<MenuItems> menuItems = [
-    MenuItems(icon: CustomIcons.barcode, iconSize: 20, itemName: "Barcode Submit", color: AppColors.gray['darker']),
-    MenuItems(icon: CustomIcons.QRCode, iconSize: 26, itemName: "QR Submit", color: AppColors.gray['darker']),
-    MenuItems(icon: Icons.app_settings_alt, iconSize: 26, itemName: "Settings", color: AppColors.gray['darker']),
-  ];
+showModalSheet(BuildContext context, List<MenuItem> menuItems, double height) {
   showModalBottomSheet(
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
@@ -31,7 +15,7 @@ showUtilityOptions(BuildContext context) {
       return StatefulBuilder(
         builder: (context, setState) {
           return Container(
-            height: 260,
+            height: height,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20),
@@ -81,17 +65,7 @@ showUtilityOptions(BuildContext context) {
                         vertical: 5,
                       ),
                       child: GestureDetector(
-                        onTap: () async {
-                          Navigator.pushReplacement(
-                            context,
-                            PageTransition(
-                              type: PageTransitionType.rightToLeft,
-                              duration: Duration(milliseconds: 250),
-                              curve: Curves.ease,
-                              child: menuItems[index].itemName == 'Settings' ? Settings() : Scanner(scanType: menuItems[index].itemName),
-                            ),
-                          );
-                        },
+                        onTap: () => menuItems[index].onTap(),
                         child: ListTile(
                           leading: Container(
                             decoration: BoxDecoration(

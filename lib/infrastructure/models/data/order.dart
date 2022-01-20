@@ -1,3 +1,6 @@
+
+import 'package:curfox/infrastructure/models/data/status.dart';
+
 class Order {
   final String id;
   final String waybillNo;
@@ -8,9 +11,9 @@ class Order {
   final String customerAddress;
   final String customerPhone;
   final int cod;
-  final OrderStatus status;
-  final OrderCity city;
-  final List<dynamic> remarks;
+  final Status status;
+  final OrderCity? city;
+  final List<dynamic>? remarks;
   final String createdAt;
   final String updatedAt;
 
@@ -41,31 +44,9 @@ class Order {
       customerAddress: json['customer_address'],
       customerPhone: json['customer_phone'],
       cod: json['cod'],
-      status: OrderStatus.fromJson(json['status']),
-      city: OrderCity.fromJson(json['destination_city']),
+      status: Status.fromJson(json['status']),
+      city: json['destination_city'] != null ? OrderCity.fromJson(json['destination_city']) : null,
       remarks: json['remark'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-    );
-  }
-}
-
-class OrderStatus {
-  final String key;
-  final String name;
-  final String description;
-  final String color;
-  final String createdAt;
-  final String updatedAt;
-
-  OrderStatus({required this.key, required this.name, required this.description, required this.color, required this.createdAt, required this.updatedAt});
-
-  factory OrderStatus.fromJson(Map<String, dynamic> json) {
-    return OrderStatus(
-      key: json['key'],
-      name: json['name'],
-      description: json['description'],
-      color: json['color'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );
