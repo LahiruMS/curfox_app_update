@@ -10,6 +10,7 @@ class Constants {
     'delivered': 'key_13',
     'partiallyDelivered': 'key_14',
     'returned': 'key_15',
+    'returnToClient': 'key_20',
   };
 
   static final orderStatusMap = {
@@ -51,6 +52,29 @@ class Constants {
     'key_15': {
       'name': 'RETURNED',
       'color': AppColors.red['light'],
+      'possibleActions': [],
+    },
+    'key_20': {
+      'name': 'RETURNED',
+      'color': AppColors.red['light'],
+      'possibleActions': [],
+    },
+  };
+
+  static final financeStatusMap = {
+    'f_key_1': {
+      'name': 'PENDING',
+      'color': AppColors.gray['dark'],
+      'possibleActions': ['f_key_2']
+    },
+    'f_key_2': {
+      'name': 'DEPOSITED',
+      'color': AppColors.primary,
+      'possibleActions': [],
+    },
+    'f_key_3': {
+      'name': 'APPROVED',
+      'color': AppColors.cyan['light'],
       'possibleActions': [],
     },
   };

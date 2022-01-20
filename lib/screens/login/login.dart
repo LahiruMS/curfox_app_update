@@ -1,11 +1,12 @@
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
-import 'package:curfox/infrastructure/models/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/businessSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/entryField.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
@@ -24,33 +25,6 @@ class _LoginDemoState extends State<Login> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  Widget buildTextField(String label, String hint, IconData icon, TextEditingController controller, bool obscureText) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-      child: TextField(
-        controller: controller,
-        obscureText: obscureText,
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.fromLTRB(20, 10, 20, 10),
-            enabledBorder: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(30)),
-              borderSide: const BorderSide(
-                color: Colors.black54,
-              ),
-            ),
-            focusedBorder: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(30)),
-              borderSide: const BorderSide(
-                color: Colors.black54,
-              ),
-            ),
-            prefixIcon: Icon(icon),
-            labelText: label,
-            hintText: hint,),
-      ),
-    );
   }
 
   @override
@@ -98,9 +72,9 @@ class _LoginDemoState extends State<Login> {
                           child: Column(
                             children: [
                               SizedBox(height: 40),
-                              buildTextField('Email', 'Enter valid email', Icons.person, _emailController, false),
+                              EntryField(controller: _emailController, obscureText: false, label: 'Email', hint: 'Enter valid email', icon: Icons.person),
                               SizedBox(height: 20),
-                              buildTextField('Password', 'Enter correct password', Icons.lock, _passwordController, true),
+                              EntryField(controller: _passwordController, obscureText: true, label: 'Password', hint: 'Enter correct password', icon: Icons.lock),
                               SizedBox(height: 30),
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(60,0,60,0),

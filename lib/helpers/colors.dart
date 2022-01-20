@@ -17,9 +17,14 @@ class AppColors {
   static const orange = {
     "light": Color(0xFFff7b29),
   };
-
   static const gray = {
     "dark": Color(0xFF565656),
     "darker": Color(0xFF292929),
+  };
+  static const cyan = {
+    'light': Color(0xFF5ae0f0)
+  };
+  static const green = {
+    'dark': Color(0xFF00c46f)
   };
 }

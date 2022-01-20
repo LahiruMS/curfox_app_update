@@ -1,5 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/screens/widgets/customDropdown.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
@@ -55,39 +56,23 @@ class _OrderUpdateDialogState extends State<OrderUpdateDialog> {
                     'assets/animations/choose.json',
                   ),
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 30),
-                  width: MediaQuery.of(context).size.width * 0.65,
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    border: Border.all(width: 1),
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      dropdownColor: Colors.white,
-                      value: selectedStatus != "" ? selectedStatus : null,
-                      items: actions.map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            Constants.orderStatusMap[value]!['name'].toString()[0] + Constants.orderStatusMap[value]!['name'].toString().toLowerCase().substring(1),
-                            style: TextStyle(color: Colors.black, fontSize: 18),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          selectedStatus = value!;
-                        });
-                      },
-                      hint: Text("Select status"),
-                      disabledHint: Text("Disabled"),
-                      elevation: 0,
-                      style: TextStyle(color: Colors.black, fontSize: 19),
-                      icon: Icon(Icons.arrow_drop_down_circle),
-                    ),
-                  ),
+                CustomDropdown(
+                  selectedValue: selectedStatus != "" ? selectedStatus : null,
+                  itemList: actions.map<DropdownMenuItem<String>>((String value) {
+                    return DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(
+                        Constants.orderStatusMap[value]!['name'].toString()[0] + Constants.orderStatusMap[value]!['name'].toString().toLowerCase().substring(1),
+                        style: TextStyle(color: Colors.black, fontSize: 16),
+                      ),
+                    );
+                  }).toList(),
+                  hint: "Select status",
+                  onChanged: (value) {
+                    setState(() {
+                      selectedStatus = value!;
+                    });
+                  },
                 ),
                 SizedBox(
                   height: 10,

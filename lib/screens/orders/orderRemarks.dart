@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/infrastructure/models/orderReview.dart';
+import 'package:curfox/infrastructure/models/data/orderReview.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/orders/components/orderRemark.dart';

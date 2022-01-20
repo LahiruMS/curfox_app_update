@@ -40,7 +40,7 @@ class _WarehouseListState extends State<WarehouseList> {
               if (snapshot.data!.isNotEmpty) {
                 return NotificationListener<OverscrollIndicatorNotification>(
                   onNotification: (overscroll) {
-                    overscroll.disallowGlow();
+                    overscroll.disallowIndicator();
                     return false;
                   },
                   child: ListView.builder(

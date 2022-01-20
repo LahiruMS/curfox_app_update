@@ -2,7 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
@@ -96,7 +96,8 @@ class _ScannerState extends State<Scanner> {
             if (StateHelpers.appSettings['vibration']) {
               Vibration.vibrate(duration: 500);
             }
-            List<Order> waybillData = await OrderService.fetchOrders('filter[waybill_number]=$barcode');
+            List data = (await OrderService.fetchOrders('filter[waybill_number]=$barcode'))['data'];
+            List<Order> waybillData = data.map((json) => Order.fromJson(json)).toList();
             setState(() {
               selectedWaybillData.add(waybillData[0]);
             });

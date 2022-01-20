@@ -1,5 +1,5 @@
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -48,7 +48,7 @@ class CustomerInformation extends StatelessWidget {
           child: buildInfoRow("Phone Number", order!.customerPhone),
         ),
         SizedBox(height: 5),
-        buildInfoRow("City", order!.city.name),
+        buildInfoRow("City", order!.city!.name),
         SizedBox(height: 5),
         buildInfoRow("Order COD Value", 'Rs. ${order!.cod.toString()}'),
         SizedBox(height: 5),
