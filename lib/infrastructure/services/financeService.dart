@@ -32,7 +32,7 @@ class FinanceService {
   static Future<dynamic> createDeposit(List<String> waybills, int riderId) async {
     dynamic formatter = new DateFormat('yyyy-MM-dd');
     Map payload = {"waybill_numbers": waybills, 'rider_id': riderId, 'deposit_date': formatter.format(DateTime.now())};
-    return await ApiService.post('$_adminRiderFinanceResource/store-by-staff', 200, payload, onSuccess: () => 'Success');
+    return await ApiService.post('$_adminRiderFinanceResource/store-by-staff', 201, payload, onSuccess: () => 'Success');
   }
 
   static Future<dynamic> makePayment(String transactionNo, int paymentMethodId, String remark, List selectedDeposits) async {

@@ -3,7 +3,7 @@ import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 
 void updateOrderStatus(BuildContext context, List<String> waybills, String orderKey, String successMessage, dynamic progress,
-    {dynamic refresh = false, required dynamic otherDetails, dynamic signature = null, required Function onSuccess}) async {
+    {dynamic refresh = false, required dynamic otherDetails, dynamic signature, required Function onSuccess}) async {
   try {
     try {
       progress.show();

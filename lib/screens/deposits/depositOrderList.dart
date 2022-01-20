@@ -4,6 +4,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/screens/deposits/components/depositDetailModal.dart';
 import 'package:curfox/screens/deposits/depositList.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
@@ -31,7 +32,9 @@ class _DepositOrderListState extends State<DepositOrderList> {
   dynamic progress;
 
   Future<dynamic> _refresh() async {
-    setState(() {});
+    setState(() {
+      selectedWaybills.clear();
+    });
     return false;
   }
 
@@ -84,7 +87,7 @@ class _DepositOrderListState extends State<DepositOrderList> {
                           _hasNextPage = snapshot.data['meta']['current_page'] != snapshot.data['meta']['last_page'];
                           return NotificationListener<OverscrollIndicatorNotification>(
                             onNotification: (overscroll) {
-                              overscroll.disallowGlow();
+                              overscroll.disallowIndicator();
                               return false;
                             },
                             child: Column(
@@ -111,18 +114,18 @@ class _DepositOrderListState extends State<DepositOrderList> {
                                                     borderRadius: 5,
                                                     onPressed: () async {
                                                       if (selectedWaybills.isNotEmpty) {
-                                                        // return showDialog(
-                                                        //     context: context,
-                                                        //     builder: (BuildContext context) {
-                                                        //
-                                                        //     });
+                                                        return showDialog(
+                                                            context: context,
+                                                            builder: (BuildContext context) {
+                                                              return DepositDetailModal(selectedWaybills: selectedWaybills);
+                                                            });
                                                       }
                                                     },
                                                   ),
                                                 ),
                                                 Container(
                                                   width:118,
-                                                  margin: EdgeInsets.fromLTRB(0, 0, 20, 10),
+                                                  margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
                                                   child: RoundedButton(
                                                     text: selectedWaybills.length == 0 ? "Select all" : "Deselect all",
                                                     buttonColor: selectedWaybills.length == 0 ? AppColors.primary : AppColors.red['light']!,

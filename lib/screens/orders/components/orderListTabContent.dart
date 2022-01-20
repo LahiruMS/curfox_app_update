@@ -52,7 +52,9 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   }
 
   Future<dynamic> _refresh() async {
-    setState(() {});
+    setState(() {
+      selectedWaybills.clear();
+    });
     return false;
   }
 
@@ -79,7 +81,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                   _hasNextPage = snapshot.data['meta']['current_page'] != snapshot.data['meta']['last_page'];
                   return NotificationListener<OverscrollIndicatorNotification>(
                     onNotification: (overscroll) {
-                      overscroll.disallowGlow();
+                      overscroll.disallowIndicator();
                       return false;
                     },
                     child: Column(
@@ -147,7 +149,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                 dynamic statusColor = Constants.orderStatusMap[key]!['color'];
                                 String waybillNo = orders[index - 1].waybillNo;
                                 String orderID = orders[index - 1].id;
-                                List<dynamic> remarks = orders[index - 1].remarks;
+                                List<dynamic>? remarks = orders[index - 1].remarks;
                                 return Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -241,7 +243,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                     },
                                                     child: Icon(
                                                       Icons.chat,
-                                                      color: remarks.isNotEmpty ? AppColors.primary : Colors.black,
+                                                      color: remarks!.isNotEmpty ? AppColors.primary : Colors.black,
                                                     ),
                                                   ),
                                                 ),

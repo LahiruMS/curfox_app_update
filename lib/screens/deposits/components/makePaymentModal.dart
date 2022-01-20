@@ -149,7 +149,9 @@ class _MakePaymentModalState extends State<MakePaymentModal> {
                                       await showCoolAlert(context, false, errors[0]);
                                     }
                                   } else {
-                                    await showCoolAlert(context, true, res);
+                                    await showCoolAlert(context, true, 'Payment made successfully');
+                                    Navigator.of(context).pop();
+                                    widget.refresh();
                                   }
                                 } else {
                                   await showCoolAlert(context, false, res);

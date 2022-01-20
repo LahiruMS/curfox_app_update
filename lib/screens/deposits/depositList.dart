@@ -37,7 +37,9 @@ class _DepositListState extends State<DepositList> {
   }
 
   Future<dynamic> _refresh() async {
-    setState(() {});
+    setState(() {
+      selectedDeposits.clear();
+    });
     return false;
   }
 
@@ -88,7 +90,7 @@ class _DepositListState extends State<DepositList> {
                           _hasNextPage = snapshot.data['meta']['current_page'] != snapshot.data['meta']['last_page'];
                           return NotificationListener<OverscrollIndicatorNotification>(
                             onNotification: (overscroll) {
-                              overscroll.disallowGlow();
+                              overscroll.disallowIndicator();
                               return false;
                             },
                             child: Column(

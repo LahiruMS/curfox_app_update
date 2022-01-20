@@ -12,8 +12,8 @@ class Order {
   final String customerPhone;
   final int cod;
   final Status status;
-  final OrderCity city;
-  final List<dynamic> remarks;
+  final OrderCity? city;
+  final List<dynamic>? remarks;
   final String createdAt;
   final String updatedAt;
 
@@ -45,7 +45,7 @@ class Order {
       customerPhone: json['customer_phone'],
       cod: json['cod'],
       status: Status.fromJson(json['status']),
-      city: OrderCity.fromJson(json['destination_city']),
+      city: json['destination_city'] != null ? OrderCity.fromJson(json['destination_city']) : null,
       remarks: json['remark'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],

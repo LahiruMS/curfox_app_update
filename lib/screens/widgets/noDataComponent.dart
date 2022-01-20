@@ -18,7 +18,7 @@ class NoDataComponent extends StatelessWidget {
               width: MediaQuery.of(context).orientation==Orientation.portrait?MediaQuery.of(context).size.width * 0.7:MediaQuery.of(context).size.width * 0.3,
               height: MediaQuery.of(context).orientation==Orientation.portrait?MediaQuery.of(context).size.width * 0.7:MediaQuery.of(context).size.width * 0.3,
               child: Lottie.asset(
-                'assets/animations/${animationFile}.json',
+                'assets/animations/$animationFile.json',
               ),
             ),
             Padding(
