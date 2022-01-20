@@ -19,7 +19,7 @@ class ApiService {
       }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> post(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file = null }) async {
+  static Future<dynamic> post(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
@@ -34,7 +34,7 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> put(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file = null }) async {
+  static Future<dynamic> put(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {

@@ -1,8 +1,8 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/infrastructure/models/order.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
-import 'package:curfox/screens/orders/components/noOrderComponent.dart';
+import 'package:curfox/screens/widgets/noDataComponent.dart';
 import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
 import 'package:curfox/screens/orders/orderDetails.dart';
 import 'package:curfox/screens/orders/orderRemarks.dart';
@@ -52,7 +52,9 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   }
 
   Future<dynamic> _refresh() async {
-    setState(() {});
+    setState(() {
+      selectedWaybills.clear();
+    });
     return false;
   }
 
@@ -79,7 +81,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                   _hasNextPage = snapshot.data['meta']['current_page'] != snapshot.data['meta']['last_page'];
                   return NotificationListener<OverscrollIndicatorNotification>(
                     onNotification: (overscroll) {
-                      overscroll.disallowGlow();
+                      overscroll.disallowIndicator();
                       return false;
                     },
                     child: Column(
@@ -90,7 +92,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                             itemCount: orders.length + 1,
                             itemBuilder: (BuildContext context, int index) {
                               if (index == 0) {
-                                return !widget.allOrders && !noFurtherUpdates.contains( widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
+                                return !widget.allOrders && !noFurtherUpdates.contains(widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey)
                                     ? Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
@@ -147,7 +149,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                 dynamic statusColor = Constants.orderStatusMap[key]!['color'];
                                 String waybillNo = orders[index - 1].waybillNo;
                                 String orderID = orders[index - 1].id;
-                                List<dynamic> remarks = orders[index - 1].remarks;
+                                List<dynamic>? remarks = orders[index - 1].remarks;
                                 return Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -241,7 +243,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                     },
                                                     child: Icon(
                                                       Icons.chat,
-                                                      color: remarks.isNotEmpty ? AppColors.primary : Colors.black,
+                                                      color: remarks!.isNotEmpty ? AppColors.primary : Colors.black,
                                                     ),
                                                   ),
                                                 ),
@@ -298,7 +300,8 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                     ),
                   );
                 } else {
-                  return NoOrderComponent(orderStatusKey:  widget.allOrders? 'All' : (widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey));
+                  return NoDataComponent(
+                      orderStatusKey: widget.allOrders ? 'All' : (widget.orderStatusKey.contains(',') ? widget.orderStatusKey.split(',')[1] : widget.orderStatusKey), animationFile: 'emptyBox');
                 }
               } else {
                 return Padding(
