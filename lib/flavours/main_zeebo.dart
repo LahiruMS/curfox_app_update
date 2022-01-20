@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(apiUrl: ApiConfig.baseUrlZeebo);
+  mainCommon(apiUrl: ApiConfig.baseUrlZeebo, tenantPrefix: 'ZEEBO');
   runApp(configuredApp);
 }

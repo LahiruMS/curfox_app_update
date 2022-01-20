@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(apiUrl: ApiConfig.baseUrlBlueWagon);
+  mainCommon(apiUrl: ApiConfig.baseUrlBlueWagon, tenantPrefix: 'BLUEWAGON');
   runApp(configuredApp);
 }

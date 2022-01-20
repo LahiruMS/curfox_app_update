@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, Tar
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class DefaultFirebaseOptions {
-  static FirebaseOptions getCurrentPlatform() {
+  static FirebaseOptions getCurrentPlatform(String tenantPrefix) {
     if (kIsWeb) {
       throw UnsupportedError(
         'DefaultFirebaseOptions have not been configured for web - '
@@ -12,9 +12,9 @@ class DefaultFirebaseOptions {
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        return android();
+        return android(tenantPrefix);
       case TargetPlatform.iOS:
-        return ios();
+        return ios(tenantPrefix);
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -27,20 +27,20 @@ class DefaultFirebaseOptions {
     );
   }
 
-  static FirebaseOptions android() {
+  static FirebaseOptions android(String tenantPrefix) {
     return FirebaseOptions(
       apiKey: dotenv.env['CURFOX_FIREBASE_API_KEY']!,
-      appId: dotenv.env['CURFOX_FIREBASE_APP_ID']!,
+      appId: dotenv.env['${tenantPrefix}_CURFOX_FIREBASE_APP_ID']!,
       messagingSenderId: dotenv.env['CURFOX_FCM_SENDER_ID']!,
       projectId: dotenv.env['CURFOX_FIREBASE_PROJECT_ID']!,
       storageBucket: dotenv.env['CURFOX_FIREBASE_BUCKET']!,
     );
   }
 
-  static FirebaseOptions ios() {
+  static FirebaseOptions ios(String tenantPrefix) {
     return FirebaseOptions(
       apiKey: dotenv.env['CURFOX_FIREBASE_API_KEY']!,
-      appId: dotenv.env['CURFOX_FIREBASE_APP_ID']!,
+      appId: dotenv.env['${tenantPrefix}_CURFOX_FIREBASE_APP_ID']!,
       messagingSenderId: dotenv.env['CURFOX_FCM_SENDER_ID']!,
       projectId: dotenv.env['CURFOX_FIREBASE_PROJECT_ID']!,
       storageBucket: dotenv.env['CURFOX_FIREBASE_BUCKET']!,

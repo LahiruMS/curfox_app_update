@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(apiUrl: ApiConfig.baseUrlDemo);
+  mainCommon(apiUrl: ApiConfig.baseUrlDemo, tenantPrefix: 'DEMO');
   runApp(configuredApp);
 }
