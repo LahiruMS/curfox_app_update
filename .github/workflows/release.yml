@@ -35,6 +35,7 @@ jobs:
       - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redbox
       - run: flutter build apk --release -t lib/flavours/main_dianasia.dart --flavor dianasia
       - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
+      - run: flutter build apk --release -t lib/flavours/main_vegaya.dart --flavor vegaya
       - uses: actions/upload-artifact@v2
         with:
           name: MNG Release
@@ -63,3 +64,7 @@ jobs:
         with:
           name: Zeebo Release
           path: build/app/outputs/flutter-apk/app-zeebo-release.apk
+      - uses: actions/upload-artifact@v2
+        with:
+          name: Vegaya Release
+          path: build/app/outputs/flutter-apk/app-vegaya-release.apk

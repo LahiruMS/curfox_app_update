@@ -104,7 +104,14 @@ android {
             applicationId "com.curfox.dianasia"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
-        }        
+        }
+
+        vegaya {
+            dimension "app"
+            applicationId "com.curfox.vegaya"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {
