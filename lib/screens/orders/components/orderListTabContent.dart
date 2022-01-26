@@ -227,9 +227,19 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                 flex: 3,
                                                 child: Padding(
                                                   padding: EdgeInsets.only(left: 20),
-                                                  child: Text(
-                                                    orders[index - 1].waybillNo,
-                                                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text(
+                                                        orders[index - 1].waybillNo,
+                                                        style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
+                                                      ),
+                                                      Text(
+                                                        orders[index - 1].customerName,
+                                                        style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 13),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
                                               ),
