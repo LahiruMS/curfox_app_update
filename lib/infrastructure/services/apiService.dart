@@ -81,10 +81,12 @@ class ApiService {
 
   static Future<Map<String, String>> buildHeaders({formData = false}) async {
     String? token = await CacheService.getJWTToken();
+    String tenant = ApiConfig.baseUrl.split('.')[0].replaceAll('https://','');
     Map<String, String> headers = {
       'Content-Type': formData ? 'multipart/form-data' : 'application/json',
       'Accept': 'application/json',
       'Authorization': 'Bearer $token',
+      'X-tenant': tenant.contains('mng') ? 'mng' : tenant,
     };
     return headers;
   }
