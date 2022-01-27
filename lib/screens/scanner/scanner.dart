@@ -44,7 +44,7 @@ class _ScannerState extends State<Scanner> {
   }
 
   initActions() {
-    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'delivered','delivered-pickup','partiallyDelivered','returned'];
+    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'delivered', 'delivered-pickup', 'partiallyDelivered', 'returned'];
     for (String status in possibleStatuses) {
       actions.add(Constants.orderKeys[status]!);
     }
@@ -82,7 +82,7 @@ class _ScannerState extends State<Scanner> {
     ];
   }
 
-  String capitalizeFirstLetter (String? word) {
+  String capitalizeFirstLetter(String? word) {
     return word.toString()[0] + word.toString().toLowerCase().substring(1);
   }
 
@@ -98,9 +98,13 @@ class _ScannerState extends State<Scanner> {
             }
             List data = (await OrderService.fetchOrders('filter[waybill_number]=$barcode'))['data'];
             List<Order> waybillData = data.map((json) => Order.fromJson(json)).toList();
-            setState(() {
-              selectedWaybillData.add(waybillData[0]);
-            });
+            if (waybillData.isNotEmpty) {
+              setState(() {
+                selectedWaybillData.add(waybillData[0]);
+              });
+            } else {
+              selectedWaybills.remove(barcode);
+            }
           }
         },
       );
@@ -154,8 +158,29 @@ class _ScannerState extends State<Scanner> {
                                   ),
                                 )
                               : Container(),
+                          selectedWaybillData.isNotEmpty
+                              ? Container(
+                                  padding: EdgeInsets.fromLTRB(0, 7, 0, 7),
+                                  decoration: BoxDecoration(
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.grey.withOpacity(0.2),
+                                        blurRadius: 12,
+                                        offset: Offset(0, 2),
+                                      ),
+                                    ],
+                                    color: selectedWaybillData.isNotEmpty ? AppColors.primary : Colors.white,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      '${selectedWaybills.length} Waybills Scanned',
+                                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 15),
+                                    ),
+                                  ),
+                                )
+                              : Container(),
                           SizedBox(
-                            height: MediaQuery.of(context).orientation == Orientation.portrait ? 0 : 25,
+                            height: MediaQuery.of(context).orientation == Orientation.portrait ? (selectedWaybillData.isNotEmpty ? 15 : 0) : 25,
                           ),
                           Container(
                             height: 70,
@@ -208,23 +233,21 @@ class _ScannerState extends State<Scanner> {
                                                     color: Colors.white,
                                                   ),
                                                 ),
-                                                SizedBox(height: 3,),
+                                                SizedBox(
+                                                  height: 3,
+                                                ),
                                                 Text(
                                                   selectedWaybillData[index].customerName,
                                                   textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 12
-                                                  ),
+                                                  style: TextStyle(color: Colors.white, fontSize: 12),
                                                 ),
-                                                SizedBox(height: 3,),
+                                                SizedBox(
+                                                  height: 3,
+                                                ),
                                                 Text(
                                                   selectedWaybillData[index].customerPhone,
                                                   textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontSize: 12
-                                                  ),
+                                                  style: TextStyle(color: Colors.white, fontSize: 12),
                                                 ),
                                               ],
                                             ),
@@ -265,7 +288,11 @@ class _ScannerState extends State<Scanner> {
                               return DropdownMenuItem<String>(
                                 value: value,
                                 child: Text(
-                                  value == Constants.orderKeys['delivered-pickup'] ? 'Delivered - Pickup-Rider': value == Constants.orderKeys['partiallyDelivered'] ? 'Partially Delivered' : capitalizeFirstLetter(Constants.orderStatusMap[value]!['name'].toString()),
+                                  value == Constants.orderKeys['delivered-pickup']
+                                      ? 'Delivered - Pickup-Rider'
+                                      : value == Constants.orderKeys['partiallyDelivered']
+                                          ? 'Partially Delivered'
+                                          : capitalizeFirstLetter(Constants.orderStatusMap[value]!['name'].toString()),
                                   style: TextStyle(
                                     color: Colors.white,
                                   ),
@@ -277,7 +304,11 @@ class _ScannerState extends State<Scanner> {
                             return DropdownMenuItem<String>(
                               value: value,
                               child: Text(
-                                value == Constants.orderKeys['delivered-pickup'] ? 'Delivered - Pickup-Rider': value == Constants.orderKeys['partiallyDelivered'] ? 'Partially Delivered' : capitalizeFirstLetter(Constants.orderStatusMap[value]!['name'].toString()),
+                                value == Constants.orderKeys['delivered-pickup']
+                                    ? 'Delivered - Pickup-Rider'
+                                    : value == Constants.orderKeys['partiallyDelivered']
+                                        ? 'Partially Delivered'
+                                        : capitalizeFirstLetter(Constants.orderStatusMap[value]!['name'].toString()),
                               ),
                             );
                           }).toList(),
@@ -300,24 +331,37 @@ class _ScannerState extends State<Scanner> {
                         if (selectedWaybillData.isEmpty) {
                           await showCoolAlert(context, false, 'Please scan waybills first');
                         } else {
-                          if (selectedStatus == Constants.orderKeys['delivered'] || selectedStatus == Constants.orderKeys['delivered-pickup'] || selectedStatus == Constants.orderKeys['partiallyDelivered']) {
+                          if (selectedStatus == Constants.orderKeys['delivered'] ||
+                              selectedStatus == Constants.orderKeys['delivered-pickup'] ||
+                              selectedStatus == Constants.orderKeys['partiallyDelivered']) {
                             if (selectedWaybillData.length > 1) {
                               await showCoolAlert(context, false, 'Multiple waybills cannot be submitted under delivered and partially delivered options');
                             } else {
                               if (selectedStatus == Constants.orderKeys['delivered'] || selectedStatus == Constants.orderKeys['delivered-pickup']) {
-                                Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: selectedWaybills[0], deliveryKey: selectedStatus, refresh: () {
-                                  setState(() {
-                                    selectedWaybillData.clear();
-                                    selectedWaybills.clear();
-                                  });
-                                })));
-                              }else{
-                                Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNo: selectedWaybills[0], refresh: () {
-                                  setState(() {
-                                    selectedWaybillData.clear();
-                                    selectedWaybills.clear();
-                                  });
-                                })));
+                                Navigator.push(
+                                    context,
+                                    new MaterialPageRoute(
+                                        builder: (context) => OrderDelivery(
+                                            waybillNo: selectedWaybills[0],
+                                            deliveryKey: selectedStatus,
+                                            refresh: () {
+                                              setState(() {
+                                                selectedWaybillData.clear();
+                                                selectedWaybills.clear();
+                                              });
+                                            })));
+                              } else {
+                                Navigator.push(
+                                    context,
+                                    new MaterialPageRoute(
+                                        builder: (context) => OrderDeliveryPartial(
+                                            waybillNo: selectedWaybills[0],
+                                            refresh: () {
+                                              setState(() {
+                                                selectedWaybillData.clear();
+                                                selectedWaybills.clear();
+                                              });
+                                            })));
                               }
                             }
                           } else {
@@ -331,7 +375,6 @@ class _ScannerState extends State<Scanner> {
                         }
                       },
                     )
-
                   ],
                 ),
               ),
