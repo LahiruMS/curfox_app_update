@@ -88,22 +88,26 @@ class _ScannerState extends State<Scanner> {
 
   Future<void> startScanning() async {
     try {
-      FlutterBarcodeScanner.getBarcodeStreamReceiver("#ff6666", "Return", false, widget.scanType == 'Barcode Submit' ? ScanMode.BARCODE : ScanMode.QR)!.listen(
+      FlutterBarcodeScanner.getBarcodeStreamReceiver("#ff6666", "Return", true, widget.scanType == 'Barcode Submit' ? ScanMode.BARCODE : ScanMode.QR)!.listen(
         (barcode) async {
           if (!selectedWaybills.contains(barcode) && barcode != '-1') {
+            print(barcode);
             selectedWaybills.add(barcode);
             audioPlayer.play('audio/beep.mp3');
             if (StateHelpers.appSettings['vibration']) {
               Vibration.vibrate(duration: 500);
             }
-            List data = (await OrderService.fetchOrders('filter[waybill_number]=$barcode'))['data'];
-            List<Order> waybillData = data.map((json) => Order.fromJson(json)).toList();
-            if (waybillData.isNotEmpty) {
+            List<Order> waybillData = [];
+            dynamic data = await OrderService.fetchOrders('filter[waybill_number]=$barcode');
+            if (data.runtimeType == String) {
+              FlutterBarcodeScanner.closeStream();
+              showCoolAlert(context, false, data, autoCloseDuration: 3000);
+              selectedWaybills.remove(barcode);
+            } else {
+              waybillData = (data['data'] as List).map((json) => Order.fromJson(json)).toList();
               setState(() {
                 selectedWaybillData.add(waybillData[0]);
               });
-            } else {
-              selectedWaybills.remove(barcode);
             }
           }
         },
