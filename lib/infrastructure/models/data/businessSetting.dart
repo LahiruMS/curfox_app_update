@@ -3,7 +3,7 @@ class BusinessSetting {
   final String companyName;
   final String companyPhone;
   final String companyAddress;
-  final String companyHotline;
+  final String? companyHotline;
   final String companyCurrency;
   final String companyEmail;
 
