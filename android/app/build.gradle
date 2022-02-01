@@ -78,13 +78,6 @@ android {
             versionName flutterVersionName
         }
 
-        blueWagon {
-            dimension "app"
-            applicationId "com.curfox.blueWagon"
-            versionCode flutterVersionCode.toInteger()
-            versionName flutterVersionName
-        }
-
         redbox {
             dimension "app"
             applicationId "com.curfox.redbox"
