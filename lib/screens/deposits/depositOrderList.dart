@@ -29,6 +29,7 @@ class _DepositOrderListState extends State<DepositOrderList> {
 
   int page = 1;
   bool _hasNextPage = true;
+  int perPage = 10;
   dynamic progress;
 
   Future<dynamic> _refresh() async {
@@ -38,10 +39,16 @@ class _DepositOrderListState extends State<DepositOrderList> {
     return false;
   }
 
+  void setPageLimit(value){
+    perPage = int.parse(value);
+    _refresh();
+    Navigator.of(context).pop();
+  }
+
   Future<dynamic> _getOrders() async {
     String? cachedUserData = await CacheService.getUserData();
     dynamic userData = jsonDecode(cachedUserData!);
-    return FinanceService.fetchRiderFinanceOrders(userData['id'], '', page: page);
+    return FinanceService.fetchRiderFinanceOrders(userData['id'], '', page: page, perPage: perPage);
   }
 
   Future<bool> _onBackPressed() async {
@@ -282,7 +289,7 @@ class _DepositOrderListState extends State<DepositOrderList> {
                                       await _getOrders();
                                       progress.dismiss();
                                       setState(() {});
-                                    }),
+                                    }, perPage:perPage, setPageLimit: setPageLimit),
                               ],
                             ),
                           );

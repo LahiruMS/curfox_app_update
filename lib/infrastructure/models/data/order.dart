@@ -14,6 +14,7 @@ class Order {
   final Status status;
   final OrderCity? city;
   final dynamic remarks;
+  final int riderSortIndex;
   final String createdAt;
   final String updatedAt;
 
@@ -30,6 +31,7 @@ class Order {
       required this.status,
       required this.city,
       required this.remarks,
+      required this.riderSortIndex,
       required this.createdAt,
       required this.updatedAt});
 
@@ -47,6 +49,7 @@ class Order {
       status: Status.fromJson(json['status']),
       city: json['destination_city'] != null ? OrderCity.fromJson(json['destination_city']) : null,
       remarks: json['remark'],
+      riderSortIndex: json['rider_sort_index'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );

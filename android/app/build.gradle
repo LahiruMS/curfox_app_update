@@ -42,6 +42,13 @@ android {
     flavorDimensions "app"
     productFlavors {
 
+        mngLocal {
+            dimension "app"
+            applicationId "com.curfox.mng.local"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
         mngDev {
             dimension "app"
             applicationId "com.curfox.mng.dev"
