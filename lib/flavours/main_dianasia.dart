@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(apiUrl: ApiConfig.baseUrlDianasia);
+  mainCommon(tenant: 'dianasia', apiUrl: ApiConfig.baseUrlProd);
   runApp(configuredApp);
 }

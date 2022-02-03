@@ -85,6 +85,7 @@ class ApiService {
       'Content-Type': formData ? 'multipart/form-data' : 'application/json',
       'Accept': 'application/json',
       'Authorization': 'Bearer $token',
+      'X-tenant': ApiConfig.tenant,
     };
     return headers;
   }
