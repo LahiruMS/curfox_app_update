@@ -14,10 +14,11 @@ import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 
-void mainCommon({required String apiUrl}) async {
+void mainCommon({required String tenant, required String apiUrl}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
   ApiConfig.baseUrl = apiUrl;
+  ApiConfig.tenant = tenant;
   String? appSettings = await CacheService.getAppSettings();
   if (appSettings != null) {
     StateHelpers.appSettings = jsonDecode(appSettings);
