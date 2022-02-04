@@ -10,7 +10,7 @@ class Order {
   final String customerName;
   final String customerAddress;
   final String customerPhone;
-  final int cod;
+  final dynamic cod;
   final Status status;
   final OrderCity? city;
   final dynamic remarks;
