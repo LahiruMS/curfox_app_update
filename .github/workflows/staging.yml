@@ -26,8 +26,8 @@ jobs:
           java-version: '12.x'
       - uses: subosito/flutter-action@v1.1.1
         with:
+          flutter-version: '2.8.1'
           channel: 'stable'
-      - run: flutter upgrade
       - run: flutter build apk --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
       - uses: BetaHuhn/do-spaces-action@v2
         with:
