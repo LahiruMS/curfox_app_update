@@ -27,7 +27,6 @@ jobs:
       - uses: subosito/flutter-action@v1.1.1
         with:
           channel: 'stable'
-      - run: flutter channel stable
       - run: flutter upgrade
       - run: flutter build apk --release -t lib/flavours/main_mng_dev.dart --flavor mngDev
       - uses: BetaHuhn/do-spaces-action@v2
