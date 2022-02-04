@@ -13,7 +13,7 @@ class Order {
   final int cod;
   final Status status;
   final OrderCity? city;
-  final List<dynamic>? remarks;
+  final dynamic remarks;
   final String createdAt;
   final String updatedAt;
 

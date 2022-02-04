@@ -149,7 +149,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                 dynamic statusColor = Constants.orderStatusMap[key]!['color'];
                                 String waybillNo = orders[index - 1].waybillNo;
                                 String orderID = orders[index - 1].id;
-                                List<dynamic>? remarks = orders[index - 1].remarks;
+                                int remarks = orders[index - 1].remarks;
                                 return Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -227,9 +227,19 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                 flex: 3,
                                                 child: Padding(
                                                   padding: EdgeInsets.only(left: 20),
-                                                  child: Text(
-                                                    orders[index - 1].waybillNo,
-                                                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
+                                                  child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text(
+                                                        orders[index - 1].waybillNo,
+                                                        style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 17),
+                                                      ),
+                                                      Text(
+                                                        orders[index - 1].customerName,
+                                                        style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 13),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
                                               ),
@@ -243,7 +253,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                     },
                                                     child: Icon(
                                                       Icons.chat,
-                                                      color: remarks!.isNotEmpty ? AppColors.primary : Colors.black,
+                                                      color: remarks != 0 ? AppColors.primary : Colors.black,
                                                     ),
                                                   ),
                                                 ),
