@@ -29,11 +29,18 @@ class _DepositListState extends State<DepositList> {
 
   int page = 1;
   bool _hasNextPage = true;
+  int perPage = 10;
   dynamic progress;
 
   @override
   void initState() {
     super.initState();
+  }
+
+  void setPageLimit(value){
+    perPage = int.parse(value);
+    _refresh();
+    Navigator.of(context).pop();
   }
 
   Future<dynamic> _refresh() async {
@@ -44,7 +51,7 @@ class _DepositListState extends State<DepositList> {
   }
 
   Future<dynamic> _getDeposits() async {
-    return FinanceService.fetchDeposits('', page: page);
+    return FinanceService.fetchDeposits('', page: page, perPage: perPage);
   }
 
   Future<bool> _onBackPressed() async {
@@ -308,7 +315,7 @@ class _DepositListState extends State<DepositList> {
                                       await _getDeposits();
                                       progress.dismiss();
                                       setState(() {});
-                                    }),
+                                    }, perPage:perPage, setPageLimit: setPageLimit),
                               ],
                             ),
                           );
