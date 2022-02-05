@@ -43,6 +43,8 @@ class MyApp extends StatelessWidget {
     if (authenticationMessage == "Success") {
       StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
       Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
+    } else {
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => Login()));
     }
   }
 

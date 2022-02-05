@@ -14,9 +14,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 
 class OrderListTabContent extends StatefulWidget {
-  const OrderListTabContent({Key? key, required this.orderStatusKey, this.allOrders = false}) : super(key: key);
+  const OrderListTabContent({Key? key, required this.orderStatusKey, this.allOrders = false, required this.showDetailedInfo}) : super(key: key);
   final String orderStatusKey;
   final bool allOrders;
+  final bool showDetailedInfo;
 
   @override
   _OrderListTabContentState createState() => _OrderListTabContentState();
@@ -223,10 +224,11 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                           onTap: () {
                                             Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderDetail(orderID: orders[index - 1].id)));
                                           },
-                                          child: Container(
+                                          child: AnimatedContainer(
+                                            duration: Duration(milliseconds: 200),
                                             margin: EdgeInsets.only(left: !submitSelected ? 20 : 0, top: 10, right: 20, bottom: 10),
                                             width: double.infinity,
-                                            height: 50,
+                                            height: widget.showDetailedInfo ? 80 : 50,
                                             decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                 colors: [
@@ -269,6 +271,15 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                                                             style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 13),
                                                           ),
                                                         ),
+                                                        widget.showDetailedInfo? Padding(
+                                                        padding: const EdgeInsets.fromLTRB(0, 2, 0, 0),
+                                                        child: FittedBox(
+                                                          child: Text(
+                                                            orders[index - 1].customerAddress,
+                                                            style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 13),
+                                                          ),
+                                                        ),
+                                                        ): Container(),
                                                       ],
                                                     ),
 
