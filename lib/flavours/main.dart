@@ -18,12 +18,13 @@ import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void mainCommon({required String apiUrl, required String tenantPrefix}) async {
+void mainCommon({required String tenant, required String apiUrl}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
   await dotenv.load(fileName: ".env");
   await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform(tenantPrefix));
   ApiConfig.baseUrl = apiUrl;
+  ApiConfig.tenant = tenant;
   String? appSettings = await CacheService.getAppSettings();
   if (appSettings != null) StateHelpers.appSettings = jsonDecode(appSettings);
   if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
@@ -47,6 +48,8 @@ class MyApp extends StatelessWidget {
     if (authenticationMessage == "Success") {
       StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
       Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
+    } else {
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => Login()));
     }
   }
 

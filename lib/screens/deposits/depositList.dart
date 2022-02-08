@@ -7,6 +7,7 @@ import 'package:curfox/screens/deposits/components/generateDepositButton.dart';
 import 'package:curfox/screens/deposits/components/makePaymentModal.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/widgets/filters.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/widgets/noDataComponent.dart';
 import 'package:curfox/screens/widgets/paginationBar.dart';
@@ -24,16 +25,34 @@ class DepositList extends StatefulWidget {
 
 class _DepositListState extends State<DepositList> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
+  final _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   List<String> selectedDeposits = [];
 
   int page = 1;
   bool _hasNextPage = true;
+  int perPage = 10;
   dynamic progress;
 
-  @override
-  void initState() {
-    super.initState();
+  dynamic filters ={};
+  String filterQuery = "";
+
+  void setFilters(newFilters){
+    setState(() {
+      filters = newFilters;
+      filterQuery = "";
+      newFilters.forEach((key,value) {
+        if(value!=null){
+          filterQuery+="filter[$key]=$value&";
+        }
+      });
+    });
+  }
+
+  void setPageLimit(value){
+    perPage = int.parse(value);
+    _refresh();
+    Navigator.of(context).pop();
   }
 
   Future<dynamic> _refresh() async {
@@ -44,7 +63,7 @@ class _DepositListState extends State<DepositList> {
   }
 
   Future<dynamic> _getDeposits() async {
-    return FinanceService.fetchDeposits('', page: page);
+    return FinanceService.fetchDeposits(filterQuery, page: page, perPage: perPage);
   }
 
   Future<bool> _onBackPressed() async {
@@ -60,7 +79,9 @@ class _DepositListState extends State<DepositList> {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: customAppbar(context, onBackPressed: _onBackPressed, title: "Finance"),
+        key: _scaffoldKey,
+        appBar: customAppbar(context, onBackPressed: _onBackPressed, title: "Finance", showHomeIcon: false, showFilters: true, scaffoldKey: _scaffoldKey),
+        endDrawer: Filters(refNo: true, financeStatus: true, createdDate:true, filters: filters, setFilters: setFilters),
         body: ProgressHUD(
           child: Builder(
             builder: (BuildContext context) {
@@ -83,7 +104,7 @@ class _DepositListState extends State<DepositList> {
                   child: FutureBuilder<dynamic>(
                     future: _getDeposits(),
                     builder: (context, snapshot) {
-                      if (snapshot.hasData) {
+                      if (snapshot.hasData  && snapshot.data.runtimeType != String) {
                         List responseData = snapshot.data["data"];
                         List<Deposit> deposits = responseData.map((data) => Deposit.fromJson(data)).toList();
                         if (deposits.isNotEmpty) {
@@ -308,7 +329,7 @@ class _DepositListState extends State<DepositList> {
                                       await _getDeposits();
                                       progress.dismiss();
                                       setState(() {});
-                                    }),
+                                    }, perPage:perPage, setPageLimit: setPageLimit),
                               ],
                             ),
                           );

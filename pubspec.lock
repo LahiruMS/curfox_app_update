@@ -177,9 +177,9 @@ packages:
   flutter_barcode_scanner:
     dependency: "direct main"
     description:
-      name: flutter_barcode_scanner
-      url: "https://pub.dartlang.org"
-    source: hosted
+      path: "packages/flutter_barcode_scanner-master"
+      relative: true
+    source: path
     version: "2.0.0"
   flutter_dotenv:
     dependency: "direct main"
@@ -282,6 +282,13 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  font_awesome_flutter:
+    dependency: "direct main"
+    description:
+      name: font_awesome_flutter
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "9.2.0"
   google_fonts:
     dependency: transitive
     description:
