@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/infrastructure/services/staffService.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'apiService.dart';
 
 class AuthService {

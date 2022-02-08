@@ -18,11 +18,11 @@ import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void mainCommon({required String tenant, required String apiUrl}) async {
+void mainCommon({required String tenant, required String envTenantPrefix, required String apiUrl}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
   await dotenv.load(fileName: ".env");
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform(tenantPrefix));
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform(envTenantPrefix));
   ApiConfig.baseUrl = apiUrl;
   ApiConfig.tenant = tenant;
   String? appSettings = await CacheService.getAppSettings();
