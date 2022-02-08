@@ -4,10 +4,11 @@ import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
-AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon = true, required Function onBackPressed}) {
+AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon = true, required Function onBackPressed, bool showFilters = false, dynamic scaffoldKey}) {
   return AppBar(
     automaticallyImplyLeading: false,
     backgroundColor: AppColors.primary,
+    actions: [Container()],
     shape: ContinuousRectangleBorder(
       borderRadius: const BorderRadius.only(
         bottomLeft: Radius.circular(60.0),
@@ -36,6 +37,22 @@ AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon 
               ),
             ),
             Spacer(),
+            showFilters
+                ? GestureDetector(
+                    onTap: () {
+                      if (scaffoldKey != null) {
+                        scaffoldKey.currentState!.openEndDrawer();
+                      }
+                    },
+                    child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Container(
+                          height: 28,
+                          width: 28,
+                          child: Image.asset("assets/images/filter.png", fit: BoxFit.fill),
+                        )),
+                  )
+                : Container(),
             showHomeIcon
                 ? Padding(
                     padding: EdgeInsets.only(right: 5.0),

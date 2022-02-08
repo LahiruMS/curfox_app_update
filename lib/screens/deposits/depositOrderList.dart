@@ -1,12 +1,13 @@
 import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
-import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/screens/deposits/components/depositDetailModal.dart';
 import 'package:curfox/screens/deposits/depositList.dart';
+import 'package:curfox/screens/widgets/OrderRow.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/widgets/filters.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/widgets/noDataComponent.dart';
 import 'package:curfox/screens/widgets/paginationBar.dart';
@@ -24,6 +25,7 @@ class DepositOrderList extends StatefulWidget {
 
 class _DepositOrderListState extends State<DepositOrderList> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
+  final _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   List<String> selectedWaybills = [];
 
@@ -31,6 +33,21 @@ class _DepositOrderListState extends State<DepositOrderList> {
   bool _hasNextPage = true;
   int perPage = 10;
   dynamic progress;
+
+  dynamic filters ={};
+  String filterQuery = "";
+
+  void setFilters(newFilters){
+    setState(() {
+      filters = newFilters;
+      filterQuery = "";
+      newFilters.forEach((key,value) {
+        if(value!=null){
+          filterQuery+="filter[$key]=$value&";
+        }
+      });
+    });
+  }
 
   Future<dynamic> _refresh() async {
     setState(() {
@@ -45,10 +62,16 @@ class _DepositOrderListState extends State<DepositOrderList> {
     Navigator.of(context).pop();
   }
 
+  void setSelectedWaybills(value) {
+    setState(() {
+      selectedWaybills = value;
+    });
+  }
+
   Future<dynamic> _getOrders() async {
     String? cachedUserData = await CacheService.getUserData();
     dynamic userData = jsonDecode(cachedUserData!);
-    return FinanceService.fetchRiderFinanceOrders(userData['id'], '', page: page, perPage: perPage);
+    return FinanceService.fetchRiderFinanceOrders(userData['id'], filterQuery, page: page, perPage: perPage);
   }
 
   Future<bool> _onBackPressed() async {
@@ -64,7 +87,9 @@ class _DepositOrderListState extends State<DepositOrderList> {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: customAppbar(context, onBackPressed: _onBackPressed, title: "Generate Deposit"),
+        key: _scaffoldKey,
+        appBar: customAppbar(context, onBackPressed: _onBackPressed, title: "Generate Deposit", showHomeIcon: false, showFilters: true, scaffoldKey: _scaffoldKey),
+        endDrawer: Filters(waybill: true, customerName: true, customerMobile: true, createdDate: true, filters: filters, setFilters: setFilters, createdDateFilterKey: 'orders.created_at',),
         body: ProgressHUD(
           child: Builder(
             builder: (BuildContext context) {
@@ -87,7 +112,7 @@ class _DepositOrderListState extends State<DepositOrderList> {
                   child: FutureBuilder<dynamic>(
                     future: _getOrders(),
                     builder: (context, snapshot) {
-                      if (snapshot.hasData) {
+                      if (snapshot.hasData  && snapshot.data.runtimeType != String) {
                         List responseData = snapshot.data["data"];
                         List<Order> orders = responseData.map((data) => Order.fromJson(data)).toList();
                         if (orders.isNotEmpty) {
@@ -157,118 +182,12 @@ class _DepositOrderListState extends State<DepositOrderList> {
                                           ],
                                         );
                                       } else {
-                                        String key = orders[index - 1].status.key;
-                                        dynamic status = Constants.orderStatusMap[key]!['name'];
-                                        dynamic statusColor = Constants.orderStatusMap[key]!['color'];
-                                        String waybillNo = orders[index - 1].waybillNo;
-                                        return Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            AnimatedContainer(
-                                              duration: Duration(milliseconds: 200),
-                                              width: 60,
-                                              child: Center(
-                                                child: GestureDetector(
-                                                  onTap: () {
-                                                    setState(() {
-                                                      if (selectedWaybills.contains(waybillNo)) {
-                                                        selectedWaybills.remove(waybillNo);
-                                                      } else {
-                                                        selectedWaybills.add(waybillNo);
-                                                      }
-                                                    });
-                                                  },
-                                                  child: AnimatedContainer(
-                                                      width: 35,
-                                                      height: 35,
-                                                      duration: Duration(milliseconds: 200),
-                                                      decoration: BoxDecoration(
-                                                        color: selectedWaybills.contains(waybillNo) ? AppColors.primary : Colors.white,
-                                                        borderRadius: BorderRadius.circular(5),
-                                                        boxShadow: [
-                                                          BoxShadow(
-                                                            color: Colors.grey.withOpacity(0.3),
-                                                            blurRadius: 8,
-                                                            offset: Offset(1, 1),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      child: Icon(
-                                                        Icons.check,
-                                                        color: selectedWaybills.contains(waybillNo) ? Colors.white : Colors.black,
-                                                      )),
-                                                ),
-                                              ),
-                                            ),
-                                            AnimatedContainer(
-                                              duration: Duration(milliseconds: 200),
-                                              width: MediaQuery.of(context).size.width - 60,
-                                              child: Container(
-                                                margin: EdgeInsets.only(left: 20, top: 10, right: 20, bottom: 10),
-                                                width: double.infinity,
-                                                height: 50,
-                                                decoration: BoxDecoration(
-                                                  gradient: LinearGradient(
-                                                    colors: [
-                                                      Colors.white,
-                                                      AppColors.blue['bgGradientLight']!,
-                                                    ],
-                                                    begin: Alignment.topCenter,
-                                                    end: Alignment.bottomCenter,
-                                                  ),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.grey.withOpacity(0.2),
-                                                      blurRadius: 12,
-                                                      offset: Offset(0, 2),
-                                                    ),
-                                                  ],
-                                                  borderRadius: BorderRadius.circular(10),
-                                                ),
-                                                child: Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 3,
-                                                      child: Padding(
-                                                        padding: EdgeInsets.only(left: 20),
-                                                        child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                          mainAxisAlignment: MainAxisAlignment.center,
-                                                          children: [
-                                                            Text(
-                                                              waybillNo,
-                                                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: Container(
-                                                        height: double.infinity,
-                                                        decoration: BoxDecoration(
-                                                          color: statusColor,
-                                                          borderRadius: BorderRadius.only(
-                                                            topRight: Radius.circular(10),
-                                                            bottomRight: Radius.circular(10),
-                                                            topLeft: Radius.circular(3),
-                                                            bottomLeft: Radius.circular(3),
-                                                          ),
-                                                        ),
-                                                        child: Center(
-                                                          child: Text(
-                                                            status,
-                                                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
+                                        return OrderRow(
+                                          key: Key(orders[index - 1].waybillNo),
+                                          order: orders[index - 1],
+                                          submitSelected: true,
+                                          selectedWaybills: selectedWaybills,
+                                          setSelectedWaybills: setSelectedWaybills,
                                         );
                                       }
                                     },

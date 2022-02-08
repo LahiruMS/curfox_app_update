@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 class RearButton extends StatelessWidget {
-  const RearButton({Key? key, required this.text, required this.color, required this.onPressed}) : super(key: key);
+  const RearButton({Key? key, required this.text, required this.color, required this.onPressed, this.height = 60}) : super(key: key);
   final String text;
   final Color color;
   final Function onPressed;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +14,7 @@ class RearButton extends StatelessWidget {
         onPressed();
       },
       child: Container(
-        height: 60,
+        height: height,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           color: color,
