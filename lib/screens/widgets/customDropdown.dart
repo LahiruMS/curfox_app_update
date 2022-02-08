@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 class CustomDropdown extends StatefulWidget {
-  const CustomDropdown({Key? key, required this.selectedValue, required this.itemList, required this.hint, required this.onChanged}) : super(key: key);
+  const CustomDropdown({Key? key, required this.selectedValue, required this.itemList, required this.hint, required this.onChanged, this.borderRadius = 10}) : super(key: key);
   final dynamic selectedValue;
   final List<DropdownMenuItem<String>>? itemList;
   final String hint;
   final dynamic onChanged;
+  final double borderRadius;
 
   @override
   _CustomDropdownState createState() => _CustomDropdownState();
@@ -20,7 +21,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
       decoration: BoxDecoration(
         color: Colors.transparent,
         border: Border.all(width: 1),
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(

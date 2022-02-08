@@ -4,6 +4,7 @@ import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/orders/components/orderListTabContent.dart';
+import 'package:curfox/screens/widgets/filters.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
@@ -15,10 +16,26 @@ class OrderList extends StatefulWidget {
 }
 
 class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
+  final _scaffoldKey = new GlobalKey<ScaffoldState>();
   static List<dynamic> tabs = [];
   late TabController _tabController;
   late ScrollController _scrollController;
   bool showDetailedInfo = false;
+
+  dynamic filters ={};
+  String filterQuery = "";
+
+  void setFilters(newFilters){
+    setState(() {
+      filters = newFilters;
+      filterQuery = "";
+      newFilters.forEach((key,value) {
+        if(value!=null){
+          filterQuery+="filter[$key]=$value&";
+        }
+      });
+    });
+  }
 
   @override
   void initState() {
@@ -81,7 +98,9 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: customAppbar(context, onBackPressed: _onBackPressed),
+        key: _scaffoldKey,
+        appBar: customAppbar(context, onBackPressed: _onBackPressed, showHomeIcon: false, showFilters: true, scaffoldKey: _scaffoldKey),
+        endDrawer: Filters(waybill: true, customerName: true, customerMobile: true, createdDate: true, filters: filters, setFilters: setFilters, createdDateFilterKey: 'orders.created_at'),
         body: Builder(
           builder: (BuildContext context) {
             return Container(
@@ -182,6 +201,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                                   orderStatusKey: tab['key'],
                                   allOrders: tab['name'] == 'ALL',
                                   showDetailedInfo: showDetailedInfo,
+                                  filterQuery: filterQuery,
                                 ))
                             .toList(),
                       ),
