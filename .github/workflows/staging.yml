@@ -24,8 +24,8 @@ jobs:
         run: |
           touch .env
           echo CURFOX_FIREBASE_API_KEY=${{ secrets.CURFOX_FIREBASE_API_KEY }} >> .env
-          echo CURFOX_FIREBASE_APP_ID=${{ secrets.MNG_DEV_CURFOX_FIREBASE_APP_ID }} >> .env
-          echo CURFOX_FIREBASE_APP_ID=${{ secrets.JHATTA_DEV_CURFOX_FIREBASE_APP_ID }} >> .env
+          echo MNG_DEV_CURFOX_FIREBASE_APP_ID=${{ secrets.MNG_DEV_CURFOX_FIREBASE_APP_ID }} >> .env
+          echo JHATTA_DEV_CURFOX_FIREBASE_APP_ID=${{ secrets.JHATTA_DEV_CURFOX_FIREBASE_APP_ID }} >> .env
           echo CURFOX_FIREBASE_PROJECT_ID=${{ secrets.CURFOX_FIREBASE_PROJECT_ID }} >> .env
           echo CURFOX_FIREBASE_BUCKET=${{ secrets.CURFOX_FIREBASE_BUCKET }} >> .env
           echo CURFOX_FCM_SENDER_ID=${{ secrets.CURFOX_FCM_SENDER_ID }} >> .env

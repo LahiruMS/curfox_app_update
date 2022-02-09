@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'mng', apiUrl: ApiConfig.baseUrlLocal, envTenantPrefix: 'MNG_DEV');
+  mainCommon(tenant: 'mng', apiUrl: ApiConfig.baseUrlLocal, envTenantPrefix: 'MNG_LOCAL');
   runApp(configuredApp);
 }
