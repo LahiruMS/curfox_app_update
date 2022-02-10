@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'redbox', apiUrl: ApiConfig.baseUrlProd);
+  mainCommon(tenant: 'redbox', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'REDBOX');
   runApp(configuredApp);
 }

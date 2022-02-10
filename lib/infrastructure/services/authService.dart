@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/infrastructure/services/staffService.dart';
 import 'apiService.dart';
 
 class AuthService {
@@ -17,6 +18,7 @@ class AuthService {
       await CacheService.savePref('user', jsonEncode(user));
       await CacheService.savePref('loggedIn', 'true');
       await CacheService.savePref('userPassword', password);
+      await StaffService.updateFCMToken();
       return 'Success';
     } catch (e) {
       return response;
@@ -30,4 +32,5 @@ class AuthService {
       return 'Success';
     });
   }
+
 }

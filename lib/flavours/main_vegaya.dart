@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'vegaya', apiUrl: ApiConfig.baseUrlProd);
+  mainCommon(tenant: 'vegaya', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'VEGAYA');
   runApp(configuredApp);
 }

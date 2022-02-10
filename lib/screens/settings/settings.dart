@@ -86,6 +86,30 @@ class _SettingsState extends State<Settings> {
                               ],
                             ),
                           ),
+                          CustomCard(
+                            padding: EdgeInsets.fromLTRB(30, 20, 15, 10),
+                            child: Row(
+                              children: [
+                                Text(
+                                  'Notifications',
+                                  style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 18),
+                                ),
+                                Spacer(),
+                                Switch(
+                                  onChanged: (value) {
+                                    setState(() {
+                                      appSettings['notifications'] = value;
+                                    });
+                                  },
+                                  value: appSettings['notifications'] ?? true,
+                                  activeColor: AppColors.primary,
+                                  activeTrackColor: AppColors.primary.withOpacity(0.7),
+                                  inactiveThumbColor: AppColors.gray['darker']!.withOpacity(0.8),
+                                  inactiveTrackColor: AppColors.gray['dark']!.withOpacity(0.7),
+                                )
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),

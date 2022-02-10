@@ -40,6 +40,10 @@ dependencies:
   vibration: ^1.7.4-nullsafety.0
   url_launcher:
   path_provider:
+  firebase_core: ^1.11.0
+  firebase_messaging: ^11.2.5
+  flutter_local_notifications: ^5.0.0+4
+  flutter_dotenv: ^5.0.2
   intl: ^0.17.0
   image_picker: ^0.7.3
   flutter_barcode_scanner:
@@ -70,6 +74,7 @@ flutter:
     - assets/images/
     - assets/animations/
     - assets/audio/
+    - .env
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
   # For details regarding adding assets from package dependencies, see
