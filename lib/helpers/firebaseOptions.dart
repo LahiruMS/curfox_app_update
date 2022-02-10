@@ -29,21 +29,21 @@ class DefaultFirebaseOptions {
 
   static FirebaseOptions android(String tenantPrefix) {
     return FirebaseOptions(
-      apiKey: dotenv.env['CURFOX_FIREBASE_API_KEY']!,
-      appId: dotenv.env['${tenantPrefix}_CURFOX_FIREBASE_APP_ID']!,
-      messagingSenderId: dotenv.env['CURFOX_FCM_SENDER_ID']!,
-      projectId: dotenv.env['CURFOX_FIREBASE_PROJECT_ID']!,
-      storageBucket: dotenv.env['CURFOX_FIREBASE_BUCKET']!,
+      apiKey: dotenv.env['FIREBASE_CURFOX_FIREBASE_API_KEY']!,
+      appId: dotenv.env['FIREBASE_${tenantPrefix}_CURFOX_FIREBASE_APP_ID']!,
+      messagingSenderId: dotenv.env['FIREBASE_CURFOX_FCM_SENDER_ID']!,
+      projectId: dotenv.env['FIREBASE_CURFOX_FIREBASE_PROJECT_ID']!,
+      storageBucket: dotenv.env['FIREBASE_CURFOX_FIREBASE_BUCKET']!,
     );
   }
 
   static FirebaseOptions ios(String tenantPrefix) {
     return FirebaseOptions(
-      apiKey: dotenv.env['CURFOX_FIREBASE_API_KEY']!,
-      appId: dotenv.env['${tenantPrefix}_CURFOX_FIREBASE_APP_ID']!,
-      messagingSenderId: dotenv.env['CURFOX_FCM_SENDER_ID']!,
-      projectId: dotenv.env['CURFOX_FIREBASE_PROJECT_ID']!,
-      storageBucket: dotenv.env['CURFOX_FIREBASE_BUCKET']!,
+      apiKey: dotenv.env['FIREBASE_CURFOX_FIREBASE_API_KEY']!,
+      appId: dotenv.env['FIREBASE_${tenantPrefix}_CURFOX_FIREBASE_APP_ID']!,
+      messagingSenderId: dotenv.env['FIREBASE_CURFOX_FCM_SENDER_ID']!,
+      projectId: dotenv.env['FIREBASE_CURFOX_FIREBASE_PROJECT_ID']!,
+      storageBucket: dotenv.env['FIREBASE_CURFOX_FIREBASE_BUCKET']!,
       iosClientId: '867257560155-2qf101m57t3anp5thggdlth3ie03hole.apps.googleusercontent.com',
       iosBundleId: 'com.curfox.curfox',
     );
