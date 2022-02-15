@@ -9,6 +9,7 @@ class StateHelpers {
   //settings
   static Map<String,dynamic> appSettings = {
     'vibration': true,
+    'notifications': true,
   };
   static late BusinessSetting businessSettings;
 }

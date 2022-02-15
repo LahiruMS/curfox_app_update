@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:curfox/helpers/firebaseOptions.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/appHttpOverrides.dart';
 import 'package:curfox/helpers/cacheService.dart';
@@ -8,21 +10,24 @@ import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/services/apiConfig.dart';
 import 'package:curfox/infrastructure/models/data/businessSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
+import 'package:curfox/infrastructure/services/fcmService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void mainCommon({required String tenant, required String apiUrl}) async {
+void mainCommon({required String tenant, required String envTenantPrefix, required String apiUrl}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
+  await dotenv.load(fileName: ".env");
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform(envTenantPrefix));
   ApiConfig.baseUrl = apiUrl;
   ApiConfig.tenant = tenant;
   String? appSettings = await CacheService.getAppSettings();
-  if (appSettings != null) {
-    StateHelpers.appSettings = jsonDecode(appSettings);
-  }
+  if (appSettings != null) StateHelpers.appSettings = jsonDecode(appSettings);
+  if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
 }
 
 class MyApp extends StatelessWidget {

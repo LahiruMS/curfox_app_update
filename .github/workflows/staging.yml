@@ -20,6 +20,16 @@ jobs:
           TMP_KEYSTORE_FILE_PATH="${RUNNER_TEMP}"/keystore
           mkdir "${TMP_KEYSTORE_FILE_PATH}"
           echo $ENCODED_STRING | base64 -di > "${TMP_KEYSTORE_FILE_PATH}"/key.jks
+      - name: Create env file
+        run: |
+          touch .env
+          echo FIREBASE_CURFOX_API_KEY=${{ secrets.FIREBASE_CURFOX_API_KEY }} >> .env
+          echo FIREBASE_MNG_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_DEV_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_JHATTA_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_JHATTA_DEV_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_CURFOX_PROJECT_ID=${{ secrets.FIREBASE_CURFOX_PROJECT_ID }} >> .env
+          echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
+          echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
+          cat .env
       - uses: actions/checkout@v2
       - uses: actions/setup-java@v1
         with:

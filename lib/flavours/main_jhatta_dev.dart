@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'jhatta', apiUrl: ApiConfig.baseUrlDev);
+  mainCommon(tenant: 'jhatta', apiUrl: ApiConfig.baseUrlDev, envTenantPrefix: 'JHATTA_DEV');
   runApp(configuredApp);
 }
