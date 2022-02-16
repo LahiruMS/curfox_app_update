@@ -26,7 +26,7 @@ class FinanceService {
 
   static Future<dynamic> fetchSelectedWaybillData(List<String> waybills) async {
     Map payload = {"waybill_numbers": waybills};
-    return await ApiService.post('$_adminRiderFinanceResource-deposit/selected-order-details', 200, payload, onSuccess: () => 'Success');
+    return await ApiService.post('$_adminRiderFinanceResource-deposit/selected-order-details', 200, payload);
   }
 
   static Future<dynamic> createDeposit(List<String> waybills, int riderId) async {
