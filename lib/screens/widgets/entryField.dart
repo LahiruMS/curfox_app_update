@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class EntryField extends StatelessWidget {
   const EntryField(
@@ -11,7 +12,7 @@ class EntryField extends StatelessWidget {
       this.borderRadius = 30,
       this.enableClear = false,
       this.readOnly = false,
-      this.isDatePicker = false})
+      this.isDatePicker = false, this.maxLength = 5000})
       : super(key: key);
   final TextEditingController controller;
   final bool obscureText;
@@ -22,6 +23,7 @@ class EntryField extends StatelessWidget {
   final bool enableClear;
   final bool readOnly;
   final bool isDatePicker;
+  final int maxLength;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,9 @@ class EntryField extends StatelessWidget {
         controller: controller,
         obscureText: obscureText,
         readOnly: readOnly,
+        inputFormatters: [
+          new LengthLimitingTextInputFormatter(maxLength),
+        ],
         onTap: isDatePicker
             ? () async {
                 await showDatePicker(
