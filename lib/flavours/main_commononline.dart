@@ -5,11 +5,11 @@ import 'main.dart';
 
 void main() {
   Widget configuredApp = AppConfig(
-    appDisplayName: "Commononline Express",
-    appLogo: "commononline_logo",
+    appDisplayName: "Commonline Express",
+    appLogo: "commonline_logo",
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'commononline', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'COMMONONLINE');
+  mainCommon(tenant: 'commonline', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'COMMONLINE');
   runApp(configuredApp);
 }

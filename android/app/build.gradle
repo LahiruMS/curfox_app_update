@@ -113,9 +113,9 @@ android {
             versionName flutterVersionName
         }
 
-        commononline {
+        commonline {
             dimension "app"
-            applicationId "com.curfox.commononline"
+            applicationId "com.curfox.commonline"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }

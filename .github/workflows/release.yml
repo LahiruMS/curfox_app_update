@@ -38,7 +38,7 @@ jobs:
           echo FIREBASE_ZEEBO_CURFOX_APP_ID=${{ secrets.FIREBASE_ZEEBO_CURFOX_APP_ID }} >> .env
           echo FIREBASE_VEGAYA_CURFOX_APP_ID=${{ secrets.FIREBASE_VEGAYA_CURFOX_APP_ID }} >> .env
           echo FIREBASE_DIANASIS_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIS_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_COMMONONLINE_CURFOX_APP_ID=${{ secrets.FIREBASE_COMMONONLINE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_COMMONLINE_CURFOX_APP_ID=${{ secrets.FIREBASE_COMMONLINE_CURFOX_APP_ID }} >> .env
           echo FIREBASE_DEMO_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_CURFOX_APP_ID }} >> .env
           echo FIREBASE_CURFOX_PROJECT_ID=${{ secrets.FIREBASE_CURFOX_PROJECT_ID }} >> .env
           echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
@@ -107,12 +107,12 @@ jobs:
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-vegaya-release.apk
           out_dir: apk
-      - run: flutter build apk --release -t lib/flavours/main_commononline.dart --flavor commononline
+      - run: flutter build apk --release -t lib/flavours/main_commonline.dart --flavor commonline
       - uses: BetaHuhn/do-spaces-action@v2
         with:
           access_key: ${{ secrets.DO_ACCESS_KEY}}
           secret_key: ${{ secrets.DO_SECRET_KEY }}
           space_name: ${{ secrets.DO_SPACE_NAME }}
           space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-commononline-release.apk
+          source: build/app/outputs/flutter-apk/app-commonline-release.apk
           out_dir: apk
