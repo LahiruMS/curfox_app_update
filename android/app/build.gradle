@@ -112,6 +112,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        commonline {
+            dimension "app"
+            applicationId "com.curfox.commonline"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {
