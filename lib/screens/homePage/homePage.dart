@@ -16,6 +16,7 @@ import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:curfox/screens/homePage/components/pendingCard.dart';
 import 'package:curfox/screens/homePage/components/pickedUpCards.dart';
 import 'package:curfox/screens/homePage/components/totalEarning.dart';
+import 'package:curfox/screens/widgets/noPermissionComponent.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
@@ -165,6 +166,7 @@ class _HomePageState extends State<HomePage> {
             future: futureOrderSummary,
             builder: (context, snapshot) {
               try {
+                if (snapshot.data.toString().contains("User does not have the right permissions")) return NoPermissionComponent();
                 if (snapshot.hasData) {
                   return Container(
                     decoration: BoxDecoration(
