@@ -4,17 +4,16 @@ import 'package:curfox/infrastructure/models/data/warehouse.dart';
 import 'apiService.dart';
 
 class ResourceService {
-
   static const _warehouseResource = '/admin/warehouse';
   static const _paymentMethodResource = '/admin/payment-method';
   static const _reasonResource = '/admin/reason';
 
   static Future<List<Warehouse>> fetchAssignedWarehouses(filterQuery) async {
     final response = await ApiService.get('$_warehouseResource/assigned-warehouses?$filterQuery', 200);
-    try{
+    try {
       List data = response["data"];
       return data.map((data) => Warehouse.fromJson(data)).toList();
-    } catch(e) {
+    } catch (e) {
       return response;
     }
   }
@@ -24,7 +23,7 @@ class ResourceService {
     try {
       List responseData = response['data'];
       return responseData.map((data) => Payment.fromJson(data)).toList();
-    }catch(e){
+    } catch (e) {
       return response;
     }
   }
@@ -34,9 +33,8 @@ class ResourceService {
     try {
       List responseData = response['data'];
       return responseData.map((data) => Reason.fromJson(data)).toList();
-    }catch(e){
+    } catch (e) {
       return response;
     }
   }
-
 }

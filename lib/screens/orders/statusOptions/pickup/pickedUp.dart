@@ -1,11 +1,10 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/components/circleDone.dart';
+import 'package:curfox/screens/orders/components/circleDone.dart';
+import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox/screens/orders/statusUpdate/delivery.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
-
-import '../../../orderDelivery.dart';
 
 class PickedUp extends StatelessWidget {
   const PickedUp({Key? key, required this.waybillNo, required this.refresh, this.progress}) : super(key: key);

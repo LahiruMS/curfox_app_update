@@ -2,7 +2,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/screens/orders/orderDetails.dart';
-import 'package:curfox/screens/orders/orderRemarks.dart';
+import 'package:curfox/screens/orders/remarks/orderRemarks.dart';
 import 'package:flutter/material.dart';
 
 class OrderRow extends StatefulWidget {
