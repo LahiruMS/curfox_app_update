@@ -62,7 +62,7 @@ class _TotalEarningCardWidgetState extends State<TotalEarningCardWidget> with Ti
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.91,
                   height: 130,
-                  margin: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+                  margin: EdgeInsets.fromLTRB(15, 10, 15, 20),
                   padding: EdgeInsets.all(30),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(

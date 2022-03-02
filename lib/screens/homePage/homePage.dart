@@ -220,16 +220,11 @@ class _HomePageState extends State<HomePage> {
                                         ),
                                       ),
                                       Align(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
-                                          },
-                                          child: CodDetailedDashboardWidget(
-                                            depositTitle: "Total COD to be deposited",
-                                            depositAmount: numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']),
-                                            handTitle: "Total COD in hand",
-                                            handAmount: numberWithCommas(snapshot.data['total_cod_in_hand']['sum']),
-                                          ),
+                                        child: CodDetailedDashboardWidget(
+                                          depositTitle: "Total COD to be deposited",
+                                          depositAmount: numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']),
+                                          handTitle: "Total COD in hand",
+                                          handAmount: numberWithCommas(snapshot.data['total_cod_in_hand']['sum']),
                                         ),
                                       ),
                                     ],

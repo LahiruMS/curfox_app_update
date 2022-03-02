@@ -1,5 +1,8 @@
 import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/screens/deposits/depositList.dart';
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
+import 'package:lottie/lottie.dart';
 
 class CodDetailedDashboardWidget extends StatefulWidget {
   final String depositTitle;
@@ -18,9 +21,8 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width * 0.91,
-      height: 110,
-      margin: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-      padding: EdgeInsets.fromLTRB(25, 20, 25, 20),
+      margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      padding: EdgeInsets.fromLTRB(0, 20, 0, 0),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Colors.white,
@@ -34,37 +36,85 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
         ],
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                widget.depositTitle,
-                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-              Text(
-                widget.depositAmount,
-                style: TextStyle(color: AppColors.red['light'], fontSize: 21, fontWeight: FontWeight.w800),
-              ),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 25),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      widget.depositTitle,
+                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      widget.depositAmount,
+                      style: TextStyle(color: AppColors.red['light'], fontSize: 21, fontWeight: FontWeight.w800),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      widget.handTitle,
+                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      widget.handAmount,
+                      style: TextStyle(color: Colors.black, fontSize: 21, fontWeight: FontWeight.w800),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           SizedBox(
             height: 10,
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                widget.handTitle,
-                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+          GestureDetector(
+            onTap: () {
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+            },
+            child: Container(
+              height: 40,
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.only(bottomRight: Radius.circular(15), bottomLeft: Radius.circular(15)),
               ),
-              Text(
-                widget.handAmount,
-                style: TextStyle(color: Colors.black, fontSize: 21, fontWeight: FontWeight.w800),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 2),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Transform.rotate(
+                        angle: -90 * math.pi / 180,
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          child: Lottie.asset(
+                            'assets/animations/arrow-right.json',
+                          ),
+                        ),
+                      ),
+                      Text(
+                        'Finance management',
+                        style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600),
+                      ),
+                      SizedBox(width: 15),
+                    ],
+                  ),
+                ),
               ),
-            ],
-          ),
+            ),
+          )
         ],
       ),
     );
