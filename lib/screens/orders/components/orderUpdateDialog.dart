@@ -1,11 +1,10 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
 import 'package:curfox/screens/widgets/customDropdown.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-
-import 'methods/commonFunctions.dart';
 
 class OrderUpdateDialog extends StatefulWidget {
   const OrderUpdateDialog({Key? key, required this.orderStatusKey, required this.selectedWaybills, required this.refresh}) : super(key: key);

@@ -1,6 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
+import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 

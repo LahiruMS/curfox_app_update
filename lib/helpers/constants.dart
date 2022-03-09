@@ -79,5 +79,14 @@ class Constants {
     },
   };
 
+  static final orderRemarkTagMap = {
+    'Partial Delivery Reason': {
+      'color': AppColors.orange['light'],
+    },
+    'Return Reason': {
+      'color': AppColors.red['light'],
+    },
+  };
+
   static final errorMessages = {'CURFOX-ERROR-DEFAULT': 'Something went wrong, please try again!'};
 }
