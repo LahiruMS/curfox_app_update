@@ -1,14 +1,17 @@
 import 'dart:async';
 import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/data/orderReview.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
+import 'package:curfox/screens/orders/remarks/components/tag.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
-import 'package:curfox/screens/orders/components/orderRemark.dart';
 import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
+import 'components/remark.dart';
 
 class OrderReviews extends StatefulWidget {
   const OrderReviews({Key? key, required this.orderID}) : super(key: key);
@@ -21,7 +24,7 @@ class OrderReviews extends StatefulWidget {
 class _OrderReviewsState extends State<OrderReviews> {
   //post section heights
   final double closedHeight = 65;
-  final double openHeight = 250;
+  final double openHeight = 295;
 
   dynamic progress;
   TextEditingController _remarkController = TextEditingController();
@@ -29,6 +32,7 @@ class _OrderReviewsState extends State<OrderReviews> {
   bool postContentVisibility = false;
   late double postSectionHeight;
   List<Color> postButtonColors = [AppColors.primary, AppColors.primary];
+  List<String> selectedTags = [];
 
   @override
   void initState() {
@@ -65,6 +69,12 @@ class _OrderReviewsState extends State<OrderReviews> {
     });
   }
 
+  void setSelectedTags(List<String> selectedTags) {
+    setState(() {
+      this.selectedTags = selectedTags;
+    });
+  }
+
   void scrollDown() {
     try {
       Timer(Duration(milliseconds: 200), () => _scrollController.jumpTo(_scrollController.position.maxScrollExtent));
@@ -75,6 +85,16 @@ class _OrderReviewsState extends State<OrderReviews> {
 
   getRemarks() {
     return OrderService.getRemarks(widget.orderID);
+  }
+
+  List<Widget> buildRemarkTags() {
+    List<Widget> widgets = [];
+    widgets.add(Icon(FontAwesomeIcons.tags));
+    for (dynamic key in Constants.orderRemarkTagMap.keys){
+      widgets.add(SizedBox(width: 15));
+      widgets.add(RemarkTag(text: key, color: Constants.orderRemarkTagMap[key]!['color']!, selectedTags: selectedTags, setSelectedTags: setSelectedTags));
+    }
+    return widgets;
   }
 
   Future<bool> _onBackPressed() async {
@@ -220,6 +240,15 @@ class _OrderReviewsState extends State<OrderReviews> {
                                                   padding: const EdgeInsets.fromLTRB(15, 25, 15, 15),
                                                   child: ListView(
                                                     children: [
+                                                      SingleChildScrollView(
+                                                        scrollDirection: Axis.horizontal,
+                                                        child: Row(
+                                                          children: buildRemarkTags(),
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        height: 20,
+                                                      ),
                                                       Container(
                                                         height: 125,
                                                         child: Center(
@@ -258,9 +287,10 @@ class _OrderReviewsState extends State<OrderReviews> {
                                                           try {
                                                             if (_remarkController.text != "") {
                                                               progress.show();
-                                                              String? message = await OrderService.addRemark(widget.orderID, _remarkController.text);
+                                                              String? message = await OrderService.addRemark(widget.orderID, _remarkController.text, selectedTags);
                                                               progress.dismiss();
                                                               if (message == "Success") {
+                                                                selectedTags.clear();
                                                                 FocusScope.of(context).unfocus();
                                                                 restorePostButton();
                                                                 scrollDown();

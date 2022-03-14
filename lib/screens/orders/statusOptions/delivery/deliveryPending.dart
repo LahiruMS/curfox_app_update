@@ -1,12 +1,10 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
-import 'package:curfox/screens/orders/components/methods/commonFunctions.dart';
-import 'package:curfox/screens/orders/orderDelivery.dart';
-import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/orders/statusUpdate/delivery.dart';
+import 'package:curfox/screens/orders/statusUpdate/partialDelivery.dart';
+import 'package:curfox/screens/orders/statusUpdate/return.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
-
-import '../../../orderDeliveryPartial.dart';
 
 class DeliveryPending extends StatelessWidget {
   const DeliveryPending({Key? key, required this.waybillNo, required this.refresh, this.progress}) : super(key: key);
@@ -40,11 +38,7 @@ class DeliveryPending extends StatelessWidget {
                 text: 'RETURN',
                 buttonColor: AppColors.red['light']!,
                 onPressed: () {
-                  showConfirmDialog(context, () {
-                    updateOrderStatus(context, [waybillNo], Constants.orderKeys['returned']!, "Order returned", progress, refresh: refresh, otherDetails: {}, onSuccess: () {
-                      Navigator.of(context).pop();
-                    });
-                  });
+                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReturn(waybillNo: waybillNo, refresh: refresh)));
                 },
               ),
               RoundedButton(

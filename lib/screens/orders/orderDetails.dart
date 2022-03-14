@@ -5,19 +5,19 @@ import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/customerInformation.dart';
 import 'package:curfox/screens/orders/components/layout.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/delivered.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/deliveryPending.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/partialDelivery.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/delivery/returned.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/confirmPickup.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/pickedUp.dart';
-import 'package:curfox/screens/orders/components/orderStatusOptions/pickup/dispatched.dart';
 import 'package:curfox/screens/orders/orderList.dart';
+import 'package:curfox/screens/orders/remarks/orderRemarks.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/delivered.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/deliveryPending.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/partialDelivery.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/returned.dart';
+import 'package:curfox/screens/orders/statusOptions/pickup/confirmPickup.dart';
+import 'package:curfox/screens/orders/statusOptions/pickup/dispatched.dart';
+import 'package:curfox/screens/orders/statusOptions/pickup/pickedUp.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
-import 'orderRemarks.dart';
 
 class OrderDetail extends StatefulWidget {
   const OrderDetail({Key? key, required this.orderID}) : super(key: key);
