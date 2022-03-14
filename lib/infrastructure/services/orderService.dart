@@ -4,12 +4,11 @@ import 'package:curfox/infrastructure/services/apiService.dart';
 import 'package:curfox/infrastructure/models/data/orderReview.dart';
 
 class OrderService {
-
   static String _orderPath = "/admin/order";
   static String _riderOrderPath = "/rider/order";
 
-  static Future<dynamic> fetchOrders(filterQuery, { page = 1, perPage = 10, noPagination = false}) async {
-    return await ApiService.get('$_riderOrderPath?$filterQuery&page=$page&paginate=$perPage&sort=rider_sort_index${noPagination?'&noPagination':''}', 200);
+  static Future<dynamic> fetchOrders(filterQuery, {page = 1, perPage = 10, noPagination = false}) async {
+    return await ApiService.get('$_riderOrderPath?$filterQuery&page=$page&paginate=$perPage&sort=rider_sort_index${noPagination ? '&noPagination' : ''}', 200);
   }
 
   static Future<Order> fetchOrderByID(String orderID) async {
@@ -27,7 +26,12 @@ class OrderService {
   }
 
   static Future<String?> deliverOrder(List<String> waybillNumbers, String statusKey, dynamic otherDetails, File signature) async {
-    Map payload = {'status_key': statusKey, 'other_details[receiver_name]': otherDetails['receiver_name'], 'other_details[receiver_id]': otherDetails['receiver_id'], 'waybill_numbers[]': waybillNumbers[0] };
+    Map payload = {
+      'status_key': statusKey,
+      'other_details[receiver_name]': otherDetails['receiver_name'],
+      'other_details[receiver_id]': otherDetails['receiver_id'],
+      'waybill_numbers[]': waybillNumbers[0]
+    };
     return await ApiService.post('$_orderPath/status-update', 202, payload, onSuccess: () => 'Success', formData: true, file: signature);
   }
 
@@ -41,16 +45,16 @@ class OrderService {
     }
   }
 
-  static Future<String?> addRemark(String orderID, String remark) async {
-    Map payload = { 'remark': remark };
-    return await ApiService.post('$_orderPath/$orderID/remark', 201, payload,onSuccess: () => 'Success');
+  static Future<String?> addRemark(String orderID, String remark, List<String> selectedTags) async {
+    Map payload = {'remark': remark, 'tags': selectedTags};
+    return await ApiService.post('$_orderPath/$orderID/remark', 201, payload, onSuccess: () => 'Success');
   }
 
   static Future<dynamic> fetchOrderSummary() async {
     final response = await ApiService.get('$_riderOrderPath/summary', 200);
-    try{
+    try {
       return response["data"];
-    } catch(e) {
+    } catch (e) {
       return response;
     }
   }
@@ -59,5 +63,4 @@ class OrderService {
     Map payload = {"old_index": oldIndex, "new_index": newIndex};
     return await ApiService.put('$_riderOrderPath/$orderId/sort-index', 200, payload, onSuccess: () => 'Success');
   }
-
 }

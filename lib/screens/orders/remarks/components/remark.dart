@@ -1,4 +1,7 @@
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/infrastructure/models/data/orderReview.dart';
+import 'package:curfox/screens/orders/remarks/components/tag.dart';
 import 'package:flutter/material.dart';
 
 class OrderReviewComponent extends StatelessWidget {
@@ -19,7 +22,7 @@ class OrderReviewComponent extends StatelessWidget {
             child: AnimatedContainer(
               duration: new Duration(milliseconds: 500),
               decoration: BoxDecoration(
-                color:Colors.white,
+                color: Colors.white,
                 borderRadius: BorderRadius.all(Radius.circular(10)),
                 boxShadow: [
                   BoxShadow(
@@ -97,6 +100,26 @@ class OrderReviewComponent extends StatelessWidget {
                       style: TextStyle(fontSize: 14, color: Colors.black54),
                     ),
                   ),
+                  review.tags.isNotEmpty? Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 0, 10, 20),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: review.tags
+                            .map((e) => Padding(
+                              padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+                              child: RemarkTag(
+                                    text: e,
+                                    color: Constants.orderRemarkTagMap[e]!['color']!,
+                                    selectedTags: [],
+                                    setSelectedTags: null,
+                                    displayTag: true,
+                                  ),
+                            ))
+                            .toList(),
+                      ),
+                    ),
+                  ) :Container(),
                 ],
               ),
             ),
