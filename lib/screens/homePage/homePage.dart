@@ -1,3 +1,5 @@
+import 'dart:io' show Platform, exit;
+import 'package:flutter/services.dart';
 import 'package:curfox/helpers/customIcons.dart';
 import 'package:curfox/helpers/mixins.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
@@ -5,7 +7,6 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/infrastructure/models/app/menuItem.dart';
 import 'package:curfox/infrastructure/services/financeService.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
-import 'package:curfox/screens/deposits/depositList.dart';
 import 'package:curfox/screens/scanner/scanner.dart';
 import 'package:curfox/screens/settings/settings.dart';
 import 'package:curfox/screens/widgets/modalBottomSheet.dart';
@@ -50,6 +51,11 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<bool> _onBackPressed() async {
+    if (Platform.isAndroid) {
+      SystemNavigator.pop();
+    } else if (Platform.isIOS) {
+      exit(0);
+    }
     return false;
   }
 
