@@ -70,12 +70,12 @@ android {
             versionName flutterVersionName
         }
 
-        mng {
+        mngdelivery {
             dimension "app"
-            applicationId "com.curfox.mng"
+            applicationId "com.curfox.mngdelivery"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
-            flutter.target "lib/flavours/main_mng.dart"
+            flutter.target "lib/flavours/main_mngdelivery.dart"
         }
 
         jhatta {
