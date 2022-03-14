@@ -44,7 +44,7 @@ jobs:
           echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
           echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
           cat .env
-      - run: flutter build apk --release -t lib/flavours/main_mngdelivery.dart --flavor mng
+      - run: flutter build apk --release -t lib/flavours/main_mngdelivery.dart --flavor mngdelivery
       - uses: BetaHuhn/do-spaces-action@v2
         with:
           access_key: ${{ secrets.DO_ACCESS_KEY}}
