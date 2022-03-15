@@ -53,7 +53,7 @@ jobs:
           cat .env
 
       - run: flutter build appbundle -t lib/flavours/main_mngdelivery.dart --flavor mngdelivery
-        uses: r0adkll/upload-google-play@v1
+      - uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: service_account.json
           packageName: com.curfox.mngdelivery
