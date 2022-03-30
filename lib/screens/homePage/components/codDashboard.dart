@@ -47,11 +47,11 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
                   children: [
                     Text(
                       widget.depositTitle,
-                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.bold),
                     ),
                     Text(
                       widget.depositAmount,
-                      style: TextStyle(color: AppColors.red['light'], fontSize: 21, fontWeight: FontWeight.w800),
+                      style: TextStyle(color: AppColors.red['light'], fontSize: 18, fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
@@ -63,11 +63,11 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
                   children: [
                     Text(
                       widget.handTitle,
-                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+                      style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.bold),
                     ),
                     Text(
                       widget.handAmount,
-                      style: TextStyle(color: Colors.black, fontSize: 21, fontWeight: FontWeight.w800),
+                      style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),

@@ -29,6 +29,6 @@ convertAndNotifyError(dynamic error){
 
 numberWithCommas(num){
   if(num==null) num=0;
-  dynamic formatter = NumberFormat('#,##,000.00');
+  dynamic formatter = NumberFormat('###,000.00');
   return formatter.format(num);
 }
