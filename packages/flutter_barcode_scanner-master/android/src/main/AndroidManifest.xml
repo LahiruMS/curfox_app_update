@@ -7,6 +7,6 @@
     <application
         android:largeHeap="true"
         android:theme="@style/Theme.AppCompat.NoActionBar">
-        <activity android:name="com.amolg.flutterbarcodescanner.BarcodeCaptureActivity" android:noHistory="true"/>
+        <activity android:name="com.amolg.flutterbarcodescanner.BarcodeCaptureActivity" android:noHistory="true" android:exported="true"/>
     </application>
 </manifest>

@@ -52,6 +52,10 @@ jobs:
           echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
           cat .env
 
+      - name: Create service_account.json
+        id: createServiceAccount
+        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
+
       - run: flutter build appbundle -t lib/flavours/main_jhatta.dart --flavor jhatta
       - uses: r0adkll/upload-google-play@v1
         with:
