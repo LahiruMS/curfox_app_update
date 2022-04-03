@@ -11,8 +11,8 @@ import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import '../components/layout.dart';
 
 class OrderReturn extends StatefulWidget {
-  const OrderReturn({Key? key, required this.waybillNo, required this.refresh}) : super(key: key);
-  final String waybillNo;
+  const OrderReturn({Key? key, required this.waybillNos, required this.refresh}) : super(key: key);
+  final List<String> waybillNos;
   final Function refresh;
 
   @override
@@ -88,7 +88,7 @@ class _OrderReturnState extends State<OrderReturn> {
                             onPressed: () {
                               updateOrderStatus(
                                 context,
-                                [widget.waybillNo],
+                                widget.waybillNos,
                                 Constants.orderKeys['returned']!,
                                 "Order returned",
                                 progress,

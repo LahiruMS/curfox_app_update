@@ -12,8 +12,8 @@ import '../components/layout.dart';
 
 
 class OrderDeliveryPartial extends StatefulWidget {
-  const OrderDeliveryPartial({Key? key, required this.waybillNo, required this.refresh}) : super(key: key);
-  final String waybillNo;
+  const OrderDeliveryPartial({Key? key, required this.waybillNos, required this.refresh}) : super(key: key);
+  final List<String> waybillNos;
   final Function refresh;
 
   @override
@@ -118,7 +118,7 @@ class _OrderDeliveryPartialState extends State<OrderDeliveryPartial> {
                             onPressed: () {
                               updateOrderStatus(
                                 context,
-                                [widget.waybillNo],
+                                widget.waybillNos,
                                 Constants.orderKeys['partiallyDelivered']!,
                                 "Order partially delivered",
                                 progress,

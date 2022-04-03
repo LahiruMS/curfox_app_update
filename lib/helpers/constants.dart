@@ -22,7 +22,7 @@ class Constants {
     'key_6': {
       'name': 'PICKED UP',
       'color': AppColors.primary,
-      'possibleActions': ['key_8']
+      'possibleActions': ['key_7','key_8']
     },
     'key_7': {
       'name': 'DELIVERED',
@@ -37,7 +37,7 @@ class Constants {
     'key_12': {
       'name': 'PENDING',
       'color': AppColors.gray['dark'],
-      'possibleActions': ['key_15']
+      'possibleActions': ['key_13','key_14','key_15']
     },
     'key_13': {
       'name': 'DELIVERED',

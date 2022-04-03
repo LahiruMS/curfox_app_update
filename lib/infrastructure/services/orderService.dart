@@ -30,6 +30,7 @@ class OrderService {
       'status_key': statusKey,
       'other_details[receiver_name]': otherDetails['receiver_name'],
       'other_details[receiver_id]': otherDetails['receiver_id'],
+      'other_details[weight]': otherDetails['weight'],
       'waybill_numbers[]': waybillNumbers[0]
     };
     return await ApiService.post('$_orderPath/status-update', 202, payload, onSuccess: () => 'Success', formData: true, file: signature);
