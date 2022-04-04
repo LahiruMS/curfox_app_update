@@ -41,7 +41,7 @@ class PickedUp extends StatelessWidget {
                   buttonColor: AppColors.primary,
                   horizontalPadding: 35,
                   onPressed: () {
-                    Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: waybillNo, refresh: refresh, deliveryKey: Constants.orderKeys['delivered-pickup']!)));
+                    Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNos: [waybillNo], refresh: refresh, deliveryKey: Constants.orderKeys['delivered-pickup']!)));
                   }),
               Spacer(),
             ],
