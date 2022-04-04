@@ -1,5 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/widgets/OrderRow.dart';
@@ -73,7 +74,8 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   }
 
   Future<dynamic> _getOrders() async {
-    return await OrderService.fetchOrders('filter[status]=${widget.orderStatusKey}&${widget.filterQuery}', page: page, perPage: perPage);
+    return await OrderService.fetchOrders('filter[status]=${widget.orderStatusKey}&${widget.filterQuery}',
+        page: page, perPage: perPage, riderOrderSortEnabled: Map.from(StateHelpers.appSettings)['rider_order_sort']);
   }
 
   @override
@@ -109,13 +111,16 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
                               ),
                               child: ReorderableListView.builder(
                                 onReorder: (oldIndex, newIndex) async {
-                                  oldIndex -= 1;
-                                  newIndex -= 1;
-                                  if (oldIndex != -1 && newIndex != -1) {
-                                    Order order = orders[oldIndex];
-                                    OrderService.updateRiderSortIndex(int.parse(order.id), order.riderSortIndex, orders[newIndex].riderSortIndex);
-                                    orders.removeAt(oldIndex);
-                                    orders.insert(newIndex, order);
+                                  if (Map.from(StateHelpers.appSettings)['rider_order_sort'] == true) {
+                                    oldIndex -= 1;
+                                    newIndex -= 1;
+                                    if (oldIndex != -1 && newIndex != -1) {
+                                      Order order = orders[oldIndex];
+                                      if (newIndex > oldIndex) newIndex -= 1;
+                                      OrderService.updateRiderSortIndex(int.parse(order.id), order.riderSortIndex, orders[newIndex].riderSortIndex);
+                                      orders.removeAt(oldIndex);
+                                      orders.insert(newIndex, order);
+                                    }
                                   }
                                 },
                                 scrollController: _controller,
