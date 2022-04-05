@@ -200,7 +200,7 @@ class _OrderDeliveryState extends State<OrderDelivery> {
                         otherDetails: {
                           "receiver_name": _nameController.text,
                           "receiver_id": _idController.text,
-                          "weight": _weightController.text != "" ? _weightController.text : 1,
+                          "weight": _weightController.text != "" ? _weightController.text : "1",
                         },
                         signature: signature,
                         onSuccess: () {
