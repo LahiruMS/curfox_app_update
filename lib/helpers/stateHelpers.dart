@@ -1,4 +1,5 @@
-import 'package:curfox/infrastructure/models/data/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
 
 class StateHelpers {
   static String selectedOrderType = "";
@@ -12,4 +13,5 @@ class StateHelpers {
     'notifications': true,
   };
   static late BusinessSetting businessSettings;
+  static late OrderSetting orderSettings;
 }

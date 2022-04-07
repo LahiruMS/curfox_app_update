@@ -1,7 +1,8 @@
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
-import 'package:curfox/infrastructure/models/data/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
@@ -102,6 +103,7 @@ class _LoginDemoState extends State<Login> {
                                         progress.dismiss();
                                         if (authenticationMessage == "Success") {
                                           StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+                                          StateHelpers.orderSettings = OrderSetting.fromJson(await SettingService.fetchOrderSetting());
                                           Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
                                         } else {
                                           await showCoolAlert(context, false, authenticationMessage!);
