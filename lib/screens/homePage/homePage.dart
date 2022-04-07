@@ -212,6 +212,39 @@ class _HomePageState extends State<HomePage> {
                               ),
                             ],
                           ),
+                          StateHelpers.orderSettings.truckDriverEnabled && StateHelpers.orderSettings.truckDriverRoleName == 'Rider'
+                              ? Row(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        initializeHelperStates('Enroute', 0);
+                                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                      },
+                                      child: Container(
+                                        width: MediaQuery.of(context).size.width,
+                                        child: Padding(
+                                          padding: EdgeInsets.fromLTRB(15, 0, 15, 10),
+                                          child: Container(
+                                              padding: EdgeInsets.all(10),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.primary,
+                                                borderRadius: BorderRadius.circular(5),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  "Enroute Orders",
+                                                  style: TextStyle(
+                                                    fontSize: 18,
+                                                    color: Colors.white
+                                                  ),
+                                                ),
+                                              )),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                )
+                              : Container(),
                           FutureBuilder(
                               future: futureFinanceDashboard,
                               builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {

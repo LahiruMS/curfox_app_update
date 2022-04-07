@@ -40,7 +40,8 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(vsync: this, initialIndex: StateHelpers.selectedTabIndex, length: 4);
+    initializeTabs();
+    _tabController = TabController(vsync: this, initialIndex: StateHelpers.selectedTabIndex, length: tabs.length);
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         StateHelpers.selectedTabIndex = _tabController.index;
@@ -53,7 +54,6 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
         _scrollController.jumpTo(30);
       }
     });
-    initializeTabs();
   }
 
   @override
@@ -71,7 +71,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
         {'name': 'DISPATCHED', 'key': Constants.orderKeys['dispatched']},
         {'name': 'ALL', 'key': '${Constants.orderKeys['pickupPending']},${Constants.orderKeys['pickedUp']},${Constants.orderKeys['dispatched']}'},
       ];
-    } else {
+    } else if(StateHelpers.selectedOrderType == 'Delivery') {
       tabs = [
         {'name': 'PENDING', 'key': Constants.orderKeys['deliveryPending']},
         {'name': 'DELIVERED', 'key': '${Constants.orderKeys['delivered-pickup']},${Constants.orderKeys['delivered']},${Constants.orderKeys['partiallyDelivered']}'},
@@ -81,6 +81,11 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
           'key':
               '${Constants.orderKeys['deliveryPending']},${Constants.orderKeys['delivered-pickup']},${Constants.orderKeys['delivered']},${Constants.orderKeys['partiallyDelivered']},${Constants.orderKeys['returned']}'
         },
+      ];
+    } else {
+      tabs = [
+        {'name': 'DISPATCH-F-O', 'key': Constants.orderKeys['dispatchedFromOrigin']},
+        {'name': 'RECEIVED-D', 'key': Constants.orderKeys['receivedAtDestination']},
       ];
     }
   }
@@ -176,7 +181,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                                     .map(
                                       (tab) => Tab(
                                         child: Container(
-                                          width: MediaQuery.of(context).size.width * 0.25,
+                                          width: MediaQuery.of(context).size.width * ( StateHelpers.selectedOrderType == 'Enroute' ? 0.5: 0.25 ),
                                           child: Text(
                                             tab['name'],
                                             style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),

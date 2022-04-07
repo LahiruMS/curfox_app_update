@@ -3,9 +3,10 @@ class OrderSetting {
   final bool originCityFreeze;
   final bool sameDayReschedule;
   final bool truckDriverEnabled;
-  final String? truckDriverRole;
+  final int? truckDriverRole;
+  final String? truckDriverRoleName;
 
-  OrderSetting({required this.waybillSetting, required this.originCityFreeze, required this.sameDayReschedule, required this.truckDriverEnabled, required this.truckDriverRole});
+  OrderSetting({required this.waybillSetting, required this.originCityFreeze, required this.sameDayReschedule, required this.truckDriverEnabled, required this.truckDriverRole, required this.truckDriverRoleName});
 
   factory OrderSetting.fromJson(Map<String, dynamic> json) {
     return OrderSetting(
@@ -13,7 +14,8 @@ class OrderSetting {
       originCityFreeze: json['origin_city_freeze'],
       sameDayReschedule: json['same_day_reschedule'],
       truckDriverEnabled: json['truck_driver_enabled'],
-      truckDriverRole: json['truck_driver_role'],
+      truckDriverRole: json['truck_driver_role'].runtimeType == String ? int.parse(json['truck_driver_role']) : json['truck_driver_role'],
+      truckDriverRoleName: json['truck_driver_role_name'],
     );
   }
 }
@@ -21,7 +23,7 @@ class OrderSetting {
 class WaybillSetting {
   final String autoWaybillPrefix;
   final String manualWaybillPrefix;
-  final String digitCount;
+  final int digitCount;
   final bool suffixEnabled;
   final String autoWaybillSuffix;
   final String manualWaybillSuffix;
@@ -33,7 +35,7 @@ class WaybillSetting {
     return WaybillSetting(
       autoWaybillPrefix: json['auto_waybill_prefix'],
       manualWaybillPrefix: json['manual_waybill_prefix'],
-      digitCount: json['digit_count'],
+      digitCount: json['digit_count'].runtimeType == String ? int.parse(json['digit_count']) : json['digit_count'],
       suffixEnabled: json['suffix_enabled'],
       autoWaybillSuffix: json['auto_waybill_suffix'],
       manualWaybillSuffix: json['manual_waybill_suffix'],

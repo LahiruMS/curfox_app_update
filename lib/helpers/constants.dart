@@ -6,6 +6,8 @@ class Constants {
     'pickedUp': 'key_6',
     'delivered-pickup': 'key_7',
     'dispatched': 'key_8',
+    'dispatchedFromOrigin': 'key_10',
+    'receivedAtDestination': 'key_11',
     'deliveryPending': 'key_12',
     'delivered': 'key_13',
     'partiallyDelivered': 'key_14',
@@ -32,6 +34,16 @@ class Constants {
     'key_8': {
       'name': 'DISPATCHED',
       'color': AppColors.red['light'],
+      'possibleActions': [],
+    },
+    'key_10': {
+      'name': 'DISPATCH-F-O',
+      'color': AppColors.primary,
+      'possibleActions': ['key_11'],
+    },
+    'key_11': {
+      'name': 'RECEIVED-D',
+      'color': AppColors.cyan['light'],
       'possibleActions': [],
     },
     'key_12': {

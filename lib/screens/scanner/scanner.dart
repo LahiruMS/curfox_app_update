@@ -44,7 +44,7 @@ class _ScannerState extends State<Scanner> {
   }
 
   initActions() {
-    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'delivered', 'delivered-pickup', 'partiallyDelivered', 'returned'];
+    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'receivedAtDestination', 'delivered', 'delivered-pickup', 'partiallyDelivered', 'returned'];
     for (String status in possibleStatuses) {
       actions.add(Constants.orderKeys[status]!);
     }
