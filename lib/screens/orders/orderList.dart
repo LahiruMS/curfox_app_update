@@ -181,7 +181,7 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                                     .map(
                                       (tab) => Tab(
                                         child: Container(
-                                          width: MediaQuery.of(context).size.width * ( StateHelpers.selectedOrderType == 'Enroute' ? 0.5: 0.25 ),
+                                          width: MediaQuery.of(context).size.width * ( StateHelpers.selectedOrderType == 'In Transit' ? 0.5: 0.25 ),
                                           child: Text(
                                             tab['name'],
                                             style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),

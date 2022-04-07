@@ -217,7 +217,7 @@ class _HomePageState extends State<HomePage> {
                                   children: [
                                     GestureDetector(
                                       onTap: () {
-                                        initializeHelperStates('Enroute', 0);
+                                        initializeHelperStates('In Transit', 0);
                                         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                       },
                                       child: Container(
@@ -232,7 +232,7 @@ class _HomePageState extends State<HomePage> {
                                               ),
                                               child: Center(
                                                 child: Text(
-                                                  "Enroute Orders",
+                                                  "In Transit Orders",
                                                   style: TextStyle(
                                                     fontSize: 18,
                                                     color: Colors.white
