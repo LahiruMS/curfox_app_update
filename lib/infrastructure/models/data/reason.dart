@@ -10,6 +10,6 @@ class Reason {
 Reason _$ReasonFromJson(Map<String, dynamic> json) {
   return Reason(
     json["name"],
-    json['description'],
+    json['description'] != null ? json['description'] : "",
   );
 }

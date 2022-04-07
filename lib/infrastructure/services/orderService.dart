@@ -7,8 +7,8 @@ class OrderService {
   static String _orderPath = "/admin/order";
   static String _riderOrderPath = "/rider/order";
 
-  static Future<dynamic> fetchOrders(filterQuery, {page = 1, perPage = 10, noPagination = false}) async {
-    return await ApiService.get('$_riderOrderPath?$filterQuery&page=$page&paginate=$perPage&sort=rider_sort_index${noPagination ? '&noPagination' : ''}', 200);
+  static Future<dynamic> fetchOrders(filterQuery, {page = 1, perPage = 10, noPagination = false, riderOrderSortEnabled = false}) async {
+    return await ApiService.get('$_riderOrderPath?$filterQuery&page=$page&paginate=$perPage&sort=${ riderOrderSortEnabled == true ? 'rider_sort_index' : '-id' }${noPagination ? '&noPagination' : ''}', 200);
   }
 
   static Future<Order> fetchOrderByID(String orderID) async {
@@ -30,6 +30,7 @@ class OrderService {
       'status_key': statusKey,
       'other_details[receiver_name]': otherDetails['receiver_name'],
       'other_details[receiver_id]': otherDetails['receiver_id'],
+      'other_details[weight]': otherDetails['weight'],
       'waybill_numbers[]': waybillNumbers[0]
     };
     return await ApiService.post('$_orderPath/status-update', 202, payload, onSuccess: () => 'Success', formData: true, file: signature);
@@ -62,5 +63,9 @@ class OrderService {
   static Future<String?> updateRiderSortIndex(int orderId, int oldIndex, int newIndex) async {
     Map payload = {"old_index": oldIndex, "new_index": newIndex};
     return await ApiService.put('$_riderOrderPath/$orderId/sort-index', 200, payload, onSuccess: () => 'Success');
+  }
+
+  static Future<String?> resetRiderSortIndex() async {
+    return await ApiService.post('$_riderOrderPath/sort-index/reset', 200, {}, onSuccess: () => 'Success');
   }
 }

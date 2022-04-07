@@ -25,7 +25,7 @@ class DeliveryPending extends StatelessWidget {
             text: 'PARTIAL DELIVERY',
             buttonColor: AppColors.orange['light']!,
             onPressed: () {
-              Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNo: waybillNo, refresh: refresh)));
+              Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNos: [waybillNo], refresh: refresh)));
             },
           ),
           SizedBox(
@@ -38,14 +38,14 @@ class DeliveryPending extends StatelessWidget {
                 text: 'RETURN',
                 buttonColor: AppColors.red['light']!,
                 onPressed: () {
-                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReturn(waybillNo: waybillNo, refresh: refresh)));
+                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReturn(waybillNos: [waybillNo], refresh: refresh)));
                 },
               ),
               RoundedButton(
                 text: 'DELIVERY',
                 buttonColor: AppColors.primary,
                 onPressed: () {
-                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNo: waybillNo, refresh: refresh, deliveryKey: Constants.orderKeys['delivered']!)));
+                  Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNos: [waybillNo], refresh: refresh, deliveryKey: Constants.orderKeys['delivered']!)));
                 },
               )
             ],

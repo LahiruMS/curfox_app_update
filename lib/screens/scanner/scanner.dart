@@ -346,7 +346,7 @@ class _ScannerState extends State<Scanner> {
                                     context,
                                     new MaterialPageRoute(
                                         builder: (context) => OrderDelivery(
-                                            waybillNo: selectedWaybills[0],
+                                            waybillNos: [selectedWaybills[0]],
                                             deliveryKey: selectedStatus,
                                             refresh: () {
                                               setState(() {
@@ -359,7 +359,7 @@ class _ScannerState extends State<Scanner> {
                                     context,
                                     new MaterialPageRoute(
                                         builder: (context) => OrderDeliveryPartial(
-                                            waybillNo: selectedWaybills[0],
+                                            waybillNos: [selectedWaybills[0]],
                                             refresh: () {
                                               setState(() {
                                                 selectedWaybillData.clear();
