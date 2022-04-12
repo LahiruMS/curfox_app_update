@@ -1,6 +1,9 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox/screens/orders/statusUpdate/delivery.dart';
+import 'package:curfox/screens/orders/statusUpdate/partialDelivery.dart';
+import 'package:curfox/screens/orders/statusUpdate/return.dart';
 import 'package:curfox/screens/widgets/customDropdown.dart';
 import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
@@ -82,9 +85,27 @@ class _OrderUpdateDialogState extends State<OrderUpdateDialog> {
                     horizontalPadding: 45,
                     onPressed: () {
                       if (selectedStatus != "") {
-                        updateOrderStatus(context, widget.selectedWaybills, selectedStatus, "Orders updated successfully", false, refresh: widget.refresh, otherDetails: {}, onSuccess: () {
+                        if (selectedStatus == 'key_7' || selectedStatus == 'key_13') {
                           Navigator.of(context).pop();
-                        });
+                          Navigator.push(
+                              context,
+                              new MaterialPageRoute(
+                                  builder: (context) => OrderDelivery(
+                                        waybillNos: widget.selectedWaybills,
+                                        refresh: widget.refresh,
+                                        deliveryKey: selectedStatus,
+                                      )));
+                        } else if (selectedStatus == 'key_14') {
+                          Navigator.of(context).pop();
+                          Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDeliveryPartial(waybillNos: widget.selectedWaybills, refresh: widget.refresh)));
+                        } else if(selectedStatus == 'key_15') {
+                          Navigator.of(context).pop();
+                          Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReturn(waybillNos: widget.selectedWaybills, refresh: widget.refresh)));
+                        } else {
+                          updateOrderStatus(context, widget.selectedWaybills, selectedStatus, "Orders updated successfully", false, refresh: widget.refresh, otherDetails: {}, onSuccess: () {
+                            Navigator.of(context).pop();
+                          });
+                        }
                       }
                     }),
                 SizedBox(

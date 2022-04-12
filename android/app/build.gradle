@@ -119,9 +119,9 @@ android {
             versionName flutterVersionName
         }
 
-        commonline {
+        redmail {
             dimension "app"
-            applicationId "com.curfox.commonline"
+            applicationId "com.curfox.redmail"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
