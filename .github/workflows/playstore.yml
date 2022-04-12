@@ -32,7 +32,7 @@ jobs:
           java-version: '12.x'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '2.8.1'
+          flutter-version: '2.10.4'
           channel: 'stable'
 
       - name: Create env file
@@ -60,6 +60,6 @@ jobs:
       - uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: service_account.json
-          packageName: com.curfox.jhatta
+          packageName: com.curfox.jhattadriver
           releaseFiles: build/app/outputs/bundle/jhattaRelease/app-jhatta-release.aab
           track: production
