@@ -38,6 +38,7 @@ class _OrderReviewsState extends State<OrderReviews> {
   void initState() {
     super.initState();
     postSectionHeight = closedHeight;
+    OrderService.markRemarkAsRead(widget.orderID);
   }
 
   @override

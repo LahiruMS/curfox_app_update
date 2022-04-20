@@ -46,6 +46,10 @@ class OrderService {
     }
   }
 
+  static Future<dynamic> markRemarkAsRead(String orderId) async {
+    return await ApiService.post('$_orderPath/$orderId/remark/mark-as-read', 200, {});
+  }
+
   static Future<String?> addRemark(String orderID, String remark, List<String> selectedTags) async {
     Map payload = {'remark': remark, 'tags': selectedTags};
     return await ApiService.post('$_orderPath/$orderID/remark', 201, payload, onSuccess: () => 'Success');
