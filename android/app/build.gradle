@@ -80,7 +80,7 @@ android {
 
         jhatta {
             dimension "app"
-            applicationId "com.curfox.jhatta"
+            applicationId "com.curfox.jhattadriver"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
