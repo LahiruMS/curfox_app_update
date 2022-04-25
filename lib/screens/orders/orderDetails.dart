@@ -11,6 +11,8 @@ import 'package:curfox/screens/orders/statusOptions/delivery/delivered.dart';
 import 'package:curfox/screens/orders/statusOptions/delivery/deliveryPending.dart';
 import 'package:curfox/screens/orders/statusOptions/delivery/partialDelivery.dart';
 import 'package:curfox/screens/orders/statusOptions/delivery/returned.dart';
+import 'package:curfox/screens/orders/statusOptions/intransit/dispatchedFromOrigin.dart';
+import 'package:curfox/screens/orders/statusOptions/intransit/receivedAtDestination.dart';
 import 'package:curfox/screens/orders/statusOptions/pickup/confirmPickup.dart';
 import 'package:curfox/screens/orders/statusOptions/pickup/dispatched.dart';
 import 'package:curfox/screens/orders/statusOptions/pickup/pickedUp.dart';
@@ -53,6 +55,10 @@ class _OrderDetailState extends State<OrderDetail> {
       return PartialDelivery();
     } else if (key == Constants.orderKeys['returned']) {
       return Returned();
+    } else if (key == Constants.orderKeys['dispatchedFromOrigin']) {
+      return DispatchedFromOrigin(waybillNo: waybillNo, refresh: _refresh, progress: progress);
+    } else if (key == Constants.orderKeys['receivedAtDestination']) {
+      return ReceivedAtDestination();
     } else {
       return Container();
     }

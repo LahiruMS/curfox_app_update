@@ -164,7 +164,7 @@ class _OrderRowState extends State<OrderRow> {
                       child: Center(
                         child: Text(
                           status,
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14.5),
                         ),
                       ),
                     ),

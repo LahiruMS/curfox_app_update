@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:curfox/helpers/firebaseOptions.dart';
+import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/appHttpOverrides.dart';
@@ -8,7 +9,7 @@ import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/services/apiConfig.dart';
-import 'package:curfox/infrastructure/models/data/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/businessSetting.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/infrastructure/services/fcmService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
@@ -47,6 +48,7 @@ class MyApp extends StatelessWidget {
     String? authenticationMessage = await AuthService.login(email, password);
     if (authenticationMessage == "Success") {
       StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+      StateHelpers.orderSettings = OrderSetting.fromJson(await SettingService.fetchOrderSetting());
       Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
     } else {
       Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => Login()));
