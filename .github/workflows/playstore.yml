@@ -54,7 +54,6 @@ jobs:
       - run: flutter build appbundle -t lib/flavours/main_jhatta.dart --flavor jhatta
 
       - name: Create service_account.json
-        id: createServiceAccount
         run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
 
       - name: Playstore deploy
