@@ -62,4 +62,5 @@ jobs:
           serviceAccountJson: service_account.json
           packageName: com.curfox.jhattadriver
           releaseFiles: build/app/outputs/bundle/jhattaRelease/app-jhatta-release.aab
-          track: draft
+          track: production
+          status: draft
