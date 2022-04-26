@@ -60,4 +60,4 @@ jobs:
           packageName: com.curfox.jhattadriver
           releaseFiles: build/app/outputs/bundle/jhattaRelease/app-jhatta-release.aab
           track: production
-          status: draft
+          status: completed
