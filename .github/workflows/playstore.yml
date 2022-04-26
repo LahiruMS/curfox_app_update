@@ -1,12 +1,9 @@
-name: CI Release
+name: CI Playstore
 
 on:
   push:
     branches:
       - master
-  pull_request:
-    branches:
-      - development
 
 jobs:
   build:
