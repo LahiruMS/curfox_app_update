@@ -29,6 +29,7 @@ class _OrderListTabContentState extends State<OrderListTabContent> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   final List<String> noFurtherUpdates = [
     Constants.orderKeys['dispatched']!,
+    Constants.orderKeys['receivedAtDestination']!,
     Constants.orderKeys['delivered']!,
     Constants.orderKeys['partiallyDelivered']!,
     Constants.orderKeys['delivered-pickup']!,

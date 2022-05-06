@@ -34,16 +34,16 @@ class _DepositOrderListState extends State<DepositOrderList> {
   int perPage = 10;
   dynamic progress;
 
-  dynamic filters ={};
+  dynamic filters = {};
   String filterQuery = "";
 
-  void setFilters(newFilters){
+  void setFilters(newFilters) {
     setState(() {
       filters = newFilters;
       filterQuery = "";
-      newFilters.forEach((key,value) {
-        if(value!=null){
-          filterQuery+="filter[$key]=$value&";
+      newFilters.forEach((key, value) {
+        if (value != null) {
+          filterQuery += "filter[$key]=$value&";
         }
       });
     });
@@ -56,7 +56,7 @@ class _DepositOrderListState extends State<DepositOrderList> {
     return false;
   }
 
-  void setPageLimit(value){
+  void setPageLimit(value) {
     perPage = int.parse(value);
     _refresh();
     Navigator.of(context).pop();
@@ -89,7 +89,15 @@ class _DepositOrderListState extends State<DepositOrderList> {
       child: Scaffold(
         key: _scaffoldKey,
         appBar: customAppbar(context, onBackPressed: _onBackPressed, title: "Generate Deposit", showHomeIcon: false, showFilters: true, scaffoldKey: _scaffoldKey),
-        endDrawer: Filters(waybill: true, customerName: true, customerMobile: true, createdDate: true, filters: filters, setFilters: setFilters, createdDateFilterKey: 'orders.created_at',),
+        endDrawer: Filters(
+          waybill: true,
+          customerName: true,
+          customerMobile: true,
+          createdDate: true,
+          filters: filters,
+          setFilters: setFilters,
+          createdDateFilterKey: 'orders.created_at',
+        ),
         body: ProgressHUD(
           child: Builder(
             builder: (BuildContext context) {
@@ -112,7 +120,7 @@ class _DepositOrderListState extends State<DepositOrderList> {
                   child: FutureBuilder<dynamic>(
                     future: _getOrders(),
                     builder: (context, snapshot) {
-                      if (snapshot.hasData  && snapshot.data.runtimeType != String) {
+                      if (snapshot.hasData && snapshot.data.runtimeType != String) {
                         List responseData = snapshot.data["data"];
                         List<Order> orders = responseData.map((data) => Order.fromJson(data)).toList();
                         if (orders.isNotEmpty) {
@@ -139,24 +147,24 @@ class _DepositOrderListState extends State<DepositOrderList> {
                                                   margin: EdgeInsets.fromLTRB(0, 10, 10, 10),
                                                   child: RoundedButton(
                                                     text: "Generate",
-                                                    buttonColor:   selectedWaybills.length > 0
-                                                        ? AppColors.primary : AppColors.gray['dark']!,
+                                                    buttonColor: selectedWaybills.length > 0 ? AppColors.primary : AppColors.gray['dark']!,
                                                     horizontalPadding: 20,
                                                     paddingTop: 10,
                                                     borderRadius: 5,
                                                     onPressed: () async {
                                                       if (selectedWaybills.isNotEmpty) {
                                                         return showDialog(
-                                                            context: context,
-                                                            builder: (BuildContext context) {
-                                                              return DepositDetailModal(selectedWaybills: selectedWaybills);
-                                                            });
+                                                          context: context,
+                                                          builder: (BuildContext context) {
+                                                            return DepositDetailModal(selectedWaybills: selectedWaybills);
+                                                          },
+                                                        );
                                                       }
                                                     },
                                                   ),
                                                 ),
                                                 Container(
-                                                  width:118,
+                                                  width: 118,
                                                   margin: EdgeInsets.fromLTRB(0, 10, 20, 10),
                                                   child: RoundedButton(
                                                     text: selectedWaybills.length == 0 ? "Select all" : "Deselect all",
@@ -208,7 +216,9 @@ class _DepositOrderListState extends State<DepositOrderList> {
                                       await _getOrders();
                                       progress.dismiss();
                                       setState(() {});
-                                    }, perPage:perPage, setPageLimit: setPageLimit),
+                                    },
+                                    perPage: perPage,
+                                    setPageLimit: setPageLimit),
                               ],
                             ),
                           );

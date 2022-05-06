@@ -44,7 +44,8 @@ class _ScannerState extends State<Scanner> {
   }
 
   initActions() {
-    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'delivered', 'delivered-pickup', 'partiallyDelivered', 'returned'];
+    List<String> possibleStatuses = ['pickedUp', 'dispatched', 'receivedAtDestination', 'delivered', 'delivered-pickup', 'partiallyDelivered', 'returned'];
+    if(!StateHelpers.orderSettings.truckDriverEnabled || StateHelpers.orderSettings.truckDriverRoleName != 'Rider') possibleStatuses.remove('receivedAtDestination');
     for (String status in possibleStatuses) {
       actions.add(Constants.orderKeys[status]!);
     }

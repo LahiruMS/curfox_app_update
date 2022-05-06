@@ -1,4 +1,4 @@
-name: CI Release
+name: CI Staging
 
 on:
   push:
@@ -14,6 +14,7 @@ jobs:
       CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
       CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
       ENCODED_STRING: ${{ secrets.CURFOX_RIDER_KEY_JKS }}
+      APP_ENV: STAGING
     steps:
       - name: Decode Key
         run: |
@@ -55,4 +56,4 @@ jobs:
           space_name: ${{ secrets.DO_SPACE_NAME }}
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-jhattadev-release.apk
-          out_dir: apk
+          out_dir: apkflutter build appbundle -t lib/flavours/main_jhatta.dart --flavor jhatta

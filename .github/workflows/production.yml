@@ -1,4 +1,4 @@
-name: CI Release
+name: CI Production
 
 on:
   push:
@@ -14,6 +14,7 @@ jobs:
       CURFOX_RIDER_KEY_PASSWORD: ${{ secrets.CURFOX_RIDER_KEY_PASSWORD }}
       CURFOX_RIDER_ALIAS_PASSWORD: ${{ secrets.CURFOX_RIDER_ALIAS_PASSWORD }}
       ENCODED_STRING: ${{ secrets.CURFOX_RIDER_KEY_JKS }}
+      APP_ENV: PRODUCTION
     steps:
       - name: Decode Key
         run: |
