@@ -5,7 +5,7 @@ import 'main.dart';
 
 void main() {
   Widget configuredApp = AppConfig(
-    appDisplayName: "Curfox-Demo",
+    appDisplayName: "Curfox Demo",
     appLogo: "curfox_logo",
     child: MyApp(),
   );

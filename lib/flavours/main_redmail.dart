@@ -6,7 +6,7 @@ import 'main.dart';
 void main() {
   Widget configuredApp = AppConfig(
     appDisplayName: "RedMail",
-    appLogo: "redbox_logo",
+    appLogo: "redmail_logo",
     child: MyApp(),
   );
 

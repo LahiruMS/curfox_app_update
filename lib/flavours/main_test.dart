@@ -5,11 +5,11 @@ import 'main.dart';
 
 void main() {
   Widget configuredApp = AppConfig(
-    appDisplayName: "Jhatta Dev",
-    appLogo: "jhatta_logo",
+    appDisplayName: "Parallax",
+    appLogo: "curfox_logo",
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'jhatta', apiUrl: ApiConfig.baseUrlDev, envTenantPrefix: 'JHATTA_DEV');
+  mainCommon(tenant: 'parallax', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'PARALLAX');
   runApp(configuredApp);
 }
