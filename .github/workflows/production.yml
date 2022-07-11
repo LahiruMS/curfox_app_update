@@ -21,6 +21,7 @@ jobs:
           TMP_KEYSTORE_FILE_PATH="${RUNNER_TEMP}"/keystore
           mkdir "${TMP_KEYSTORE_FILE_PATH}"
           echo $ENCODED_STRING | base64 -di > "${TMP_KEYSTORE_FILE_PATH}"/key.jks
+
       - uses: actions/checkout@v2
       - uses: actions/setup-java@v1
         with:
@@ -29,31 +30,46 @@ jobs:
         with:
           flutter-version: '2.10.4'
           channel: 'stable'
+
       - name: Create env file
         run: |
           touch .env
           echo FIREBASE_CURFOX_API_KEY=${{ secrets.FIREBASE_CURFOX_API_KEY }} >> .env
-          echo FIREBASE_MNG_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_JHATTA_CURFOX_APP_ID=${{ secrets.FIREBASE_JHATTA_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_REDBOX_CURFOX_APP_ID=${{ secrets.FIREBASE_REDBOX_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_ZEEBO_CURFOX_APP_ID=${{ secrets.FIREBASE_ZEEBO_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_VEGAYA_CURFOX_APP_ID=${{ secrets.FIREBASE_VEGAYA_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_DIANASIS_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIS_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_REDMAIL_CURFOX_APP_ID=${{ secrets.FIREBASE_REDMAIL_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_DEMO_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_CURFOX_APP_ID }} >> .env
           echo FIREBASE_CURFOX_PROJECT_ID=${{ secrets.FIREBASE_CURFOX_PROJECT_ID }} >> .env
           echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
           echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
+          echo FIREBASE_PARALLAX_CURFOX_APP_ID=${{ secrets.FIREBASE_PARALLAX_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_MNG_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DANFE_CURFOX_APP_ID=${{ secrets.FIREBASE_DANFE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_JHATTA_CURFOX_APP_ID=${{ secrets.FIREBASE_JHATTA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_VEGAYA_CURFOX_APP_ID=${{ secrets.FIREBASE_VEGAYA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DEMO_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_REDBOX_CURFOX_APP_ID=${{ secrets.FIREBASE_REDBOX_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_ZEEBO_CURFOX_APP_ID=${{ secrets.FIREBASE_ZEEBO_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DIANASIA_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_REDMAIL_CURFOX_APP_ID=${{ secrets.FIREBASE_REDMAIL_CURFOX_APP_ID }} >> .env
           cat .env
-      - run: flutter build apk --release -t lib/flavours/main_mngdelivery.dart --flavor mngdelivery
+
+      - run: flutter build apk --release -t lib/flavours/main_parallax.dart --flavor parallax
       - uses: BetaHuhn/do-spaces-action@v2
         with:
           access_key: ${{ secrets.DO_ACCESS_KEY}}
           secret_key: ${{ secrets.DO_SECRET_KEY }}
           space_name: ${{ secrets.DO_SPACE_NAME }}
           space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-mngdelivery-release.apk
+          source: build/app/outputs/flutter-apk/app-parallax-release.apk
           out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_danfe.dart --flavor danfe
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-danfe-release.apk
+          out_dir: apk
+
       - run: flutter build apk --release -t lib/flavours/main_jhatta.dart --flavor jhatta
       - uses: BetaHuhn/do-spaces-action@v2
         with:
@@ -63,42 +79,7 @@ jobs:
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-jhatta-release.apk
           out_dir: apk
-      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-demo-release.apk
-          out_dir: apk
-      - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redbox
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-redbox-release.apk
-          out_dir: apk
-      - run: flutter build apk --release -t lib/flavours/main_dianasia.dart --flavor dianasia
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-dianasia-release.apk
-          out_dir: apk
-      - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-zeebo-release.apk
-          out_dir: apk
+
       - run: flutter build apk --release -t lib/flavours/main_vegaya.dart --flavor vegaya
       - uses: BetaHuhn/do-spaces-action@v2
         with:
@@ -108,6 +89,47 @@ jobs:
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-vegaya-release.apk
           out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-demo-release.apk
+          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redbox
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-redbox-release.apk
+          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-zeebo-release.apk
+          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_dianasia.dart --flavor dianasia
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-dianasia-release.apk
+          out_dir: apk
+
       - run: flutter build apk --release -t lib/flavours/main_redmail.dart --flavor redmail
       - uses: BetaHuhn/do-spaces-action@v2
         with:
