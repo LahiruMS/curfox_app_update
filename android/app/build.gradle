@@ -62,16 +62,9 @@ android {
             versionName flutterVersionName
         }
 
-        jhattaDev {
+        parallax {
             dimension "app"
-            applicationId "com.curfox.jhatta.dev"
-            versionCode flutterVersionCode.toInteger()
-            versionName flutterVersionName
-        }
-
-        demo {
-            dimension "app"
-            applicationId "com.curfox.demo"
+            applicationId "com.curfox.parallax"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
@@ -81,12 +74,33 @@ android {
             applicationId "com.curfox.mngdelivery"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
-            flutter.target "lib/flavours/main_mngdelivery.dart"
+//            flutter.target "lib/flavours/main_mngdelivery.dart"
         }
 
-        jhatta {
+        danfe {
             dimension "app"
-            applicationId "com.curfox.jhattadriver"
+            applicationId "com.curfox.danfe"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+//        jhatta {
+//            dimension "app"
+//            applicationId "com.curfox.jhattadriver"
+//            versionCode flutterVersionCode.toInteger()
+//            versionName flutterVersionName
+//        }
+
+        vegaya {
+            dimension "app"
+            applicationId "com.curfox.vegaya"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        demo {
+            dimension "app"
+            applicationId "com.curfox.demo"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
@@ -108,13 +122,6 @@ android {
         dianasia {
             dimension "app"
             applicationId "com.curfox.dianasia"
-            versionCode flutterVersionCode.toInteger()
-            versionName flutterVersionName
-        }
-
-        vegaya {
-            dimension "app"
-            applicationId "com.curfox.vegaya"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
