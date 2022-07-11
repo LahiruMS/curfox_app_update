@@ -84,12 +84,12 @@ android {
             versionName flutterVersionName
         }
 
-//        jhatta {
-//            dimension "app"
-//            applicationId "com.curfox.jhattadriver"
-//            versionCode flutterVersionCode.toInteger()
-//            versionName flutterVersionName
-//        }
+        jhatta {
+            dimension "app"
+            applicationId "com.curfox.jhattadriver"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
 
         vegaya {
             dimension "app"
