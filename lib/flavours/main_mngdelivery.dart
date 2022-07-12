@@ -5,7 +5,7 @@ import 'main.dart';
 
 void main() {
   Widget configuredApp = AppConfig(
-    appDisplayName: "MNG",
+    appDisplayName: "MNG Rider",
     appLogo: "mng_logo",
     child: MyApp(),
   );

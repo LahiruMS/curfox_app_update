@@ -69,19 +69,19 @@ android {
             versionName flutterVersionName
         }
 
+        demo {
+            dimension "app"
+            applicationId "com.curfox.demo"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
         mngdelivery {
             dimension "app"
             applicationId "com.curfox.mngdelivery"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
 //            flutter.target "lib/flavours/main_mngdelivery.dart"
-        }
-
-        danfe {
-            dimension "app"
-            applicationId "com.curfox.danfe"
-            versionCode flutterVersionCode.toInteger()
-            versionName flutterVersionName
         }
 
         jhatta {
@@ -94,13 +94,6 @@ android {
         vegaya {
             dimension "app"
             applicationId "com.curfox.vegaya"
-            versionCode flutterVersionCode.toInteger()
-            versionName flutterVersionName
-        }
-
-        demo {
-            dimension "app"
-            applicationId "com.curfox.demo"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
@@ -129,6 +122,20 @@ android {
         redmail {
             dimension "app"
             applicationId "com.curfox.redmail"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        danfe {
+            dimension "app"
+            applicationId "com.curfox.danfe"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        emoverservice {
+            dimension "app"
+            applicationId "com.curfox.emoverservice"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
