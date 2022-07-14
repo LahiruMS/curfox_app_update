@@ -48,7 +48,7 @@ jobs:
           echo FIREBASE_DIANASIA_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIA_CURFOX_APP_ID }} >> .env
           echo FIREBASE_REDMAIL_CURFOX_APP_ID=${{ secrets.FIREBASE_REDMAIL_CURFOX_APP_ID }} >> .env
           echo FIREBASE_DANFE_CURFOX_APP_ID=${{ secrets.FIREBASE_DANFE_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_EMOVERSERVICe_CURFOX_APP_ID=${{ secrets.FIREBASE_EMOVERSERVICE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_EMOVERSERVICE_CURFOX_APP_ID=${{ secrets.FIREBASE_EMOVERSERVICE_CURFOX_APP_ID }} >> .env
           cat .env
 
 #      - run: flutter build appbundle -t lib/flavours/main_danfe.dart --flavor danfe
