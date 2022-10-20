@@ -139,6 +139,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        azoozexpress {
+            dimension "app"
+            applicationId "com.curfox.azoozexpress"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {
