@@ -55,6 +55,20 @@ android {
             versionName flutterVersionName
         }
 
+        parallaxdev {
+            dimension "app"
+            applicationId "com.curfox.parallax.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        demodev {
+            dimension "app"
+            applicationId "com.curfox.demo.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
         mngDev {
             dimension "app"
             applicationId "com.curfox.mng.dev"
