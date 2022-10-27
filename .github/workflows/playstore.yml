@@ -1,9 +1,9 @@
 name: CI Playstore
 
-on:
-  push:
-    branches:
-      - master
+#on:
+#  push:
+#    branches:
+#      - master
 
 jobs:
   build:
@@ -35,29 +35,31 @@ jobs:
         run: |
           touch .env
           echo FIREBASE_CURFOX_API_KEY=${{ secrets.FIREBASE_CURFOX_API_KEY }} >> .env
-          echo FIREBASE_MNG_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_JHATTA_CURFOX_APP_ID=${{ secrets.FIREBASE_JHATTA_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_REDBOX_CURFOX_APP_ID=${{ secrets.FIREBASE_REDBOX_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_ZEEBO_CURFOX_APP_ID=${{ secrets.FIREBASE_ZEEBO_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_VEGAYA_CURFOX_APP_ID=${{ secrets.FIREBASE_VEGAYA_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_DIANASIS_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIS_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_COMMONLINE_CURFOX_APP_ID=${{ secrets.FIREBASE_COMMONLINE_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_DEMO_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_CURFOX_APP_ID }} >> .env
           echo FIREBASE_CURFOX_PROJECT_ID=${{ secrets.FIREBASE_CURFOX_PROJECT_ID }} >> .env
           echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
           echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
+          echo FIREBASE_PARALLAX_CURFOX_APP_ID=${{ secrets.FIREBASE_PARALLAX_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DEMO_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_MNG_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_JHATTA_CURFOX_APP_ID=${{ secrets.FIREBASE_JHATTA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_VEGAYA_CURFOX_APP_ID=${{ secrets.FIREBASE_VEGAYA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_REDBOX_CURFOX_APP_ID=${{ secrets.FIREBASE_REDBOX_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_ZEEBO_CURFOX_APP_ID=${{ secrets.FIREBASE_ZEEBO_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DIANASIA_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_REDMAIL_CURFOX_APP_ID=${{ secrets.FIREBASE_REDMAIL_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DANFE_CURFOX_APP_ID=${{ secrets.FIREBASE_DANFE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_EMOVERSERVICE_CURFOX_APP_ID=${{ secrets.FIREBASE_EMOVERSERVICE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID }} >> .env
           cat .env
 
-      - run: flutter build appbundle -t lib/flavours/main_jhatta.dart --flavor jhatta
-
-      - name: Create service_account.json
-        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
-
-      - name: Playstore deploy
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: service_account.json
-          packageName: com.curfox.jhattadriver
-          releaseFiles: build/app/outputs/bundle/jhattaRelease/app-jhatta-release.aab
-          track: production
-          status: completed
+#      - run: flutter build appbundle -t lib/flavours/main_danfe.dart --flavor danfe
+#      - name: Create service_account.json
+#        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
+#      - name: Playstore deploy
+#        uses: r0adkll/upload-google-play@v1
+#        with:
+#          serviceAccountJson: service_account.json
+#          packageName: com.curfox.danfe
+#          releaseFiles: build/app/outputs/bundle/danfeRelease/app-danfe-release.aab
+#          track: production
+#          status: completed

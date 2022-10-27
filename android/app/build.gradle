@@ -33,7 +33,7 @@ apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
 
 android {
-    compileSdkVersion 31
+    compileSdkVersion 33
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -42,7 +42,7 @@ android {
     defaultConfig {
         applicationId "com.curfox.curfox"
         minSdkVersion 19
-        targetSdkVersion 31
+        targetSdkVersion 33
         multiDexEnabled true
     }
     flavorDimensions "app"
@@ -62,9 +62,9 @@ android {
             versionName flutterVersionName
         }
 
-        jhattaDev {
+        parallax {
             dimension "app"
-            applicationId "com.curfox.jhatta.dev"
+            applicationId "com.curfox.parallax"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
@@ -81,12 +81,19 @@ android {
             applicationId "com.curfox.mngdelivery"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
-            flutter.target "lib/flavours/main_mngdelivery.dart"
+//            flutter.target "lib/flavours/main_mngdelivery.dart"
         }
 
         jhatta {
             dimension "app"
             applicationId "com.curfox.jhattadriver"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        vegaya {
+            dimension "app"
+            applicationId "com.curfox.vegaya"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
@@ -112,16 +119,30 @@ android {
             versionName flutterVersionName
         }
 
-        vegaya {
+        redmail {
             dimension "app"
-            applicationId "com.curfox.vegaya"
+            applicationId "com.curfox.redmail"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
 
-        redmail {
+        danfe {
             dimension "app"
-            applicationId "com.curfox.redmail"
+            applicationId "com.curfox.danfe"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        emoverservice {
+            dimension "app"
+            applicationId "com.curfox.emoverservice"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        azoozexpress {
+            dimension "app"
+            applicationId "com.curfox.azoozexpress"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
