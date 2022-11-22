@@ -21,6 +21,7 @@ import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderDetail extends StatefulWidget {
@@ -199,12 +200,12 @@ class _OrderDetailState extends State<OrderDetail> {
                                         dynamic riderName = snapshot.data!.rider!.name.replaceAll(RegExp(' '), '+');
                                         String companyName = StateHelpers.businessSettings.companyName.replaceAll(RegExp(' '), '+');
                                         String trackingNumber = snapshot.data!.waybillNo.replaceAll(RegExp(' '), '+');
-                                        String message = "Hi+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
-                                        String url = "https://api.whatsapp.com/send/?phone=${snapshot.data!.customerPhone}&text=$message&type=phone_number&app_absent=0";
-                                        if (await canLaunchUrlString(url)) {
-                                          await launchUrlString(url);
+                                        String message = "Hi+,+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
+                                        String url = "https://api.whatsapp.com/send/?phone=${int.parse(snapshot.data!.customerPhone).toInt()}&text=$message&type=phone_number&app_absent=0";
+                                        if (await canLaunch(Uri.decodeComponent(url))) {
+                                          await launch(Uri.decodeComponent(url));
                                         } else {
-                                          throw 'Could not launch WhatsApp';
+                                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Whatsapp not installed")));
                                         }   
                                     },
                                     child: Icon(
