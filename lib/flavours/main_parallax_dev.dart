@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'parallax', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'PARALLAX_DEV');
+  mainCommon(tenant: 'parallax', apiUrl: ApiConfig.baseUrlDev, envTenantPrefix: 'PARALLAX_DEV');
   runApp(configuredApp);
 }
