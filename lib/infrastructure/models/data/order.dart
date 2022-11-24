@@ -13,6 +13,8 @@ class Order {
   final dynamic cod;
   final Status status;
   final OrderCity? city;
+  final OrderMerchant? merchant;
+  final OrderRider? rider;
   final dynamic remarks;
   final int riderSortIndex;
   final String createdAt;
@@ -30,6 +32,8 @@ class Order {
       required this.cod,
       required this.status,
       required this.city,
+      required this.merchant,
+      required this.rider,
       required this.remarks,
       required this.riderSortIndex,
       required this.createdAt,
@@ -48,6 +52,8 @@ class Order {
       cod: json['cod'],
       status: Status.fromJson(json['status']),
       city: json['destination_city'] != null ? OrderCity.fromJson(json['destination_city']) : null,
+      merchant: json['merchant_business'] != null ? OrderMerchant.fromJson(json['merchant_business']) : null,
+      rider: json['rider'] != null ? OrderRider.fromJson(json['rider']) : null,
       remarks: json['remark'],
       riderSortIndex: json['rider_sort_index'],
       createdAt: json['created_at'],
@@ -66,6 +72,30 @@ class OrderCity {
     return OrderCity(
       id: json['id'],
       name: json['name'],
+    );
+  }
+}
+
+class OrderMerchant {
+  final String name;
+
+  OrderMerchant({ required this.name});
+
+  factory OrderMerchant.fromJson(Map<String, dynamic> json) {
+    return OrderMerchant(
+      name: json['business_name'],
+    );
+  }
+}
+
+class OrderRider {
+  final String name;
+
+  OrderRider({required this.name});
+
+  factory OrderRider.fromJson(Map<String, dynamic> json) {
+    return OrderRider(
+      name: json['first_name'],
     );
   }
 }
