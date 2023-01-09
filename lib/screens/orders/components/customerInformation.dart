@@ -28,30 +28,54 @@ class CustomerInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String statusKey = order!.status.key;
+    bool isPickup = statusKey == 'key_5';
     return Column(
       children: [
         Text(
           order!.waybillNo,
           style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w900),
         ),
-        SizedBox(height: 25),
+        SizedBox(height: 15),
         buildInfoRow("Date", order!.updatedAt.substring(0, 10)),
         SizedBox(height: 5),
-        buildInfoRow("Customer Name", order!.customerName),
-        SizedBox(height: 5),
-        buildInfoRow("Delivery \nAddress", order!.customerAddress),
-        SizedBox(height: 5),
-        GestureDetector(
-          onTap: () {
-            launch("tel://${order!.customerPhone}");
-          },
-          child: buildInfoRow("Phone Number", order!.customerPhone),
+        isPickup? 
+        Column(
+          children: [
+            buildInfoRow("Merchant Name", order!.merchant!.name),
+            SizedBox(height: 5),
+            buildInfoRow("Pickup \nAddress", order!.merchant!.address),
+            SizedBox(height: 5),
+            GestureDetector(
+              onTap: () {
+                launch("tel://${order!.merchant!.phone}");
+              },
+              child: buildInfoRow("Phone Number", order!.merchant!.phone),
+            ),
+            SizedBox(height: 5),
+            buildInfoRow("City", order!.merchant!.city),
+            SizedBox(height: 5),
+          ],
+        )
+        : Column(
+          children: [
+            buildInfoRow("Customer Name", order!.customerName),
+            SizedBox(height: 5),
+            buildInfoRow("Delivery \nAddress", order!.customerAddress),
+            SizedBox(height: 5),
+            GestureDetector(
+              onTap: () {
+                launch("tel://${order!.customerPhone}");
+              },
+              child: buildInfoRow("Phone Number", order!.customerPhone),
+            ),
+            SizedBox(height: 5),
+            buildInfoRow("City", order!.city!.name),
+            SizedBox(height: 5),
+            buildInfoRow("Order COD Value", 'Rs. ${order!.cod.toString()}'),
+            SizedBox(height: 5),
+          ],
         ),
-        SizedBox(height: 5),
-        buildInfoRow("City", order!.city!.name),
-        SizedBox(height: 5),
-        buildInfoRow("Order COD Value", 'Rs. ${order!.cod.toString()}'),
-        SizedBox(height: 5),
       ],
     );
   }
