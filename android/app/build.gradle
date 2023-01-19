@@ -160,6 +160,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        llkexpress {
+            dimension "app"
+            applicationId "com.curfox.llkexpress"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {

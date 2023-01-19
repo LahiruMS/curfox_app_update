@@ -50,6 +50,7 @@ jobs:
           echo FIREBASE_DANFE_CURFOX_APP_ID=${{ secrets.FIREBASE_DANFE_CURFOX_APP_ID }} >> .env
           echo FIREBASE_EMOVERSERVICE_CURFOX_APP_ID=${{ secrets.FIREBASE_EMOVERSERVICE_CURFOX_APP_ID }} >> .env
           echo FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_LLKEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_LLKEXPRESS_CURFOX_APP_ID }} >> .env
           cat .env
 
       - run: flutter build apk --release -t lib/flavours/main_parallax.dart --flavor parallax
@@ -170,4 +171,14 @@ jobs:
           space_name: ${{ secrets.DO_SPACE_NAME }}
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-azoozexpress-release.apk
+          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_llkexpress.dart --flavor llkexpress
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-llkexpress-release.apk
           out_dir: apk
