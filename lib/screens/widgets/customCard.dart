@@ -1,7 +1,5 @@
-
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../helpers/colors.dart';
 
 class CustomCard extends StatelessWidget {
   const CustomCard({Key? key, required this.padding, required this.child}) : super(key: key);

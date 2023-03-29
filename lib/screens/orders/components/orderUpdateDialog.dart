@@ -1,13 +1,13 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/delivery.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/partialDelivery.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/return.dart';
+import 'package:curfox_app/screens/widgets/customDropdown.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import '../../../helpers/colors.dart';
-import '../../../helpers/constants.dart';
-import '../../widgets/customDropdown.dart';
-import '../../widgets/roundedButton.dart';
-import '../mixins/commonFunctions.dart';
-import '../statusUpdate/delivery.dart';
-import '../statusUpdate/partialDelivery.dart';
-import '../statusUpdate/return.dart';
 
 class OrderUpdateDialog extends StatefulWidget {
   const OrderUpdateDialog({Key? key, required this.orderStatusKey, required this.selectedWaybills, required this.refresh}) : super(key: key);

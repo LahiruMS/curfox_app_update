@@ -1,6 +1,6 @@
+import 'package:curfox_app/helpers/appConfig.dart';
+import 'package:curfox_app/infrastructure/services/apiConfig.dart';
 import 'package:flutter/material.dart';
-import '../helpers/appConfig.dart';
-import '../infrastructure/services/apiConfig.dart';
 import 'main.dart';
 
 void main() {
@@ -10,7 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(
-      tenant: 'mng', apiUrl: ApiConfig.baseUrlDev, envTenantPrefix: 'MNG_DEV');
+  mainCommon(tenant: 'mng', apiUrl: ApiConfig.baseUrlDev, envTenantPrefix: 'MNG_DEV');
   runApp(configuredApp);
 }

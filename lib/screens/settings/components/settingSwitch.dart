@@ -1,7 +1,5 @@
-
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../helpers/colors.dart';
 
 class SettingSwitch extends StatefulWidget {
   const SettingSwitch({Key? key, required this.title, required this.settingKey, required this.onChanged, required this.appSettings}) : super(key: key);

@@ -1,6 +1,6 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/screens/orders/components/circleDone.dart';
 import 'package:flutter/material.dart';
-import '../../../../helpers/colors.dart';
-import '../../components/circleDone.dart';
 
 class PartialDelivery extends StatelessWidget {
   const PartialDelivery({Key? key}) : super(key: key);

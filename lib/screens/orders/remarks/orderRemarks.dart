@@ -1,17 +1,17 @@
 import 'dart:async';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/infrastructure/models/data/orderReview.dart';
+import 'package:curfox_app/infrastructure/services/orderService.dart';
+import 'package:curfox_app/screens/orders/remarks/components/tag.dart';
+import 'package:curfox_app/screens/widgets/customAppbar.dart';
+import 'package:curfox_app/screens/widgets/alertDialog.dart';
+import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:lottie/lottie.dart';
-import '../../../helpers/colors.dart';
-import '../../../helpers/constants.dart';
-import '../../../infrastructure/models/data/orderReview.dart';
-import '../../../infrastructure/services/orderService.dart';
-import '../../widgets/alertDialog.dart';
-import '../../widgets/customAppbar.dart';
-import '../../widgets/loadingIndicator.dart';
 import 'components/remark.dart';
-import 'components/tag.dart';
 
 class OrderReviews extends StatefulWidget {
   const OrderReviews({Key? key, required this.orderID}) : super(key: key);

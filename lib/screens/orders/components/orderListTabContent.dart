@@ -1,18 +1,17 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/infrastructure/models/data/order.dart';
+import 'package:curfox_app/infrastructure/services/orderService.dart';
+import 'package:curfox_app/screens/widgets/OrderRow.dart';
+import 'package:curfox_app/screens/widgets/noDataComponent.dart';
+import 'package:curfox_app/screens/orders/components/orderUpdateDialog.dart';
+import 'package:curfox_app/screens/widgets/alertDialog.dart';
+import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
+import 'package:curfox_app/screens/widgets/paginationBar.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import '../../../helpers/colors.dart';
-import '../../../helpers/constants.dart';
-import '../../../helpers/stateHelpers.dart';
-import '../../../infrastructure/models/data/order.dart';
-import '../../../infrastructure/services/orderService.dart';
-import '../../widgets/OrderRow.dart';
-import '../../widgets/alertDialog.dart';
-import '../../widgets/loadingIndicator.dart';
-import '../../widgets/noDataComponent.dart';
-import '../../widgets/paginationBar.dart';
-import '../../widgets/roundedButton.dart';
-import 'orderUpdateDialog.dart';
-
 
 class OrderListTabContent extends StatefulWidget {
   const OrderListTabContent({Key? key, required this.orderStatusKey, this.allOrders = false, required this.showDetailedInfo, required this.filterQuery}) : super(key: key);

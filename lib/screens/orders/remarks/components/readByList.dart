@@ -1,5 +1,5 @@
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import '../../../../helpers/colors.dart';
 
 class ReadByList extends StatefulWidget {
   const ReadByList({Key? key, required this.readByList}) : super(key: key);

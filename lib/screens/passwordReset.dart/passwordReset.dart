@@ -1,7 +1,7 @@
+import 'package:curfox_app/infrastructure/services/authService.dart';
+import 'package:curfox_app/screens/widgets/alertDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import '../../infrastructure/services/authService.dart';
-import '../widgets/alertDialog.dart';
 
 class PasswordResetScreen extends StatefulWidget {
   const PasswordResetScreen({Key? key}) : super(key: key);

@@ -6,13 +6,7 @@ class Status {
   final String createdAt;
   final String updatedAt;
 
-  Status(
-      {required this.key,
-      required this.name,
-      required this.description,
-      required this.color,
-      required this.createdAt,
-      required this.updatedAt});
+  Status({required this.key, required this.name, required this.description, required this.color, required this.createdAt, required this.updatedAt});
 
   factory Status.fromJson(Map<String, dynamic> json) => _$StatusFromJson(json);
 }

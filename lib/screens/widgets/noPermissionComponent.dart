@@ -1,6 +1,6 @@
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import '../../helpers/colors.dart';
 
 class NoPermissionComponent extends StatelessWidget {
   const NoPermissionComponent({Key? key}) : super(key: key);

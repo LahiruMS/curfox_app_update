@@ -1,3 +1,4 @@
+
 import 'package:curfox_app/infrastructure/models/data/status.dart';
 
 class Order {
@@ -50,12 +51,8 @@ class Order {
       customerPhone: json['customer_phone'],
       cod: json['cod'],
       status: Status.fromJson(json['status']),
-      city: json['destination_city'] != null
-          ? OrderCity.fromJson(json['destination_city'])
-          : null,
-      merchant: json['merchant_business'] != null
-          ? OrderMerchant.fromJson(json['merchant_business'])
-          : null,
+      city: json['destination_city'] != null ? OrderCity.fromJson(json['destination_city']) : null,
+      merchant: json['merchant_business'] != null ? OrderMerchant.fromJson(json['merchant_business']) : null,
       rider: json['rider'] != null ? OrderRider.fromJson(json['rider']) : null,
       remarks: json['remark'],
       riderSortIndex: json['rider_sort_index'],
@@ -81,22 +78,12 @@ class OrderCity {
 
 class OrderMerchant {
   final String name;
-  final String address;
-  final String phone;
-  final String city;
 
-  OrderMerchant(
-      {required this.name,
-      required this.address,
-      required this.phone,
-      required this.city});
+  OrderMerchant({ required this.name});
 
   factory OrderMerchant.fromJson(Map<String, dynamic> json) {
     return OrderMerchant(
       name: json['business_name'],
-      address: json['pickup_address'],
-      phone: json['business_phone'],
-      city: json['business_city']['name'],
     );
   }
 }

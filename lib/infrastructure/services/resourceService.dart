@@ -9,8 +9,7 @@ class ResourceService {
   static const _reasonResource = '/admin/reason';
 
   static Future<List<Warehouse>> fetchAssignedWarehouses(filterQuery) async {
-    final response = await ApiService.get(
-        '$_warehouseResource/assigned-warehouses?$filterQuery', 200);
+    final response = await ApiService.get('$_warehouseResource/assigned-warehouses?$filterQuery', 200);
     try {
       List data = response["data"];
       return data.map((data) => Warehouse.fromJson(data)).toList();
@@ -30,8 +29,7 @@ class ResourceService {
   }
 
   static Future<List<Reason>> fetchReasonList(String key) async {
-    final response = await ApiService.get(
-        '$_reasonResource/status?status_key=$key&noPagination', 200);
+    final response = await ApiService.get('$_reasonResource/status?status_key=$key&noPagination', 200);
     try {
       List responseData = response['data'];
       return responseData.map((data) => Reason.fromJson(data)).toList();

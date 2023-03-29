@@ -1,29 +1,26 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:curfox_app/helpers/cacheService.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/helpers/mixins.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
-import '../../helpers/cacheService.dart';
-import '../../helpers/constants.dart';
-import '../../helpers/mixins.dart';
-import 'apiConfig.dart';
 import 'package:http_parser/http_parser.dart';
+import 'apiConfig.dart';
 
 class ApiService {
-  static Future<dynamic> get(String path, int successStatusCode,
-      {dynamic onSuccess}) async {
-    final url = Uri.parse('${ApiConfig.baseUrlDev}$path');
-    return await apiCall(() async {
-      return await http.get(
-        url,
-        headers: await buildHeaders(),
-      );
-    }, successStatusCode, onSuccess);
+
+  static Future<dynamic> get(String path, int successStatusCode, { dynamic onSuccess }) async {
+      final url = Uri.parse('${ApiConfig.baseUrl}$path');
+      return await apiCall(() async {
+        return await http.get(
+          url,
+          headers: await buildHeaders(),
+        );
+      }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> post(
-      String path, int successStatusCode, dynamic payload,
-      {dynamic onSuccess, formData = false, file}) async {
-    final url = Uri.parse('${ApiConfig.baseUrlDev}$path');
+  static Future<dynamic> post(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
         return await multipartRequest('POST', url, payload, file);
@@ -37,10 +34,8 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> put(
-      String path, int successStatusCode, dynamic payload,
-      {dynamic onSuccess, formData = false, file}) async {
-    final url = Uri.parse('${ApiConfig.baseUrlDev}$path');
+  static Future<dynamic> put(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
         return await multipartRequest('PUT', url, payload, file);
@@ -54,9 +49,8 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> delete(String path, int successStatusCode,
-      {dynamic onSuccess}) async {
-    final url = Uri.parse('${ApiConfig.baseUrlDev}$path');
+  static Future<dynamic> delete(String path, int successStatusCode, { dynamic onSuccess }) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       return await http.delete(
         url,
@@ -65,8 +59,7 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> apiCall(
-      Function httpRequest, int successStatusCode, dynamic onSuccess) async {
+  static Future<dynamic> apiCall(Function httpRequest, int successStatusCode, dynamic onSuccess ) async {
     try {
       final response = await httpRequest();
       Map<String, dynamic> responseJson = json.decode(response.body);
@@ -111,4 +104,5 @@ class ApiService {
     dynamic streamedResponse = await request.send();
     return await http.Response.fromStream(streamedResponse);
   }
+
 }

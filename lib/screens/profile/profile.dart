@@ -1,12 +1,12 @@
 import 'dart:convert';
+import 'package:curfox_app/helpers/appConfig.dart';
+import 'package:curfox_app/helpers/cacheService.dart';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/screens/login/login.dart';
+import 'package:curfox_app/screens/widgets/customAppbar.dart';
+import 'package:curfox_app/screens/warehouses/warehouseList.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../../helpers/appConfig.dart';
-import '../../helpers/cacheService.dart';
-import '../../helpers/colors.dart';
-import '../login/login.dart';
-import '../warehouses/warehouseList.dart';
-import '../widgets/customAppbar.dart';
 
 class Profile extends StatefulWidget {
   const Profile({Key? key}) : super(key: key);

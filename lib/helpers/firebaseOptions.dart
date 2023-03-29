@@ -45,8 +45,7 @@ class DefaultFirebaseOptions {
       messagingSenderId: dotenv.env['FIREBASE_CURFOX_FCM_SENDER_ID']!,
       projectId: dotenv.env['FIREBASE_CURFOX_PROJECT_ID']!,
       storageBucket: dotenv.env['FIREBASE_CURFOX_BUCKET']!,
-      iosClientId:
-          '867257560155-2qf101m57t3anp5thggdlth3ie03hole.apps.googleusercontent.com',
+      iosClientId: '867257560155-2qf101m57t3anp5thggdlth3ie03hole.apps.googleusercontent.com',
       iosBundleId: 'com.curfox.curfox',
     );
   }

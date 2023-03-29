@@ -1,38 +1,31 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:curfox_app/helpers/firebaseOptions.dart';
+import 'package:curfox_app/infrastructure/models/data/setting/orderSetting.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:curfox_app/helpers/appConfig.dart';
+import 'package:curfox_app/helpers/appHttpOverrides.dart';
+import 'package:curfox_app/helpers/cacheService.dart';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/infrastructure/services/apiConfig.dart';
+import 'package:curfox_app/infrastructure/models/data/setting/businessSetting.dart';
+import 'package:curfox_app/infrastructure/services/authService.dart';
+import 'package:curfox_app/infrastructure/services/fcmService.dart';
+import 'package:curfox_app/infrastructure/services/settingService.dart';
+import 'package:curfox_app/screens/homePage/homePage.dart';
+import 'package:curfox_app/screens/login/login.dart';
+import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import '../helpers/appConfig.dart';
-import '../helpers/appHttpOverrides.dart';
-import '../helpers/cacheService.dart';
-import '../helpers/colors.dart';
-import '../helpers/firebaseOptions.dart';
-import '../helpers/stateHelpers.dart';
-import '../infrastructure/models/data/setting/businessSetting.dart';
-import '../infrastructure/models/data/setting/orderSetting.dart';
-import '../infrastructure/services/apiConfig.dart';
-import '../infrastructure/services/authService.dart';
-import '../infrastructure/services/fcmService.dart';
-import '../infrastructure/services/settingService.dart';
-import '../screens/homePage/homePage.dart';
-import '../screens/login/login.dart';
-import '../screens/widgets/loadingIndicator.dart';
 
-void mainCommon(
-    {required String tenant,
-    required String apiUrl,
-    required String envTenantPrefix}) async {
+void mainCommon({required String tenant, required String apiUrl, required String envTenantPrefix}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
   await dotenv.load(fileName: ".env");
-  await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.getCurrentPlatform(envTenantPrefix));
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform(envTenantPrefix));
   ApiConfig.baseUrl = apiUrl;
-  // ApiConfig.tenant = "mng";
   ApiConfig.tenant = tenant;
-
   String? appSettings = await CacheService.getAppSettings();
   if (appSettings != null) StateHelpers.appSettings = jsonDecode(appSettings);
   if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
@@ -78,10 +71,8 @@ class MyApp extends StatelessWidget {
       title: appName,
       theme: ThemeData(
         colorScheme: ThemeData().colorScheme.copyWith(
-              primary: AppColors.primary,
-            ),
-            //bellow is newly added by me
-        visualDensity: VisualDensity.adaptivePlatformDensity,
+          primary: AppColors.primary,
+        ),
       ),
       home: FutureBuilder<bool>(
         future: checkLoginStatus(),

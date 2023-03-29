@@ -1,8 +1,7 @@
 import 'dart:io';
-import '../models/data/order.dart';
-import '../models/data/orderReview.dart';
-import 'apiService.dart';
-
+import 'package:curfox_app/infrastructure/models/data/order.dart';
+import 'package:curfox_app/infrastructure/services/apiService.dart';
+import 'package:curfox_app/infrastructure/models/data/orderReview.dart';
 
 class OrderService {
   static String _orderPath = "/admin/order";

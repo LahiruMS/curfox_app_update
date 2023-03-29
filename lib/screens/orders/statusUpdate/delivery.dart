@@ -1,18 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
-
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/screens/orders/components/layout.dart';
+import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox_app/screens/widgets/alertDialog.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:signature/signature.dart';
-
-import '../../../helpers/colors.dart';
-import '../../widgets/alertDialog.dart';
-import '../../widgets/roundedButton.dart';
-import '../components/layout.dart';
-import '../mixins/commonFunctions.dart';
-
+import 'package:path_provider/path_provider.dart';
 
 class OrderDelivery extends StatefulWidget {
   const OrderDelivery({Key? key, required this.waybillNos, required this.refresh, required this.deliveryKey}) : super(key: key);

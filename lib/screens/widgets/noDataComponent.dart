@@ -1,6 +1,6 @@
+import 'package:curfox_app/helpers/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import '../../helpers/constants.dart';
 
 class NoDataComponent extends StatelessWidget {
   const NoDataComponent({Key? key, this.orderStatusKey = 'All', required this.animationFile, this.text = ''}) : super(key: key);

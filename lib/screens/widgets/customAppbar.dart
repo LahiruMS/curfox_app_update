@@ -1,8 +1,8 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/stateHelpers.dart';
-import '../homePage/homePage.dart';
 
 AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon = true, required Function onBackPressed, bool showFilters = false, dynamic scaffoldKey}) {
   return AppBar(

@@ -1,16 +1,15 @@
-
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/infrastructure/models/data/reason.dart';
+import 'package:curfox_app/infrastructure/services/resourceService.dart';
+import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox_app/screens/widgets/customDropdown.dart';
+import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-
-import '../../../helpers/colors.dart';
-import '../../../helpers/constants.dart';
-import '../../../infrastructure/models/data/reason.dart';
-import '../../../infrastructure/services/resourceService.dart';
-import '../../widgets/customDropdown.dart';
-import '../../widgets/loadingIndicator.dart';
-import '../../widgets/roundedButton.dart';
 import '../components/layout.dart';
-import '../mixins/commonFunctions.dart';
+
 
 class OrderReturn extends StatefulWidget {
   const OrderReturn({Key? key, required this.waybillNos, required this.refresh}) : super(key: key);

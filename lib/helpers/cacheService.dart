@@ -33,7 +33,7 @@ class CacheService {
   }
 
   static Future<String?> getUserPassword() async {
-    final storage = FlutterSecureStorage();
+    final storage = new FlutterSecureStorage();
     return await storage.read(key: 'userPassword');
   }
 
@@ -43,7 +43,7 @@ class CacheService {
   }
 
   static Future<String?> getAppSettings() async {
-    final storage = FlutterSecureStorage();
+    final storage = new FlutterSecureStorage();
     return await storage.read(key: 'appSettings');
   }
 }

@@ -4,8 +4,7 @@ class Payment {
 
   Payment(this.id, this.name);
 
-  factory Payment.fromJson(Map<String, dynamic> json) =>
-      _$PaymentFromJson(json);
+  factory Payment.fromJson(Map<String, dynamic> json) => _$PaymentFromJson(json);
 }
 
 Payment _$PaymentFromJson(Map<String, dynamic> json) {

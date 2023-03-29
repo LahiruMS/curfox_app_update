@@ -7,11 +7,9 @@ class OrderRemark {
   final List<dynamic> tags;
   final String createdAt;
 
-  OrderRemark(this.id, this.orderID, this.remark, this.remarkedBy, this.readBy,
-      this.tags, this.createdAt);
+  OrderRemark(this.id, this.orderID, this.remark, this.remarkedBy, this.readBy, this.tags, this.createdAt);
 
-  factory OrderRemark.fromJson(Map<String, dynamic> json) =>
-      _$OrderReviewFromJson(json);
+  factory OrderRemark.fromJson(Map<String, dynamic> json) => _$OrderReviewFromJson(json);
 }
 
 OrderRemark _$OrderReviewFromJson(Map<String, dynamic> json) {

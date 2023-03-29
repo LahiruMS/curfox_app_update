@@ -1,9 +1,9 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/infrastructure/models/data/order.dart';
+import 'package:curfox_app/screens/orders/orderDetails.dart';
+import 'package:curfox_app/screens/orders/remarks/orderRemarks.dart';
 import 'package:flutter/material.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/constants.dart';
-import '../../infrastructure/models/data/order.dart';
-import '../orders/orderDetails.dart';
-import '../orders/remarks/orderRemarks.dart';
 
 class OrderRow extends StatefulWidget {
   const OrderRow({Key? key, required this.order, this.showDetailedInfo = false, required this.submitSelected, required this.selectedWaybills, required this.setSelectedWaybills}) : super(key: key);

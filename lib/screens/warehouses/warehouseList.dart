@@ -1,8 +1,9 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/infrastructure/services/resourceService.dart';
+import 'package:curfox_app/screens/widgets/customAppbar.dart';
+import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
-import '../../helpers/colors.dart';
-import '../../infrastructure/services/resourceService.dart';
-import '../widgets/customAppbar.dart';
-import '../widgets/loadingIndicator.dart';
+
 import 'components/WarehouseImageComponent.dart';
 
 class WarehouseList extends StatefulWidget {

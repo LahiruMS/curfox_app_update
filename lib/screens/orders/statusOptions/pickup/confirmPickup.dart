@@ -1,8 +1,8 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
-import '../../../../helpers/colors.dart';
-import '../../../../helpers/constants.dart';
-import '../../../widgets/roundedButton.dart';
-import '../../mixins/commonFunctions.dart';
 
 class ConfirmPickup extends StatelessWidget {
   const ConfirmPickup({Key? key, required this.waybillNo, required this.refresh, this.progress}) : super(key: key);

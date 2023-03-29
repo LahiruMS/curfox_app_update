@@ -1,6 +1,4 @@
-
-
-import 'colors.dart';
+import 'package:curfox_app/helpers/colors.dart';
 
 class Constants {
   static final orderKeys = {

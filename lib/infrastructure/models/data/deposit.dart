@@ -10,11 +10,9 @@ class Deposit {
   final dynamic transactionNo;
   final dynamic depositDate;
 
-  Deposit(this.id, this.refNo, this.depositAmount, this.commission, this.status,
-      this.isReversed, this.transactionNo, this.depositDate);
+  Deposit(this.id, this.refNo, this.depositAmount, this.commission, this.status, this.isReversed, this.transactionNo, this.depositDate);
 
-  factory Deposit.fromJson(Map<String, dynamic> json) =>
-      _$DepositFromJson(json);
+  factory Deposit.fromJson(Map<String, dynamic> json) => _$DepositFromJson(json);
 }
 
 Deposit _$DepositFromJson(Map<String, dynamic> json) {
@@ -25,7 +23,7 @@ Deposit _$DepositFromJson(Map<String, dynamic> json) {
     json['commission'],
     Status.fromJson(json['status']),
     json['is_reversed_deposit'],
-    json['transaction_number'],
+    json['transaction_number'] ,
     json['deposit_date'],
   );
 }

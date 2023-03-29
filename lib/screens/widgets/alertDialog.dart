@@ -1,15 +1,13 @@
-import 'package:cool_alert/cool_alert.dart';
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import '../../helpers/colors.dart';
+import 'package:cool_alert/cool_alert.dart';
 
-Future showCoolAlert(BuildContext context, bool success, String alertMessage,
-    {autoCloseDuration = 1900}) async {
+Future showCoolAlert(BuildContext context, bool success, String alertMessage, { autoCloseDuration = 1900 }) async {
   await CoolAlert.show(
     context: context,
     text: alertMessage,
     title: "",
-    autoCloseDuration:
-        Duration(milliseconds: success ? autoCloseDuration : 1800),
+    autoCloseDuration: Duration(milliseconds: success ? autoCloseDuration : 1800),
     backgroundColor: Colors.transparent,
     lottieAsset: "assets/animations/${success ? "success" : "error"}.json",
     iconHeight: success ? 140 : 120,

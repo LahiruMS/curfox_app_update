@@ -1,7 +1,5 @@
-
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../helpers/colors.dart';
 
 class SettingButton extends StatefulWidget {
   const SettingButton({Key? key, required this.title, required this.onClick}) : super(key: key);

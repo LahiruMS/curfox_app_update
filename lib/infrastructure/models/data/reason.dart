@@ -2,7 +2,7 @@ class Reason {
   final String name;
   final String description;
 
-  Reason(this.name, this.description);
+  Reason(this.name,this.description);
 
   factory Reason.fromJson(Map<String, dynamic> json) => _$ReasonFromJson(json);
 }

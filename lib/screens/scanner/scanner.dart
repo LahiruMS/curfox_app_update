@@ -1,5 +1,17 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/infrastructure/models/data/order.dart';
+import 'package:curfox_app/infrastructure/services/orderService.dart';
 import 'package:curfox_app/screens/homePage/homePage.dart';
+import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/delivery.dart';
+import 'package:curfox_app/screens/widgets/customAppbar.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/partialDelivery.dart';
+import 'package:curfox_app/screens/widgets/alertDialog.dart';
+import 'package:curfox_app/screens/widgets/rearButton.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
@@ -8,18 +20,6 @@ import 'package:lottie/lottie.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vibration/vibration.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/constants.dart';
-import '../../helpers/stateHelpers.dart';
-import '../../infrastructure/models/data/order.dart';
-import '../../infrastructure/services/orderService.dart';
-import '../orders/mixins/commonFunctions.dart';
-import '../orders/statusUpdate/delivery.dart';
-import '../orders/statusUpdate/partialDelivery.dart';
-import '../widgets/alertDialog.dart';
-import '../widgets/customAppbar.dart';
-import '../widgets/rearButton.dart';
-import '../widgets/roundedButton.dart';
 
 class Scanner extends StatefulWidget {
   const Scanner({Key? key, required this.scanType}) : super(key: key);

@@ -1,20 +1,19 @@
 import 'dart:convert';
+import 'package:curfox_app/helpers/cacheService.dart';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/infrastructure/services/orderService.dart';
+import 'package:curfox_app/screens/homePage/homePage.dart';
+import 'package:curfox_app/screens/settings/components/SettingButton.dart';
+import 'package:curfox_app/screens/settings/components/header.dart';
+import 'package:curfox_app/screens/settings/components/settingSwitch.dart';
+import 'package:curfox_app/screens/widgets/customAppbar.dart';
+import 'package:curfox_app/screens/widgets/alertDialog.dart';
+import 'package:curfox_app/screens/widgets/customCard.dart';
+import 'package:curfox_app/screens/widgets/rearButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
-import '../../helpers/cacheService.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/stateHelpers.dart';
-import '../../infrastructure/services/orderService.dart';
-import '../homePage/homePage.dart';
-import '../widgets/alertDialog.dart';
-import '../widgets/customAppbar.dart';
-import '../widgets/customCard.dart';
-import '../widgets/rearButton.dart';
-import 'components/SettingButton.dart';
-import 'components/header.dart';
-import 'components/settingSwitch.dart';
-
 
 class Settings extends StatefulWidget {
   const Settings({Key? key}) : super(key: key);

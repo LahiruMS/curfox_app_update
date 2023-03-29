@@ -5,14 +5,12 @@ class OrderSetting {
   final bool truckDriverEnabled;
   final int? truckDriverRole;
   final String? truckDriverRoleName;
-  final bool pickupRiderDeliveryEnabled;
 
-  OrderSetting({required this.waybillSetting, required this.originCityFreeze, required this.sameDayReschedule, required this.truckDriverEnabled, required this.truckDriverRole, required this.truckDriverRoleName, required this.pickupRiderDeliveryEnabled});
+  OrderSetting({required this.waybillSetting, required this.originCityFreeze, required this.sameDayReschedule, required this.truckDriverEnabled, required this.truckDriverRole, required this.truckDriverRoleName});
 
   factory OrderSetting.fromJson(Map<String, dynamic> json) {
     return OrderSetting(
       waybillSetting: WaybillSetting.fromJson(json['waybill_setting']),
-      pickupRiderDeliveryEnabled: json['deliver_by_pickup_rider'],
       originCityFreeze: json['origin_city_freeze'],
       sameDayReschedule: json['same_day_reschedule'],
       truckDriverEnabled: json['truck_driver_enabled'],

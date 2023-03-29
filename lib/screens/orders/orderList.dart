@@ -1,12 +1,12 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/screens/homePage/homePage.dart';
+import 'package:curfox_app/screens/widgets/customAppbar.dart';
+import 'package:curfox_app/screens/orders/components/orderListTabContent.dart';
+import 'package:curfox_app/screens/widgets/filters.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/constants.dart';
-import '../../helpers/stateHelpers.dart';
-import '../homePage/homePage.dart';
-import '../widgets/customAppbar.dart';
-import '../widgets/filters.dart';
-import 'components/orderListTabContent.dart';
 
 
 class OrderList extends StatefulWidget {

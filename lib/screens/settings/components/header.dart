@@ -1,7 +1,5 @@
-
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../helpers/colors.dart';
 
 class Header extends StatelessWidget {
   const Header({Key? key, required this.title, required this.icon}) : super(key: key);

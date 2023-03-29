@@ -6,11 +6,9 @@ class Warehouse {
   final String primaryEmail;
   final String primaryAddress;
 
-  Warehouse(this.id, this.refNo, this.name, this.isAgent, this.primaryEmail,
-      this.primaryAddress);
+  Warehouse(this.id, this.refNo, this.name, this.isAgent, this.primaryEmail, this.primaryAddress);
 
-  factory Warehouse.fromJson(Map<String, dynamic> json) =>
-      _$WarehouseFromJson(json);
+  factory Warehouse.fromJson(Map<String, dynamic> json) => _$WarehouseFromJson(json);
 }
 
 Warehouse _$WarehouseFromJson(Map<String, dynamic> json) {

@@ -1,9 +1,9 @@
 import 'dart:io';
+import 'package:curfox_app/infrastructure/models/app/callbacks.dart';
 import 'package:flutter/material.dart';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/infrastructure/models/app/menuItem.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../helpers/colors.dart';
-import '../../infrastructure/models/app/callbacks.dart';
-import '../../infrastructure/models/app/menuItem.dart';
 import 'modalBottomSheet.dart';
 
 showImagePickerOptions(BuildContext context, FileCallback setImage) {

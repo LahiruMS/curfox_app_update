@@ -1,10 +1,10 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/delivery.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/partialDelivery.dart';
+import 'package:curfox_app/screens/orders/statusUpdate/return.dart';
+import 'package:curfox_app/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
-import '../../../../helpers/colors.dart';
-import '../../../../helpers/constants.dart';
-import '../../../widgets/roundedButton.dart';
-import '../../statusUpdate/delivery.dart';
-import '../../statusUpdate/partialDelivery.dart';
-import '../../statusUpdate/return.dart';
 
 class DeliveryPending extends StatelessWidget {
   const DeliveryPending({Key? key, required this.waybillNo, required this.refresh, this.progress}) : super(key: key);

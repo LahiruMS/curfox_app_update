@@ -1,9 +1,9 @@
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/infrastructure/models/data/orderReview.dart';
 import 'package:curfox_app/screens/orders/remarks/components/readByList.dart';
 import 'package:curfox_app/screens/orders/remarks/components/tag.dart';
 import 'package:flutter/material.dart';
-import '../../../../helpers/colors.dart';
-import '../../../../helpers/constants.dart';
-import '../../../../infrastructure/models/data/orderReview.dart';
 
 class OrderReviewComponent extends StatelessWidget {
   const OrderReviewComponent({Key? key, required this.review, required this.restorePostButton, required this.heightPercentage, required this.onTap}) : super(key: key);

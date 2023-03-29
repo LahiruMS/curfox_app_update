@@ -1,6 +1,6 @@
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import '../../helpers/colors.dart';
 import 'customDropdown.dart';
 
 class PaginationBar extends StatelessWidget {

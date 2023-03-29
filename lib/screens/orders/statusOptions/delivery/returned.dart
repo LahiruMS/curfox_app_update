@@ -1,5 +1,5 @@
+import 'package:curfox_app/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import '../../../../helpers/colors.dart';
 
 class Returned extends StatelessWidget {
   const Returned({Key? key}) : super(key: key);

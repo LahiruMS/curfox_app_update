@@ -1,4 +1,12 @@
 import 'dart:async';
+import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox_app/helpers/constants.dart';
+import 'package:curfox_app/helpers/stateHelpers.dart';
+import 'package:curfox_app/infrastructure/models/data/order.dart';
+import 'package:curfox_app/infrastructure/services/orderService.dart';
+import 'package:curfox_app/screens/orders/components/customerInformation.dart';
+import 'package:curfox_app/screens/orders/components/layout.dart';
+import 'package:curfox_app/screens/orders/orderList.dart';
 import 'package:curfox_app/screens/orders/remarks/orderRemarks.dart';
 import 'package:curfox_app/screens/orders/statusOptions/delivery/delivered.dart';
 import 'package:curfox_app/screens/orders/statusOptions/delivery/deliveryPending.dart';
@@ -9,21 +17,13 @@ import 'package:curfox_app/screens/orders/statusOptions/intransit/receivedAtDest
 import 'package:curfox_app/screens/orders/statusOptions/pickup/confirmPickup.dart';
 import 'package:curfox_app/screens/orders/statusOptions/pickup/dispatched.dart';
 import 'package:curfox_app/screens/orders/statusOptions/pickup/pickedUp.dart';
+import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/constants.dart';
-import '../../helpers/stateHelpers.dart';
-import '../../infrastructure/models/data/order.dart';
-import '../../infrastructure/services/orderService.dart';
-import '../widgets/loadingIndicator.dart';
-import 'components/customerInformation.dart';
-import 'components/layout.dart';
-import 'orderList.dart';
 
 class OrderDetail extends StatefulWidget {
   const OrderDetail({Key? key, required this.orderID}) : super(key: key);
