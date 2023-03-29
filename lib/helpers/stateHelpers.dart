@@ -1,5 +1,5 @@
-import '../infrastructure/models/data/setting/businessSetting.dart';
-import '../infrastructure/models/data/setting/orderSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
 
 class StateHelpers {
   static String selectedOrderType = "";

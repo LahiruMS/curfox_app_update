@@ -1,5 +1,5 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/infrastructure/models/app/menuItem.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/app/menuItem.dart';
 import 'package:flutter/material.dart';
 
 showModalSheet(BuildContext context, List<MenuItem> menuItems, double height) {

@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:curfox_app/helpers/cacheService.dart';
-import 'package:curfox_app/helpers/constants.dart';
-import 'package:curfox_app/helpers/mixins.dart';
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/mixins.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:http_parser/http_parser.dart';

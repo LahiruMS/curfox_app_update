@@ -1,26 +1,25 @@
 import 'dart:io' show Platform, exit;
 import 'package:flutter/services.dart';
+import 'package:curfox/helpers/customIcons.dart';
+import 'package:curfox/helpers/mixins.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/app/menuItem.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/infrastructure/services/orderService.dart';
+import 'package:curfox/screens/scanner/scanner.dart';
+import 'package:curfox/screens/settings/settings.dart';
+import 'package:curfox/screens/widgets/modalBottomSheet.dart';
+import 'package:curfox/screens/orders/orderList.dart';
+import 'package:curfox/screens/profile/profile.dart';
+import 'package:curfox/screens/homePage/components/codDashboard.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/screens/homePage/components/pendingCard.dart';
+import 'package:curfox/screens/homePage/components/pickedUpCards.dart';
+import 'package:curfox/screens/homePage/components/totalEarning.dart';
+import 'package:curfox/screens/widgets/noPermissionComponent.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/customIcons.dart';
-import '../../helpers/mixins.dart';
-import '../../helpers/stateHelpers.dart';
-import '../../infrastructure/models/app/menuItem.dart';
-import '../../infrastructure/services/financeService.dart';
-import '../../infrastructure/services/orderService.dart';
-import '../orders/orderList.dart';
-import '../profile/profile.dart';
-import '../scanner/scanner.dart';
-import '../settings/settings.dart';
-import '../widgets/loadingIndicator.dart';
-import '../widgets/modalBottomSheet.dart';
-import '../widgets/noPermissionComponent.dart';
-import 'components/codDashboard.dart';
-import 'components/pendingCard.dart';
-import 'components/pickedUpCards.dart';
-import 'components/totalEarning.dart';
-
 
 class HomePage extends StatefulWidget {
   @override

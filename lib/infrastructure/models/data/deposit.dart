@@ -1,4 +1,4 @@
-import 'package:curfox_app/infrastructure/models/data/status.dart';
+import 'package:curfox/infrastructure/models/data/status.dart';
 
 class Deposit {
   final int id;

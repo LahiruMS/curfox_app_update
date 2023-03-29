@@ -1,8 +1,8 @@
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/screens/deposits/depositList.dart';
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:lottie/lottie.dart';
-import '../../../helpers/colors.dart';
-import '../../deposits/depositList.dart';
 
 class CodDetailedDashboardWidget extends StatefulWidget {
   final String depositTitle;
@@ -10,19 +10,13 @@ class CodDetailedDashboardWidget extends StatefulWidget {
   final String handTitle;
   final String handAmount;
 
-  const CodDetailedDashboardWidget(
-      {required this.depositTitle,
-      required this.depositAmount,
-      required this.handTitle,
-      required this.handAmount});
+  const CodDetailedDashboardWidget({required this.depositTitle, required this.depositAmount, required this.handTitle, required this.handAmount});
 
   @override
-  _CodDetailedDashboardWidgetState createState() =>
-      _CodDetailedDashboardWidgetState();
+  _CodDetailedDashboardWidgetState createState() => _CodDetailedDashboardWidgetState();
 }
 
-class _CodDetailedDashboardWidgetState
-    extends State<CodDetailedDashboardWidget> {
+class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -53,17 +47,11 @@ class _CodDetailedDashboardWidgetState
                   children: [
                     Text(
                       widget.depositTitle,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold),
+                      style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.bold),
                     ),
                     Text(
                       widget.depositAmount,
-                      style: TextStyle(
-                          color: AppColors.red['light'],
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800),
+                      style: TextStyle(color: AppColors.red['light'], fontSize: 18, fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
@@ -75,17 +63,11 @@ class _CodDetailedDashboardWidgetState
                   children: [
                     Text(
                       widget.handTitle,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold),
+                      style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.bold),
                     ),
                     Text(
                       widget.handAmount,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800),
+                      style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
@@ -97,17 +79,14 @@ class _CodDetailedDashboardWidgetState
           ),
           GestureDetector(
             onTap: () {
-              Navigator.pushReplacement(context,
-                  MaterialPageRoute(builder: (context) => DepositList()));
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
             },
             child: Container(
               height: 40,
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
                 color: AppColors.primary,
-                borderRadius: BorderRadius.only(
-                    bottomRight: Radius.circular(15),
-                    bottomLeft: Radius.circular(15)),
+                borderRadius: BorderRadius.only(bottomRight: Radius.circular(15), bottomLeft: Radius.circular(15)),
               ),
               child: Center(
                 child: Padding(
@@ -127,10 +106,7 @@ class _CodDetailedDashboardWidgetState
                       ),
                       Text(
                         'Finance management',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600),
+                        style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600),
                       ),
                       SizedBox(width: 15),
                     ],

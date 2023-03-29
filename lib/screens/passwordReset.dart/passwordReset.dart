@@ -1,5 +1,5 @@
-import 'package:curfox_app/infrastructure/services/authService.dart';
-import 'package:curfox_app/screens/widgets/alertDialog.dart';
+import 'package:curfox/infrastructure/services/authService.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 

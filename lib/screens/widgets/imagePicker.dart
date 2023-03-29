@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'package:curfox_app/infrastructure/models/app/callbacks.dart';
+import 'package:curfox/infrastructure/models/app/callbacks.dart';
 import 'package:flutter/material.dart';
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/infrastructure/models/app/menuItem.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/app/menuItem.dart';
 import 'package:image_picker/image_picker.dart';
 import 'modalBottomSheet.dart';
 

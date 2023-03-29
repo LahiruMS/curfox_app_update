@@ -38,10 +38,10 @@ jobs:
           echo FIREBASE_CURFOX_PROJECT_ID=${{ secrets.FIREBASE_CURFOX_PROJECT_ID }} >> .env
           echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
           echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
-          echo FIREBASE_MNG_LOCAL_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_LOCAL_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_PARALLAX_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_PARALLAX_DEV_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_DEMO_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_DEV_CURFOX_APP_ID }} >> .env
-          echo FIREBASE_MNG_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_DEV_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_MNG_LOCAL__ID=${{ secrets.FIREBASE_MNG_LOCAL__ID }} >> .env
+          echo FIREBASE_PARALLAX_DEV__ID=${{ secrets.FIREBASE_PARALLAX_DEV__ID }} >> .env
+          echo FIREBASE_DEMO_DEV__ID=${{ secrets.FIREBASE_DEMO_DEV__ID }} >> .env
+          echo FIREBASE_MNG_DEV__ID=${{ secrets.FIREBASE_MNG_DEV__ID }} >> .env
           cat .env
 
       - run: flutter build apk --release -t lib/flavours/main_mng_local.dart --flavor mngLocal

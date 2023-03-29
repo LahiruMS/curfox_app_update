@@ -1,11 +1,11 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/helpers/constants.dart';
-import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
-import 'package:curfox_app/screens/orders/statusUpdate/delivery.dart';
-import 'package:curfox_app/screens/orders/statusUpdate/partialDelivery.dart';
-import 'package:curfox_app/screens/orders/statusUpdate/return.dart';
-import 'package:curfox_app/screens/widgets/customDropdown.dart';
-import 'package:curfox_app/screens/widgets/roundedButton.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox/screens/orders/statusUpdate/delivery.dart';
+import 'package:curfox/screens/orders/statusUpdate/partialDelivery.dart';
+import 'package:curfox/screens/orders/statusUpdate/return.dart';
+import 'package:curfox/screens/widgets/customDropdown.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 

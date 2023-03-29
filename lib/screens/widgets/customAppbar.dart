@@ -1,6 +1,6 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/helpers/stateHelpers.dart';
-import 'package:curfox_app/screens/homePage/homePage.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 

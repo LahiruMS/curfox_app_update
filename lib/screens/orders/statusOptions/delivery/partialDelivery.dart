@@ -1,5 +1,5 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/screens/orders/components/circleDone.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/screens/orders/components/circleDone.dart';
 import 'package:flutter/material.dart';
 
 class PartialDelivery extends StatelessWidget {

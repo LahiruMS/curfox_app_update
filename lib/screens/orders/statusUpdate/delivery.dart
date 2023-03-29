@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/screens/orders/components/layout.dart';
-import 'package:curfox_app/screens/orders/mixins/commonFunctions.dart';
-import 'package:curfox_app/screens/widgets/alertDialog.dart';
-import 'package:curfox_app/screens/widgets/roundedButton.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/screens/orders/components/layout.dart';
+import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:signature/signature.dart';

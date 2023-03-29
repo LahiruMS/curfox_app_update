@@ -1,16 +1,15 @@
+import 'package:curfox/helpers/appConfig.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/data/setting/businessSetting.dart';
+import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
+import 'package:curfox/infrastructure/services/authService.dart';
+import 'package:curfox/infrastructure/services/settingService.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/entryField.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import '../../helpers/appConfig.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/stateHelpers.dart';
-import '../../infrastructure/models/data/setting/businessSetting.dart';
-import '../../infrastructure/models/data/setting/orderSetting.dart';
-import '../../infrastructure/services/authService.dart';
-import '../../infrastructure/services/settingService.dart';
-import '../homePage/homePage.dart';
-import '../widgets/alertDialog.dart';
-import '../widgets/entryField.dart';
-
 
 class Login extends StatefulWidget {
   @override

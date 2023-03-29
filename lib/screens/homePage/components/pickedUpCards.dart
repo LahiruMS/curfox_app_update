@@ -1,5 +1,5 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import '../../../helpers/colors.dart';
 
 class PickedupCardWidget extends StatefulWidget {
   final String title;

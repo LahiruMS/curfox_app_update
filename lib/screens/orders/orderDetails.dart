@@ -1,23 +1,23 @@
 import 'dart:async';
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/helpers/constants.dart';
-import 'package:curfox_app/helpers/stateHelpers.dart';
-import 'package:curfox_app/infrastructure/models/data/order.dart';
-import 'package:curfox_app/infrastructure/services/orderService.dart';
-import 'package:curfox_app/screens/orders/components/customerInformation.dart';
-import 'package:curfox_app/screens/orders/components/layout.dart';
-import 'package:curfox_app/screens/orders/orderList.dart';
-import 'package:curfox_app/screens/orders/remarks/orderRemarks.dart';
-import 'package:curfox_app/screens/orders/statusOptions/delivery/delivered.dart';
-import 'package:curfox_app/screens/orders/statusOptions/delivery/deliveryPending.dart';
-import 'package:curfox_app/screens/orders/statusOptions/delivery/partialDelivery.dart';
-import 'package:curfox_app/screens/orders/statusOptions/delivery/returned.dart';
-import 'package:curfox_app/screens/orders/statusOptions/intransit/dispatchedFromOrigin.dart';
-import 'package:curfox_app/screens/orders/statusOptions/intransit/receivedAtDestination.dart';
-import 'package:curfox_app/screens/orders/statusOptions/pickup/confirmPickup.dart';
-import 'package:curfox_app/screens/orders/statusOptions/pickup/dispatched.dart';
-import 'package:curfox_app/screens/orders/statusOptions/pickup/pickedUp.dart';
-import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
+import 'package:curfox/infrastructure/services/orderService.dart';
+import 'package:curfox/screens/orders/components/customerInformation.dart';
+import 'package:curfox/screens/orders/components/layout.dart';
+import 'package:curfox/screens/orders/orderList.dart';
+import 'package:curfox/screens/orders/remarks/orderRemarks.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/delivered.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/deliveryPending.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/partialDelivery.dart';
+import 'package:curfox/screens/orders/statusOptions/delivery/returned.dart';
+import 'package:curfox/screens/orders/statusOptions/intransit/dispatchedFromOrigin.dart';
+import 'package:curfox/screens/orders/statusOptions/intransit/receivedAtDestination.dart';
+import 'package:curfox/screens/orders/statusOptions/pickup/confirmPickup.dart';
+import 'package:curfox/screens/orders/statusOptions/pickup/dispatched.dart';
+import 'package:curfox/screens/orders/statusOptions/pickup/pickedUp.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -34,8 +34,7 @@ class OrderDetail extends StatefulWidget {
 }
 
 class _OrderDetailState extends State<OrderDetail> {
-  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
-      new GlobalKey<RefreshIndicatorState>();
+  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   late Future<Order> orderFuture;
   dynamic progress;
 

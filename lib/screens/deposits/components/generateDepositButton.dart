@@ -1,6 +1,7 @@
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
-import '../../../helpers/colors.dart';
-import '../../widgets/roundedButton.dart';
+
 import '../depositOrderList.dart';
 
 class GenerateDepositButton extends StatelessWidget {

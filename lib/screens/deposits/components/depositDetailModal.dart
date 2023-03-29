@@ -1,19 +1,18 @@
 import 'dart:convert';
 
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/mixins.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/screens/deposits/depositList.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-import '../../../helpers/cacheService.dart';
-import '../../../helpers/colors.dart';
-import '../../../helpers/mixins.dart';
-import '../../../infrastructure/services/financeService.dart';
-import '../../widgets/alertDialog.dart';
-import '../../widgets/loadingIndicator.dart';
-import '../../widgets/roundedButton.dart';
-import '../depositList.dart';
 
 class DepositDetailModal extends StatefulWidget {
-  const DepositDetailModal({Key? key, required this.selectedWaybills})
-      : super(key: key);
+  const DepositDetailModal({Key? key, required this.selectedWaybills}) : super(key: key);
   final List<String> selectedWaybills;
 
   @override

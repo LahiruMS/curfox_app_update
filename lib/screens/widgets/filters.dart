@@ -1,8 +1,8 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/helpers/constants.dart';
-import 'package:curfox_app/screens/widgets/customDropdown.dart';
-import 'package:curfox_app/screens/widgets/entryField.dart';
-import 'package:curfox_app/screens/widgets/rearButton.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/screens/widgets/customDropdown.dart';
+import 'package:curfox/screens/widgets/entryField.dart';
+import 'package:curfox/screens/widgets/rearButton.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'customAppbar.dart';

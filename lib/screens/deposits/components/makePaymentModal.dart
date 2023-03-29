@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/data/payment.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/infrastructure/services/resourceService.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/customDropdown.dart';
+import 'package:curfox/screens/widgets/entryField.dart';
+import 'package:curfox/screens/widgets/imagePicker.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
+import 'package:flutter/material.dart';
 import 'dart:io';
-import '../../../helpers/colors.dart';
-import '../../../infrastructure/models/data/payment.dart';
-import '../../../infrastructure/services/financeService.dart';
-import '../../../infrastructure/services/resourceService.dart';
-import '../../widgets/alertDialog.dart';
-import '../../widgets/customDropdown.dart';
-import '../../widgets/entryField.dart';
-import '../../widgets/imagePicker.dart';
-import '../../widgets/loadingIndicator.dart';
-import '../../widgets/roundedButton.dart';
 
 class MakePaymentModal extends StatefulWidget {
   const MakePaymentModal({Key? key, required this.selectedDeposits, required this.refresh}) : super(key: key);

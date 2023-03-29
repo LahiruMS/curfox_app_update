@@ -1,6 +1,6 @@
 import 'package:avatar_glow/avatar_glow.dart';
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import '../../../helpers/colors.dart';
 
 class TotalEarningCardWidget extends StatefulWidget {
   final String title;

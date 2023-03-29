@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox/helpers/colors.dart';
 
 class CircleDone extends StatelessWidget {
   const CircleDone({Key? key}) : super(key: key);

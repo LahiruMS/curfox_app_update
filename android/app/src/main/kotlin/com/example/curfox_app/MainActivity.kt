@@ -1,4 +1,4 @@
-package com.example.curfox_app
+package com.curfox.curfox
 
 import io.flutter.embedding.android.FlutterActivity
 

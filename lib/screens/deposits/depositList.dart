@@ -1,20 +1,20 @@
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/data/deposit.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/screens/deposits/components/generateDepositButton.dart';
+import 'package:curfox/screens/deposits/components/makePaymentModal.dart';
+import 'package:curfox/screens/homePage/homePage.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/widgets/filters.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/screens/widgets/noDataComponent.dart';
+import 'package:curfox/screens/widgets/paginationBar.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
-import '../../helpers/colors.dart';
-import '../../helpers/constants.dart';
-import '../../helpers/stateHelpers.dart';
-import '../../infrastructure/models/data/deposit.dart';
-import '../../infrastructure/services/financeService.dart';
-import '../homePage/homePage.dart';
-import '../widgets/customAppbar.dart';
-import '../widgets/filters.dart';
-import '../widgets/loadingIndicator.dart';
-import '../widgets/noDataComponent.dart';
-import '../widgets/paginationBar.dart';
-import '../widgets/roundedButton.dart';
-import 'components/generateDepositButton.dart';
-import 'components/makePaymentModal.dart';
 
 class DepositList extends StatefulWidget {
   const DepositList({Key? key}) : super(key: key);
@@ -24,8 +24,7 @@ class DepositList extends StatefulWidget {
 }
 
 class _DepositListState extends State<DepositList> {
-  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
-      new GlobalKey<RefreshIndicatorState>();
+  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   List<String> selectedDeposits = [];
@@ -35,22 +34,22 @@ class _DepositListState extends State<DepositList> {
   int perPage = 10;
   dynamic progress;
 
-  dynamic filters = {};
+  dynamic filters ={};
   String filterQuery = "";
 
-  void setFilters(newFilters) {
+  void setFilters(newFilters){
     setState(() {
       filters = newFilters;
       filterQuery = "";
-      newFilters.forEach((key, value) {
-        if (value != null) {
-          filterQuery += "filter[$key]=$value&";
+      newFilters.forEach((key,value) {
+        if(value!=null){
+          filterQuery+="filter[$key]=$value&";
         }
       });
     });
   }
 
-  void setPageLimit(value) {
+  void setPageLimit(value){
     perPage = int.parse(value);
     _refresh();
     Navigator.of(context).pop();
@@ -64,18 +63,13 @@ class _DepositListState extends State<DepositList> {
   }
 
   Future<dynamic> _getDeposits() async {
-    return FinanceService.fetchDeposits(filterQuery,
-        page: page, perPage: perPage);
+    return FinanceService.fetchDeposits(filterQuery, page: page, perPage: perPage);
   }
 
   Future<bool> _onBackPressed() async {
     Navigator.pushReplacement(
       context,
-      PageTransition(
-          type: PageTransitionType.topToBottom,
-          duration: Duration(milliseconds: 250),
-          curve: Curves.ease,
-          child: HomePage()),
+      PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: HomePage()),
     );
     return false;
   }
@@ -86,18 +80,8 @@ class _DepositListState extends State<DepositList> {
       onWillPop: _onBackPressed,
       child: Scaffold(
         key: _scaffoldKey,
-        appBar: customAppbar(context,
-            onBackPressed: _onBackPressed,
-            title: "Finance",
-            showHomeIcon: false,
-            showFilters: true,
-            scaffoldKey: _scaffoldKey),
-        endDrawer: Filters(
-            refNo: true,
-            financeStatus: true,
-            createdDate: true,
-            filters: filters,
-            setFilters: setFilters),
+        appBar: customAppbar(context, onBackPressed: _onBackPressed, title: "Finance", showHomeIcon: false, showFilters: true, scaffoldKey: _scaffoldKey),
+        endDrawer: Filters(refNo: true, financeStatus: true, createdDate:true, filters: filters, setFilters: setFilters),
         body: ProgressHUD(
           child: Builder(
             builder: (BuildContext context) {
@@ -120,18 +104,12 @@ class _DepositListState extends State<DepositList> {
                   child: FutureBuilder<dynamic>(
                     future: _getDeposits(),
                     builder: (context, snapshot) {
-                      if (snapshot.hasData &&
-                          snapshot.data.runtimeType != String) {
+                      if (snapshot.hasData  && snapshot.data.runtimeType != String) {
                         List responseData = snapshot.data["data"];
-                        List<Deposit> deposits = responseData
-                            .map((data) => Deposit.fromJson(data))
-                            .toList();
+                        List<Deposit> deposits = responseData.map((data) => Deposit.fromJson(data)).toList();
                         if (deposits.isNotEmpty) {
-                          _hasNextPage = snapshot.data['meta']
-                                  ['current_page'] !=
-                              snapshot.data['meta']['last_page'];
-                          return NotificationListener<
-                              OverscrollIndicatorNotification>(
+                          _hasNextPage = snapshot.data['meta']['current_page'] != snapshot.data['meta']['last_page'];
+                          return NotificationListener<OverscrollIndicatorNotification>(
                             onNotification: (overscroll) {
                               overscroll.disallowIndicator();
                               return false;
@@ -141,51 +119,32 @@ class _DepositListState extends State<DepositList> {
                                 Expanded(
                                   child: ListView.builder(
                                     itemCount: deposits.length + 1,
-                                    itemBuilder:
-                                        (BuildContext context, int index) {
+                                    itemBuilder: (BuildContext context, int index) {
                                       if (index == 0) {
                                         return Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
+                                          crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
                                             Padding(
-                                              padding:
-                                                  const EdgeInsets.fromLTRB(
-                                                      0, 0, 20, 0),
+                                              padding: const EdgeInsets.fromLTRB(0,0,20,0),
                                               child: GenerateDepositButton(),
                                             ),
                                             Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
+                                              mainAxisAlignment: MainAxisAlignment.end,
                                               children: [
                                                 Container(
-                                                  margin: EdgeInsets.fromLTRB(
-                                                      0, 0, 10, 10),
+                                                  margin: EdgeInsets.fromLTRB(0, 0, 10, 10),
                                                   child: RoundedButton(
                                                     text: "Make Payment",
-                                                    buttonColor:
-                                                        selectedDeposits
-                                                                    .length >
-                                                                0
-                                                            ? AppColors.primary
-                                                            : AppColors
-                                                                .gray['dark']!,
+                                                    buttonColor: selectedDeposits.length > 0 ? AppColors.primary : AppColors.gray['dark']!,
                                                     horizontalPadding: 20,
                                                     paddingTop: 10,
                                                     borderRadius: 5,
                                                     onPressed: () async {
-                                                      if (selectedDeposits
-                                                          .isNotEmpty) {
+                                                      if (selectedDeposits.isNotEmpty) {
                                                         return showDialog(
                                                             context: context,
-                                                            builder:
-                                                                (BuildContext
-                                                                    context) {
-                                                              return MakePaymentModal(
-                                                                  selectedDeposits:
-                                                                      selectedDeposits,
-                                                                  refresh:
-                                                                      _refresh);
+                                                            builder: (BuildContext context) {
+                                                              return MakePaymentModal(selectedDeposits: selectedDeposits, refresh: _refresh);
                                                             });
                                                       }
                                                     },
@@ -193,40 +152,21 @@ class _DepositListState extends State<DepositList> {
                                                 ),
                                                 Container(
                                                   width: 118,
-                                                  margin: EdgeInsets.fromLTRB(
-                                                      0, 0, 20, 10),
+                                                  margin: EdgeInsets.fromLTRB(0, 0, 20, 10),
                                                   child: RoundedButton(
-                                                    text: selectedDeposits
-                                                                .length ==
-                                                            0
-                                                        ? "Select all"
-                                                        : "Deselect all",
-                                                    buttonColor:
-                                                        selectedDeposits
-                                                                    .length ==
-                                                                0
-                                                            ? AppColors.primary
-                                                            : AppColors
-                                                                .red['light']!,
+                                                    text: selectedDeposits.length == 0 ? "Select all" : "Deselect all",
+                                                    buttonColor: selectedDeposits.length == 0 ? AppColors.primary : AppColors.red['light']!,
                                                     horizontalPadding: 20,
                                                     paddingTop: 10,
                                                     borderRadius: 5,
                                                     onPressed: () {
                                                       setState(() {
-                                                        if (selectedDeposits
-                                                                .length ==
-                                                            0) {
-                                                          for (dynamic deposit
-                                                              in snapshot.data[
-                                                                  "data"]!) {
-                                                            selectedDeposits
-                                                                .add(deposit[
-                                                                        'id']
-                                                                    .toString());
+                                                        if (selectedDeposits.length == 0) {
+                                                          for (dynamic deposit in snapshot.data["data"]!) {
+                                                            selectedDeposits.add(deposit['id'].toString());
                                                           }
                                                         } else {
-                                                          selectedDeposits
-                                                              .clear();
+                                                          selectedDeposits.clear();
                                                         }
                                                       });
                                                     },
@@ -237,143 +177,91 @@ class _DepositListState extends State<DepositList> {
                                           ],
                                         );
                                       } else {
-                                        String key =
-                                            deposits[index - 1].status.key;
-                                        dynamic status = Constants
-                                            .financeStatusMap[key]!['name'];
-                                        dynamic statusColor = Constants
-                                            .financeStatusMap[key]!['color'];
-                                        String id =
-                                            deposits[index - 1].id.toString();
+                                        String key = deposits[index - 1].status.key;
+                                        dynamic status = Constants.financeStatusMap[key]!['name'];
+                                        dynamic statusColor = Constants.financeStatusMap[key]!['color'];
+                                        String id = deposits[index - 1].id.toString();
                                         return Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             AnimatedContainer(
-                                              duration:
-                                                  Duration(milliseconds: 200),
+                                              duration: Duration(milliseconds: 200),
                                               width: 60,
                                               child: Center(
                                                 child: GestureDetector(
                                                   onTap: () {
                                                     setState(() {
-                                                      if (selectedDeposits
-                                                          .contains(id)) {
-                                                        selectedDeposits
-                                                            .remove(id);
+                                                      if (selectedDeposits.contains(id)) {
+                                                        selectedDeposits.remove(id);
                                                       } else {
-                                                        selectedDeposits
-                                                            .add(id);
+                                                        selectedDeposits.add(id);
                                                       }
                                                     });
                                                   },
                                                   child: AnimatedContainer(
                                                       width: 35,
                                                       height: 35,
-                                                      duration: Duration(
-                                                          milliseconds: 200),
+                                                      duration: Duration(milliseconds: 200),
                                                       decoration: BoxDecoration(
-                                                        color: selectedDeposits
-                                                                .contains(id)
-                                                            ? AppColors.primary
-                                                            : Colors.white,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5),
+                                                        color: selectedDeposits.contains(id) ? AppColors.primary : Colors.white,
+                                                        borderRadius: BorderRadius.circular(5),
                                                         boxShadow: [
                                                           BoxShadow(
-                                                            color: Colors.grey
-                                                                .withOpacity(
-                                                                    0.3),
+                                                            color: Colors.grey.withOpacity(0.3),
                                                             blurRadius: 8,
-                                                            offset:
-                                                                Offset(1, 1),
+                                                            offset: Offset(1, 1),
                                                           ),
                                                         ],
                                                       ),
                                                       child: Icon(
                                                         Icons.check,
-                                                        color: selectedDeposits
-                                                                .contains(id)
-                                                            ? Colors.white
-                                                            : Colors.black,
+                                                        color: selectedDeposits.contains(id) ? Colors.white : Colors.black,
                                                       )),
                                                 ),
                                               ),
                                             ),
                                             AnimatedContainer(
-                                              duration:
-                                                  Duration(milliseconds: 200),
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width -
-                                                  60,
+                                              duration: Duration(milliseconds: 200),
+                                              width: MediaQuery.of(context).size.width - 60,
                                               child: Container(
-                                                margin: EdgeInsets.only(
-                                                    left: 20,
-                                                    top: 10,
-                                                    right: 20,
-                                                    bottom: 10),
+                                                margin: EdgeInsets.only(left: 20, top: 10, right: 20, bottom: 10),
                                                 width: double.infinity,
                                                 height: 50,
                                                 decoration: BoxDecoration(
                                                   gradient: LinearGradient(
                                                     colors: [
                                                       Colors.white,
-                                                      AppColors.blue[
-                                                          'bgGradientLight']!,
+                                                      AppColors.blue['bgGradientLight']!,
                                                     ],
                                                     begin: Alignment.topCenter,
                                                     end: Alignment.bottomCenter,
                                                   ),
                                                   boxShadow: [
                                                     BoxShadow(
-                                                      color: Colors.grey
-                                                          .withOpacity(0.2),
+                                                      color: Colors.grey.withOpacity(0.2),
                                                       blurRadius: 12,
                                                       offset: Offset(0, 2),
                                                     ),
                                                   ],
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
+                                                  borderRadius: BorderRadius.circular(10),
                                                 ),
                                                 child: Row(
                                                   children: [
                                                     Expanded(
                                                       flex: 3,
                                                       child: Padding(
-                                                        padding:
-                                                            EdgeInsets.only(
-                                                                left: 20),
+                                                        padding: EdgeInsets.only(left: 20),
                                                         child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          mainAxisAlignment: MainAxisAlignment.center,
                                                           children: [
                                                             Text(
-                                                              deposits[
-                                                                      index - 1]
-                                                                  .refNo,
-                                                              style: TextStyle(
-                                                                  color: Colors
-                                                                      .black,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                  fontSize: 16),
+                                                              deposits[index - 1].refNo,
+                                                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16),
                                                             ),
                                                             Text(
                                                               "${StateHelpers.businessSettings.companyCurrency} ${deposits[index - 1].depositAmount.toString()}",
-                                                              style: TextStyle(
-                                                                  color: Colors
-                                                                      .black,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  fontSize: 13),
+                                                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 13),
                                                             ),
                                                           ],
                                                         ),
@@ -384,58 +272,32 @@ class _DepositListState extends State<DepositList> {
                                                       child: Stack(
                                                         children: [
                                                           Container(
-                                                            height:
-                                                                double.infinity,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color:
-                                                                  statusColor,
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .only(
-                                                                topRight: Radius
-                                                                    .circular(
-                                                                        10),
-                                                                bottomRight:
-                                                                    Radius
-                                                                        .circular(
-                                                                            10),
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        3),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        3),
+                                                            height: double.infinity,
+                                                            decoration: BoxDecoration(
+                                                              color: statusColor,
+                                                              borderRadius: BorderRadius.only(
+                                                                topRight: Radius.circular(10),
+                                                                bottomRight: Radius.circular(10),
+                                                                topLeft: Radius.circular(3),
+                                                                bottomLeft: Radius.circular(3),
                                                               ),
                                                             ),
                                                             child: Center(
                                                               child: Text(
                                                                 status,
-                                                                style: TextStyle(
-                                                                    color: Colors
-                                                                        .white,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold,
-                                                                    fontSize:
-                                                                        16),
+                                                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                                                               ),
                                                             ),
                                                           ),
-                                                          deposits[index - 1]
-                                                                  .isReversed
+                                                          deposits[index - 1].isReversed
                                                               ? Positioned(
                                                                   top: 0,
                                                                   bottom: 0,
                                                                   left: 0,
-                                                                  child:
-                                                                      Container(
-                                                                    height: double
-                                                                        .infinity,
+                                                                  child: Container(
+                                                                    height: double.infinity,
                                                                     width: 5,
-                                                                    color: AppColors
-                                                                            .red[
-                                                                        'light']!,
+                                                                    color: AppColors.red['light']!,
                                                                   ),
                                                                 )
                                                               : Container(),
@@ -467,9 +329,7 @@ class _DepositListState extends State<DepositList> {
                                       await _getDeposits();
                                       progress.dismiss();
                                       setState(() {});
-                                    },
-                                    perPage: perPage,
-                                    setPageLimit: setPageLimit),
+                                    }, perPage:perPage, setPageLimit: setPageLimit),
                               ],
                             ),
                           );

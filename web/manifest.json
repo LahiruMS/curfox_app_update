@@ -1,6 +1,6 @@
 {
-    "name": "curfox_app",
-    "short_name": "curfox_app",
+    "name": "",
+    "short_name": "",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

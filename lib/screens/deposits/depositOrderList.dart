@@ -1,21 +1,20 @@
 import 'dart:convert';
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
+import 'package:curfox/infrastructure/services/financeService.dart';
+import 'package:curfox/screens/deposits/components/depositDetailModal.dart';
+import 'package:curfox/screens/deposits/depositList.dart';
+import 'package:curfox/screens/widgets/OrderRow.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/widgets/filters.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/screens/widgets/noDataComponent.dart';
+import 'package:curfox/screens/widgets/paginationBar.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 import 'package:page_transition/page_transition.dart';
-import '../../helpers/cacheService.dart';
-import '../../helpers/colors.dart';
-import '../../infrastructure/models/data/order.dart';
-import '../../infrastructure/services/financeService.dart';
-import '../widgets/OrderRow.dart';
-import '../widgets/customAppbar.dart';
-import '../widgets/filters.dart';
-import '../widgets/loadingIndicator.dart';
-import '../widgets/noDataComponent.dart';
-import '../widgets/paginationBar.dart';
-import '../widgets/roundedButton.dart';
-import 'components/depositDetailModal.dart';
-import 'depositList.dart';
-
 
 class DepositOrderList extends StatefulWidget {
   const DepositOrderList({Key? key}) : super(key: key);

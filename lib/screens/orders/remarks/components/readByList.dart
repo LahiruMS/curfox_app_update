@@ -1,4 +1,4 @@
-import 'package:curfox_app/helpers/colors.dart';
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
 
 class ReadByList extends StatefulWidget {

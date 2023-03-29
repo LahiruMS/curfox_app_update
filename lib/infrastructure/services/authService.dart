@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:curfox_app/helpers/cacheService.dart';
-import 'package:curfox_app/infrastructure/services/staffService.dart';
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/infrastructure/services/staffService.dart';
 import 'apiService.dart';
 
 class AuthService {

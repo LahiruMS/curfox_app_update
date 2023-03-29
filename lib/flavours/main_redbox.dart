@@ -1,5 +1,5 @@
-import 'package:curfox_app/helpers/appConfig.dart';
-import 'package:curfox_app/infrastructure/services/apiConfig.dart';
+import 'package:curfox/helpers/appConfig.dart';
+import 'package:curfox/infrastructure/services/apiConfig.dart';
 import 'package:flutter/material.dart';
 import 'main.dart';
 

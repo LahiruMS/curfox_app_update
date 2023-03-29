@@ -1,5 +1,5 @@
+import 'package:curfox/helpers/colors.dart';
 import 'package:flutter/material.dart';
-import '../../../helpers/colors.dart';
 
 class PendingCardWidget extends StatefulWidget {
   final String title;
@@ -50,8 +50,7 @@ class _PendingCardWidgetState extends State<PendingCardWidget> {
           ),
           Text(
             widget.amount,
-            style: TextStyle(
-                color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800),
+            style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),

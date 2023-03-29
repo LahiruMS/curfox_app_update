@@ -1,15 +1,15 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/helpers/constants.dart';
-import 'package:curfox_app/helpers/stateHelpers.dart';
-import 'package:curfox_app/infrastructure/models/data/order.dart';
-import 'package:curfox_app/infrastructure/services/orderService.dart';
-import 'package:curfox_app/screens/widgets/OrderRow.dart';
-import 'package:curfox_app/screens/widgets/noDataComponent.dart';
-import 'package:curfox_app/screens/orders/components/orderUpdateDialog.dart';
-import 'package:curfox_app/screens/widgets/alertDialog.dart';
-import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
-import 'package:curfox_app/screens/widgets/paginationBar.dart';
-import 'package:curfox_app/screens/widgets/roundedButton.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
+import 'package:curfox/infrastructure/models/data/order.dart';
+import 'package:curfox/infrastructure/services/orderService.dart';
+import 'package:curfox/screens/widgets/OrderRow.dart';
+import 'package:curfox/screens/widgets/noDataComponent.dart';
+import 'package:curfox/screens/orders/components/orderUpdateDialog.dart';
+import 'package:curfox/screens/widgets/alertDialog.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/screens/widgets/paginationBar.dart';
+import 'package:curfox/screens/widgets/roundedButton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
 

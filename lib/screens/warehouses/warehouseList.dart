@@ -1,7 +1,7 @@
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/infrastructure/services/resourceService.dart';
-import 'package:curfox_app/screens/widgets/customAppbar.dart';
-import 'package:curfox_app/screens/widgets/loadingIndicator.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/infrastructure/services/resourceService.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 
 import 'components/WarehouseImageComponent.dart';

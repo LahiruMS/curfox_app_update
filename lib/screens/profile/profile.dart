@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'package:curfox_app/helpers/appConfig.dart';
-import 'package:curfox_app/helpers/cacheService.dart';
-import 'package:curfox_app/helpers/colors.dart';
-import 'package:curfox_app/screens/login/login.dart';
-import 'package:curfox_app/screens/widgets/customAppbar.dart';
-import 'package:curfox_app/screens/warehouses/warehouseList.dart';
+import 'package:curfox/helpers/appConfig.dart';
+import 'package:curfox/helpers/cacheService.dart';
+import 'package:curfox/helpers/colors.dart';
+import 'package:curfox/screens/login/login.dart';
+import 'package:curfox/screens/widgets/customAppbar.dart';
+import 'package:curfox/screens/warehouses/warehouseList.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
