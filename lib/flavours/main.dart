@@ -47,15 +47,11 @@ class MyApp extends StatelessWidget {
     String? password = await CacheService.getUserPassword();
     String? authenticationMessage = await AuthService.login(email, password);
     if (authenticationMessage == "Success") {
-      StateHelpers.businessSettings = BusinessSetting.fromJson(
-          await SettingService.fetchBusinessSettingDetails());
-      StateHelpers.orderSettings =
-          OrderSetting.fromJson(await SettingService.fetchOrderSetting());
-      Navigator.pushReplacement(
-          context, new MaterialPageRoute(builder: (context) => HomePage()));
+      StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+      StateHelpers.orderSettings = OrderSetting.fromJson(await SettingService.fetchOrderSetting());
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
     } else {
-      Navigator.pushReplacement(
-          context, new MaterialPageRoute(builder: (context) => Login()));
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => Login()));
     }
   }
 

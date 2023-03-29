@@ -46,26 +46,21 @@ class _OrderDetailState extends State<OrderDetail> {
 
   Widget buildButtons(String waybillNo, String key) {
     if (key == Constants.orderKeys['pickupPending']) {
-      return ConfirmPickup(
-          waybillNo: waybillNo, refresh: _refresh, progress: progress);
+      return ConfirmPickup(waybillNo: waybillNo, refresh: _refresh, progress: progress);
     } else if (key == Constants.orderKeys['pickedUp']) {
-      return PickedUp(
-          waybillNo: waybillNo, refresh: _refresh, progress: progress);
+      return PickedUp(waybillNo: waybillNo, refresh: _refresh, progress: progress);
     } else if (key == Constants.orderKeys['dispatched']) {
       return Dispatched();
     } else if (key == Constants.orderKeys['deliveryPending']) {
-      return DeliveryPending(
-          waybillNo: waybillNo, refresh: _refresh, progress: progress);
-    } else if (key == Constants.orderKeys['delivered'] ||
-        key == Constants.orderKeys['delivered-pickup']) {
+      return DeliveryPending(waybillNo: waybillNo, refresh: _refresh, progress: progress);
+    } else if (key == Constants.orderKeys['delivered'] || key == Constants.orderKeys['delivered-pickup']) {
       return Delivered();
     } else if (key == Constants.orderKeys['partiallyDelivered']) {
       return PartialDelivery();
     } else if (key == Constants.orderKeys['returned']) {
       return Returned();
     } else if (key == Constants.orderKeys['dispatchedFromOrigin']) {
-      return DispatchedFromOrigin(
-          waybillNo: waybillNo, refresh: _refresh, progress: progress);
+      return DispatchedFromOrigin(waybillNo: waybillNo, refresh: _refresh, progress: progress);
     } else if (key == Constants.orderKeys['receivedAtDestination']) {
       return ReceivedAtDestination();
     } else {
@@ -82,11 +77,7 @@ class _OrderDetailState extends State<OrderDetail> {
   Future<bool> _onBackPressed() async {
     Navigator.pushReplacement(
       context,
-      PageTransition(
-          type: PageTransitionType.topToBottom,
-          duration: Duration(milliseconds: 250),
-          curve: Curves.ease,
-          child: OrderList()),
+      PageTransition(type: PageTransitionType.topToBottom, duration: Duration(milliseconds: 250), curve: Curves.ease, child: OrderList()),
     );
     return false;
   }
@@ -125,8 +116,7 @@ class _OrderDetailState extends State<OrderDetail> {
                     key: _refreshIndicatorKey,
                     onRefresh: _refresh,
                     child: Center(
-                      child:
-                          NotificationListener<OverscrollIndicatorNotification>(
+                      child: NotificationListener<OverscrollIndicatorNotification>(
                         onNotification: (overscroll) {
                           overscroll.disallowIndicator();
                           return false;
@@ -137,23 +127,17 @@ class _OrderDetailState extends State<OrderDetail> {
                             CustomerInformation(order: snapshot.data),
                             hasRemark
                                 ? Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Latest remark",
-                                        style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w600),
+                                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                                       ),
                                       Flexible(
                                         child: Text(
-                                          snapshot
-                                              .data!.remarks!.last['remark'],
+                                          snapshot.data!.remarks!.last['remark'],
                                           textAlign: TextAlign.right,
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w500),
+                                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                                         ),
                                       )
                                     ],
@@ -163,46 +147,25 @@ class _OrderDetailState extends State<OrderDetail> {
                                 ? Column(
                                     children: [
                                       Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Spacer(),
                                           Text(
-                                            snapshot.data!.remarks!
-                                                        .last['remarkBy']
-                                                    ['first_name'] +
-                                                " " +
-                                                snapshot.data!.remarks
-                                                        ?.last['remarkBy']
-                                                    ['last_name'],
+                                            snapshot.data!.remarks!.last['remarkBy']['first_name'] + " " + snapshot.data!.remarks?.last['remarkBy']['last_name'],
                                             textAlign: TextAlign.right,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w500,
-                                                color: AppColors.primary),
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.primary),
                                           ),
                                         ],
                                       ),
                                       SizedBox(height: 3),
                                       Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Spacer(),
                                           Text(
-                                            DateTime.parse(snapshot
-                                                    .data!
-                                                    .remarks!
-                                                    .last['created_at'])
-                                                .toLocal()
-                                                .toString()
-                                                .substring(0, 16),
+                                            DateTime.parse(snapshot.data!.remarks!.last['created_at']).toLocal().toString().substring(0, 16),
                                             textAlign: TextAlign.right,
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.black
-                                                    .withOpacity(0.7)),
+                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black.withOpacity(0.7)),
                                           ),
                                         ],
                                       ),
@@ -216,81 +179,51 @@ class _OrderDetailState extends State<OrderDetail> {
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () async {
-                                      String url =
-                                          "tel://${snapshot.data!.customerPhone}";
-                                      if (await canLaunchUrlString(url)) {
-                                        await launchUrlString(url);
-                                      } else {
-                                        throw 'Could not launch a call to $url';
+                                        String url = "tel://${snapshot.data!.customerPhone}";
+                                        if (await canLaunchUrlString(url)) {
+                                          await launchUrlString(url);
+                                        } else {
+                                          throw 'Could not launch a call to $url';
+                                        }
                                       }
-                                    },
+                                    ,
                                     child: Icon(
                                       Icons.call_rounded,
-                                      color: snapshot
-                                              .data!.customerPhone.isNotEmpty
-                                          ? Color.fromARGB(255, 28, 85, 42)
-                                          : Colors.black,
+                                      color: snapshot.data!.customerPhone.isNotEmpty ? Color.fromARGB(255, 28, 85, 42) : Colors.black,
                                       size: 30,
                                     ),
                                   ),
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () async {
-                                      String customerName = snapshot
-                                          .data!.customerName
-                                          .replaceAll(RegExp(' '), '+');
-                                      dynamic merchantName = snapshot
-                                          .data!.merchant!.name
-                                          .replaceAll(RegExp(' '), '+');
-                                      dynamic riderName = snapshot
-                                          .data!.rider!.name
-                                          .replaceAll(RegExp(' '), '+');
-                                      String companyName = StateHelpers
-                                          .businessSettings.companyName
-                                          .replaceAll(RegExp(' '), '+');
-                                      String trackingNumber = snapshot
-                                          .data!.waybillNo
-                                          .replaceAll(RegExp(' '), '+');
-                                      // String message = "Hi+,+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
-                                      String message =
-                                          "Hi+,+$customerName%21%0AYour+package+placed+with+$merchantName+will+be+delivered+by+me+from+$companyName%2E+Your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E%0AThank+you%2E";
-                                      String url =
-                                          "https://api.whatsapp.com/send/?phone=${int.parse(snapshot.data!.customerPhone).toInt()}&text=$message&type=phone_number&app_absent=0";
-                                      if (await canLaunch(
-                                          Uri.decodeComponent(url))) {
-                                        await launch(Uri.decodeComponent(url));
-                                      } else {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(const SnackBar(
-                                                content: Text(
-                                                    "Whatsapp not installed")));
-                                      }
+                                        String customerName = snapshot.data!.customerName.replaceAll(RegExp(' '), '+');
+                                        dynamic merchantName = snapshot.data!.merchant!.name.replaceAll(RegExp(' '), '+');
+                                        dynamic riderName = snapshot.data!.rider!.name.replaceAll(RegExp(' '), '+');
+                                        String companyName = StateHelpers.businessSettings.companyName.replaceAll(RegExp(' '), '+');
+                                        String trackingNumber = snapshot.data!.waybillNo.replaceAll(RegExp(' '), '+');
+                                        String message = "Hi+,+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
+                                        String url = "https://api.whatsapp.com/send/?phone=${int.parse(snapshot.data!.customerPhone).toInt()}&text=$message&type=phone_number&app_absent=0";
+                                        if (await canLaunch(Uri.decodeComponent(url))) {
+                                          await launch(Uri.decodeComponent(url));
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Whatsapp not installed")));
+                                        }
                                     },
                                     child: FaIcon(
                                       FontAwesomeIcons.whatsapp,
-                                      color: snapshot
-                                              .data!.customerPhone.isNotEmpty
-                                          ? Color.fromARGB(255, 29, 190, 96)
-                                          : Colors.black,
+                                      color: snapshot.data!.customerPhone.isNotEmpty ? Color.fromARGB(255, 29, 190, 96) : Colors.black,
                                       size: 30,
                                     ),
                                   ),
+
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () {
-                                      Navigator.push(
-                                          context,
-                                          new MaterialPageRoute(
-                                              builder: (context) =>
-                                                  OrderReviews(
-                                                      orderID:
-                                                          widget.orderID)));
+                                      Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderReviews(orderID: widget.orderID)));
                                     },
                                     child: Icon(
                                       Icons.chat,
-                                      color: snapshot.data!.remarks!.isNotEmpty
-                                          ? AppColors.primary
-                                          : Colors.black,
+                                      color: snapshot.data!.remarks!.isNotEmpty ? AppColors.primary : Colors.black,
                                       size: 30,
                                     ),
                                   ),

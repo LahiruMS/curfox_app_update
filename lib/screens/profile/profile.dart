@@ -40,8 +40,7 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     var config = AppConfig.of(context);
     return Scaffold(
-      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false,
-          onBackPressed: () {
+      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
         Navigator.of(context).pop();
       }),
       body: Container(
@@ -62,16 +61,11 @@ class _ProfileState extends State<Profile> {
                 SizedBox(height: 30),
                 Icon(
                   Icons.account_circle_rounded,
-                  size:
-                      MediaQuery.of(context).orientation == Orientation.portrait
-                          ? MediaQuery.of(context).size.width * 0.3
-                          : MediaQuery.of(context).size.width * 0.15,
+                  size: MediaQuery.of(context).orientation == Orientation.portrait ? MediaQuery.of(context).size.width * 0.3 : MediaQuery.of(context).size.width * 0.15,
                   color: Colors.black.withOpacity(0.75),
                 ),
                 SizedBox(height: 10),
-                Text(userDataMap['first_name'] ?? '',
-                    style:
-                        TextStyle(fontSize: 25, fontWeight: FontWeight.w800)),
+                Text(userDataMap['first_name'] ?? '', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800)),
                 SizedBox(height: 8),
                 Container(
                   width: MediaQuery.of(context).size.width * 0.4,
@@ -93,32 +87,23 @@ class _ProfileState extends State<Profile> {
                   ),
                 ),
                 SizedBox(height: 8),
-                Text(config!.appDisplayName,
-                    style:
-                        TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
+                Text(config!.appDisplayName, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800)),
                 SizedBox(height: 2),
-                Text("Version $version | Build $buildNumber",
-                    style:
-                        TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                Text("Version $version | Build $buildNumber", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                 SizedBox(height: 35),
-                dataView("Name",
-                    "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
+                dataView("Name", "${userDataMap['first_name'] ?? ''} ${userDataMap['last_name'] ?? ''} "),
                 dataView("Email", userDataMap['email'] ?? ''),
                 GestureDetector(
-                  onTap: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (_) => WarehouseList()));
+                  onTap: (){
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => WarehouseList()));
                   },
-                  child: dataView("Warehouses",
-                      "${userDataMap['assigned_warehouse_count'] ?? '0'} warehouses",
-                      valueColor: AppColors.primary),
+                  child: dataView("Warehouses", "${userDataMap['assigned_warehouse_count'] ?? '0'} warehouses", valueColor: AppColors.primary),
                 ),
                 SizedBox(height: 40),
                 GestureDetector(
                   onTap: () async {
                     await CacheService.clearPref();
-                    Navigator.pushReplacement(
-                        context, MaterialPageRoute(builder: (_) => Login()));
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => Login()));
                   },
                   child: Container(
                     width: MediaQuery.of(context).size.width * 0.5,
@@ -142,11 +127,7 @@ class _ProfileState extends State<Profile> {
                           color: Colors.white,
                         ),
                         SizedBox(height: 55, width: 20),
-                        Text("Logout",
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800)),
+                        Text("Logout", style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
                       ],
                     ),
                   ),
@@ -167,13 +148,11 @@ class _ProfileState extends State<Profile> {
         Container(
           width: MediaQuery.of(context).size.width / 2.7,
           height: 50,
-          margin: EdgeInsets.fromLTRB(
-              MediaQuery.of(context).size.width * 0.05, 10, 15, 10),
+          margin: EdgeInsets.fromLTRB(MediaQuery.of(context).size.width * 0.05, 10, 15, 10),
           padding: EdgeInsets.all(1),
           child: Text(
             title,
-            style: TextStyle(
-                color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
+            style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
           ),
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -191,13 +170,11 @@ class _ProfileState extends State<Profile> {
         Expanded(
           child: Container(
             padding: EdgeInsets.all(18),
-            margin: EdgeInsets.fromLTRB(
-                0, 10, MediaQuery.of(context).size.width * 0.05, 10),
+            margin: EdgeInsets.fromLTRB(0, 10, MediaQuery.of(context).size.width * 0.05, 10),
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: TextStyle(
-                  fontSize: 17, fontWeight: FontWeight.w500, color: valueColor),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500, color: valueColor),
             ),
           ),
         ),

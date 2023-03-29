@@ -37,19 +37,13 @@ class _DepositDetailModalState extends State<DepositDetailModal> {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: TextStyle(
-                color: Colors.black,
-                fontWeight: boldText ? FontWeight.bold : FontWeight.w500,
-                fontSize: 15),
+            style: TextStyle(color: Colors.black, fontWeight: boldText ? FontWeight.bold : FontWeight.w500, fontSize: 15),
           ),
           Spacer(),
           Text(
             value,
             textAlign: TextAlign.center,
-            style: TextStyle(
-                color: Colors.black,
-                fontWeight: boldText ? FontWeight.bold : FontWeight.w500,
-                fontSize: 15),
+            style: TextStyle(color: Colors.black, fontWeight: boldText ? FontWeight.bold : FontWeight.w500, fontSize: 15),
           ),
         ],
       ),
@@ -59,13 +53,10 @@ class _DepositDetailModalState extends State<DepositDetailModal> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10.0))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10.0))),
       contentPadding: EdgeInsets.zero,
       content: Container(
-        height: MediaQuery.of(context).orientation == Orientation.portrait
-            ? 260
-            : MediaQuery.of(context).size.height,
+        height: MediaQuery.of(context).orientation == Orientation.portrait ? 260 : MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -92,18 +83,13 @@ class _DepositDetailModalState extends State<DepositDetailModal> {
                       child: Column(
                         children: [
                           SizedBox(height: 5),
-                          buildInfoRow('Total Order Count',
-                              '${widget.selectedWaybills.length}'),
+                          buildInfoRow('Total Order Count', '${widget.selectedWaybills.length}'),
                           SizedBox(height: 5),
-                          buildInfoRow('Total Collected COD',
-                              '${numberWithCommas(snapshot.data['data']['total_collected_cod'])}'),
+                          buildInfoRow('Total Collected COD', '${numberWithCommas(snapshot.data['data']['total_collected_cod'])}'),
                           SizedBox(height: 5),
-                          buildInfoRow('Total Rider Commission',
-                              '${numberWithCommas(snapshot.data['data']['rider_commission'])}'),
+                          buildInfoRow('Total Rider Commission', '${numberWithCommas(snapshot.data['data']['rider_commission'])}'),
                           SizedBox(height: 5),
-                          buildInfoRow('NET Payable',
-                              '${numberWithCommas(snapshot.data['data']['net_payable'])}',
-                              boldText: true),
+                          buildInfoRow('NET Payable', '${numberWithCommas(snapshot.data['data']['net_payable'])}', boldText: true),
                           Container(
                             width: MediaQuery.of(context).size.width,
                             margin: EdgeInsets.fromLTRB(28, 0, 28, 0),
@@ -114,20 +100,14 @@ class _DepositDetailModalState extends State<DepositDetailModal> {
                               borderRadius: 10,
                               onPressed: () async {
                                 progress.show();
-                                String? cachedUserData =
-                                    await CacheService.getUserData();
+                                String? cachedUserData = await CacheService.getUserData();
                                 dynamic userData = jsonDecode(cachedUserData!);
-                                String res = await FinanceService.createDeposit(
-                                    widget.selectedWaybills, userData['id']!);
+                                String res = await FinanceService.createDeposit(widget.selectedWaybills, userData['id']!);
                                 progress.dismiss();
                                 if (res == 'Success') {
-                                  await showCoolAlert(context, true,
-                                      'Deposit Generated Successfully');
+                                  await showCoolAlert(context, true, 'Deposit Generated Successfully');
                                   Navigator.of(context).pop();
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => DepositList()));
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
                                 } else {
                                   await showCoolAlert(context, false, res);
                                 }
