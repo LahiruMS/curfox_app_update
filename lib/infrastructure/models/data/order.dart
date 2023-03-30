@@ -78,21 +78,12 @@ class OrderCity {
 
 class OrderMerchant {
   final String name;
-  final String address;
-  final String phone;
-  final String city;
 
-  OrderMerchant({ required this.name,
-    required this.address,
-    required this.phone,
-    required this.city});
+  OrderMerchant({ required this.name});
 
   factory OrderMerchant.fromJson(Map<String, dynamic> json) {
     return OrderMerchant(
       name: json['business_name'],
-      address: json['pickup_address'],
-      phone: json['business_phone'],
-      city: json['business_city']['name'],
     );
   }
 }
