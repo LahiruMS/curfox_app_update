@@ -211,7 +211,10 @@ class _OrderDetailState extends State<OrderDetail> {
                                     },
                                     child: FaIcon(
                                       FontAwesomeIcons.whatsapp,
-                                      color: snapshot.data!.customerPhone.isNotEmpty ? Color.fromARGB(255, 29, 190, 96) : Colors.black,
+                                      color: snapshot
+                                              .data!.customerPhone.isNotEmpty
+                                          ? Color.fromARGB(255, 29, 190, 96)
+                                          : Colors.black,
                                       size: 30,
                                     ),
                                   ),

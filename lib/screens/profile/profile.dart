@@ -40,7 +40,8 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     var config = AppConfig.of(context);
     return Scaffold(
-      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
+      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false,
+          onBackPressed: () {
         Navigator.of(context).pop();
       }),
       body: Container(

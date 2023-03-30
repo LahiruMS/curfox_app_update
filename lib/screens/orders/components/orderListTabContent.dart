@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';

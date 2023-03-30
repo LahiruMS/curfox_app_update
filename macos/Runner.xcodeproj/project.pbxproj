@@ -123,7 +123,7 @@
 		33CC10EE2044A3C60003C045 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				33CC10ED2044A3C60003C045 /* curfox.app */,
+				33CC10ED2044A3C60003C045 /* .app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -161,17 +161,6 @@
 				33BA886A226E78AF003329D5 /* Configs */,
 			);
 			path = Runner;
-			sourceTree = "<group>";
-		};
-		D55615195081D56F1B5C01E7 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				EA3D93FD2770A51E6A13E39E /* Pods-Runner.debug.xcconfig */,
-				503EE0BCAB27306652222CA5 /* Pods-Runner.release.xcconfig */,
-				44CDF509CF5216C9BA93ACC3 /* Pods-Runner.profile.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		D73912EC22F37F3D000D13A0 /* Frameworks */ = {
