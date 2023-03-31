@@ -22,7 +22,6 @@ class AuthService {
       await StaffService.updateFCMToken();
       return 'Success';
     } catch (e) {
-      // return response;
       // Return a default error message instead of the response object
       return 'An error occurred while logging in';
     }
