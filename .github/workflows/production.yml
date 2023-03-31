@@ -38,19 +38,19 @@ jobs:
           echo FIREBASE_CURFOX_PROJECT_ID=${{ secrets.FIREBASE_CURFOX_PROJECT_ID }} >> .env
           echo FIREBASE_CURFOX_BUCKET=${{ secrets.FIREBASE_CURFOX_BUCKET }} >> .env
           echo FIREBASE_CURFOX_FCM_SENDER_ID=${{ secrets.FIREBASE_CURFOX_FCM_SENDER_ID }} >> .env
-          echo FIREBASE_PARALLAX__ID=${{ secrets.FIREBASE_PARALLAX__ID }} >> .env
-          echo FIREBASE_DEMO__ID=${{ secrets.FIREBASE_DEMO__ID }} >> .env
-          echo FIREBASE_MNG__ID=${{ secrets.FIREBASE_MNG__ID }} >> .env
-          echo FIREBASE_JHATTA__ID=${{ secrets.FIREBASE_JHATTA__ID }} >> .env
-          echo FIREBASE_VEGAYA__ID=${{ secrets.FIREBASE_VEGAYA__ID }} >> .env
-          echo FIREBASE_REDBOX__ID=${{ secrets.FIREBASE_REDBOX__ID }} >> .env
-          echo FIREBASE_ZEEBO__ID=${{ secrets.FIREBASE_ZEEBO__ID }} >> .env
-          echo FIREBASE_DIANASIA__ID=${{ secrets.FIREBASE_DIANASIA__ID }} >> .env
-          echo FIREBASE_REDMAIL__ID=${{ secrets.FIREBASE_REDMAIL__ID }} >> .env
-          echo FIREBASE_DANFE__ID=${{ secrets.FIREBASE_DANFE__ID }} >> .env
-          echo FIREBASE_EMOVERSERVICE__ID=${{ secrets.FIREBASE_EMOVERSERVICE__ID }} >> .env
-          echo FIREBASE_AZOOZEXPRESS__ID=${{ secrets.FIREBASE_AZOOZEXPRESS__ID }} >> .env
-          echo FIREBASE_LLKEXPRESS__ID=${{ secrets.FIREBASE_LLKEXPRESS__ID }} >> .env
+          echo FIREBASE_PARALLAX_CURFOX_APP_ID=${{ secrets.FIREBASE_PARALLAX_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DEMO_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_MNG_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_JHATTA_CURFOX_APP_ID=${{ secrets.FIREBASE_JHATTA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_VEGAYA_CURFOX_APP_ID=${{ secrets.FIREBASE_VEGAYA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_REDBOX_CURFOX_APP_ID=${{ secrets.FIREBASE_REDBOX_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_ZEEBO_CURFOX_APP_ID=${{ secrets.FIREBASE_ZEEBO_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DIANASIA_CURFOX_APP_ID=${{ secrets.FIREBASE_DIANASIA_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_REDMAIL_CURFOX_APP_ID=${{ secrets.FIREBASE_REDMAIL_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_DANFE_CURFOX_APP_ID=${{ secrets.FIREBASE_DANFE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_EMOVERSERVICE_CURFOX_APP_ID=${{ secrets.FIREBASE_EMOVERSERVICE_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_LLKEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_LLKEXPRESS_CURFOX_APP_ID }} >> .env
           cat .env
 
       - run: flutter build apk --release -t lib/flavours/main_parallax.dart --flavor parallax

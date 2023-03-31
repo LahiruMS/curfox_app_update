@@ -30,7 +30,7 @@ class DefaultFirebaseOptions {
   static FirebaseOptions android(String tenantPrefix) {
     return FirebaseOptions(
       apiKey: dotenv.env['FIREBASE_CURFOX_API_KEY']!,
-      appId: dotenv.env['FIREBASE_${tenantPrefix}__ID']!,
+      appId: dotenv.env['FIREBASE_${tenantPrefix}_CURFOX_APP_ID']!,
       messagingSenderId: dotenv.env['FIREBASE_CURFOX_FCM_SENDER_ID']!,
       projectId: dotenv.env['FIREBASE_CURFOX_PROJECT_ID']!,
       storageBucket: dotenv.env['FIREBASE_CURFOX_BUCKET']!,
@@ -40,7 +40,7 @@ class DefaultFirebaseOptions {
   static FirebaseOptions ios(String tenantPrefix) {
     return FirebaseOptions(
       apiKey: dotenv.env['FIREBASE_CURFOX_API_KEY']!,
-      appId: dotenv.env['FIREBASE_${tenantPrefix}__ID']!,
+      appId: dotenv.env['FIREBASE_${tenantPrefix}_CURFOX_APP_ID']!,
       messagingSenderId: dotenv.env['FIREBASE_CURFOX_FCM_SENDER_ID']!,
       projectId: dotenv.env['FIREBASE_CURFOX_PROJECT_ID']!,
       storageBucket: dotenv.env['FIREBASE_CURFOX_BUCKET']!,
