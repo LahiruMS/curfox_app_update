@@ -16,7 +16,6 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   Map<String, dynamic> userDataMap = {};
-  //late String version;
   late String version = '3.0.3';
   late String buildNumber = '1.0.0+1';
 
