@@ -200,7 +200,10 @@ class _OrderDetailState extends State<OrderDetail> {
                                         dynamic riderName = snapshot.data!.rider!.name.replaceAll(RegExp(' '), '+');
                                         String companyName = StateHelpers.businessSettings.companyName.replaceAll(RegExp(' '), '+');
                                         String trackingNumber = snapshot.data!.waybillNo.replaceAll(RegExp(' '), '+');
-                                        String message = "Hi+,+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
+
+                                        // String message = "Hi+,+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
+                                        String message = "Hi+,+$customerName%21%0AYour+package+placed+with+$merchantName+will+be+delivered+by+me+from+$companyName%2E+Your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E%0AThank+you%2E";
+
                                         String url = "https://api.whatsapp.com/send/?phone=${int.parse(snapshot.data!.customerPhone).toInt()}&text=$message&type=phone_number&app_absent=0";
                                         if (await canLaunch(Uri.decodeComponent(url))) {
                                           await launch(Uri.decodeComponent(url));
