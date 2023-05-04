@@ -1,4 +1,5 @@
 import 'dart:io' show Platform, exit;
+import 'package:curfox/infrastructure/services/apiService.dart';
 import 'package:flutter/services.dart';
 import 'package:curfox/helpers/customIcons.dart';
 import 'package:curfox/helpers/mixins.dart';
@@ -21,6 +22,8 @@ import 'package:curfox/screens/widgets/noPermissionComponent.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
+const _settingResourcePublic = '/settings';
+
 class HomePage extends StatefulWidget {
   @override
   _HomePageState createState() => _HomePageState();
@@ -28,15 +31,26 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
-  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
+  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
+      new GlobalKey<RefreshIndicatorState>();
   late Future<dynamic> futureOrderSummary;
   late Future<dynamic> futureFinanceDashboard;
+  // late Color primary_color;
 
   @override
   void initState() {
     super.initState();
     _refresh();
+    _fetchThemeSettingNoAuth();
   }
+
+  Future<void> _fetchThemeSettingNoAuth() async {
+    final response =
+        await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
+    print(response);
+    print(response['rgbo_color']);
+    AppColors.updatePrimaryColor(response['rgbo_color']);
+    }
 
   Future<Null> _refresh() async {
     futureOrderSummary = OrderService.fetchOrderSummary();
@@ -104,7 +118,8 @@ class _HomePageState extends State<HomePage> {
                                       type: PageTransitionType.rightToLeft,
                                       duration: Duration(milliseconds: 250),
                                       curve: Curves.ease,
-                                      child: Scanner(scanType: "Barcode Submit"),
+                                      child:
+                                          Scanner(scanType: "Barcode Submit"),
                                     ),
                                   );
                                 },
@@ -161,7 +176,10 @@ class _HomePageState extends State<HomePage> {
               bottomRight: Radius.circular(50.0),
             ),
           ),
-          toolbarHeight: MediaQuery.of(context).orientation == Orientation.portrait ? 90 : 70,
+          toolbarHeight:
+              MediaQuery.of(context).orientation == Orientation.portrait
+                  ? 90
+                  : 70,
         ),
         drawer: Profile(),
         body: RefreshIndicator(
@@ -172,7 +190,10 @@ class _HomePageState extends State<HomePage> {
             future: futureOrderSummary,
             builder: (context, snapshot) {
               try {
-                if (snapshot.data.toString().contains("User does not have the right permissions")) return NoPermissionComponent();
+                if (snapshot.data
+                    .toString()
+                    .contains("User does not have the right permissions"))
+                  return NoPermissionComponent();
                 if (snapshot.hasData) {
                   return Container(
                     decoration: BoxDecoration(
@@ -195,48 +216,70 @@ class _HomePageState extends State<HomePage> {
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Pickup', 0);
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList()));
                                 },
                                 child: PendingCardWidget(
                                   title: "Pending Pickup",
-                                  amount: snapshot.data['pickup_pending']['count'].toString(),
+                                  amount: snapshot.data['pickup_pending']
+                                          ['count']
+                                      .toString(),
                                   types: "ORDERS",
                                 ),
                               ),
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Delivery', 0);
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList()));
                                 },
-                                child: PendingCardWidget(title: "Pending Delivery", amount: snapshot.data['delivery_pending']['count'].toString(), types: "ORDERS"),
+                                child: PendingCardWidget(
+                                    title: "Pending Delivery",
+                                    amount: snapshot.data['delivery_pending']
+                                            ['count']
+                                        .toString(),
+                                    types: "ORDERS"),
                               ),
                             ],
                           ),
-                          StateHelpers.orderSettings.truckDriverEnabled && StateHelpers.orderSettings.truckDriverRoleName == 'Rider'
+                          StateHelpers.orderSettings.truckDriverEnabled &&
+                                  StateHelpers
+                                          .orderSettings.truckDriverRoleName ==
+                                      'Rider'
                               ? Row(
                                   children: [
                                     GestureDetector(
                                       onTap: () {
                                         initializeHelperStates('In Transit', 0);
-                                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                        Navigator.pushReplacement(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    OrderList()));
                                       },
                                       child: Container(
-                                        width: MediaQuery.of(context).size.width,
+                                        width:
+                                            MediaQuery.of(context).size.width,
                                         child: Padding(
-                                          padding: EdgeInsets.fromLTRB(15, 0, 15, 10),
+                                          padding: EdgeInsets.fromLTRB(
+                                              15, 0, 15, 10),
                                           child: Container(
                                               padding: EdgeInsets.all(10),
                                               decoration: BoxDecoration(
                                                 color: AppColors.primary,
-                                                borderRadius: BorderRadius.circular(5),
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
                                               ),
                                               child: Center(
                                                 child: Text(
                                                   "In Transit Orders",
                                                   style: TextStyle(
-                                                    fontSize: 18,
-                                                    color: Colors.white
-                                                  ),
+                                                      fontSize: 18,
+                                                      color: Colors.white),
                                                 ),
                                               )),
                                         ),
@@ -247,30 +290,46 @@ class _HomePageState extends State<HomePage> {
                               : Container(),
                           FutureBuilder(
                               future: futureFinanceDashboard,
-                              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                              builder: (BuildContext context,
+                                  AsyncSnapshot<dynamic> snapshot) {
                                 if (snapshot.hasData) {
                                   return Column(
                                     children: [
                                       Align(
                                         child: TotalEarningCardWidget(
                                           title: "Total Earning",
-                                          amount: numberWithCommas(snapshot.data['total_earnings']['rider_commission']),
-                                          currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                          amount: numberWithCommas(
+                                              snapshot.data['total_earnings']
+                                                  ['rider_commission']),
+                                          currency: StateHelpers
+                                                      .businessSettings
+                                                      .companyCurrency ==
+                                                  'Rs'
+                                              ? 'LKR'
+                                              : StateHelpers.businessSettings
+                                                  .companyCurrency,
                                         ),
                                       ),
                                       Align(
                                         child: CodDetailedDashboardWidget(
-                                          depositTitle: "Total COD to be deposited",
-                                          depositAmount: numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']),
+                                          depositTitle:
+                                              "Total COD to be deposited",
+                                          depositAmount: numberWithCommas(
+                                              snapshot.data[
+                                                      'total_cod_to_deposit']
+                                                  ['deposit_amount']),
                                           handTitle: "Total COD in hand",
-                                          handAmount: numberWithCommas(snapshot.data['total_cod_in_hand']['sum']),
+                                          handAmount: numberWithCommas(
+                                              snapshot.data['total_cod_in_hand']
+                                                  ['sum']),
                                         ),
                                       ),
                                     ],
                                   );
                                 } else {
                                   return Container(
-                                    height: MediaQuery.of(context).size.height * 0.3,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.3,
                                     child: LoadingIndicator(),
                                   );
                                 }
@@ -281,21 +340,29 @@ class _HomePageState extends State<HomePage> {
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Pickup', 1);
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList()));
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Picked Up",
-                                  amount: snapshot.data['picked_up']['count'].toString(),
+                                  amount: snapshot.data['picked_up']['count']
+                                      .toString(),
                                 ),
                               ),
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Delivery', 1);
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList()));
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Delivered",
-                                  amount: snapshot.data['delivered']['count'].toString(),
+                                  amount: snapshot.data['delivered']['count']
+                                      .toString(),
                                 ),
                               )
                             ],
@@ -318,3 +385,11 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
+@override
+Widget build(BuildContext context) {
+  // TODO: implement build
+  throw UnimplementedError();
+}
+
+void _refresh() {}

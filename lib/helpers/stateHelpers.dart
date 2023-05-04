@@ -8,7 +8,7 @@ class StateHelpers {
   static int selectedTabIndex = 0;
 
   //settings
-  static Map<String,dynamic> appSettings = {
+  static Map<String, dynamic> appSettings = {
     'vibration': true,
     'notifications': true,
   };

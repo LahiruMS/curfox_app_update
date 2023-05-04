@@ -10,7 +10,7 @@ import 'package:curfox/screens/widgets/alertDialog.dart';
 import 'package:curfox/screens/widgets/entryField.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
-
+// const _settingResourcePublic = '/settings';
 class Login extends StatefulWidget {
   @override
   _LoginDemoState createState() => _LoginDemoState();
@@ -38,6 +38,7 @@ class _LoginDemoState extends State<Login> {
           return Scaffold(
             backgroundColor: Colors.white,
             body: Container(
+              
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
@@ -104,12 +105,14 @@ class _LoginDemoState extends State<Login> {
                                         if (authenticationMessage == "Success") {
                                           StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
                                           StateHelpers.orderSettings = OrderSetting.fromJson(await SettingService.fetchOrderSetting());
+                                          // StateHelpers.themeSettings = ThemeSetting.fromJson(await SettingService.fetchThemeSettingNoAuth());
                                           Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
                                         } else {
                                           await showCoolAlert(context, false, authenticationMessage!);
                                         }
                                       }
                                     },
+                                    
                                     child: Text(
                                       'Login',
                                       style: TextStyle(

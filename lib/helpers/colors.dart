@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
 
+
 class AppColors {
-  static const primary = const Color(0xFF1d73be);
+  static final primaryColorNotifier = ValueNotifier<Color>(
+      Color.fromARGB(255, 150, 0, 142)); // initialize with a default color
+  static var primary = primaryColorNotifier.value;
+
+  static void updatePrimaryColor(List<dynamic> colorArray) {
+    primary = Color.fromRGBO(
+        colorArray[0], colorArray[1], colorArray[2], colorArray[3].toDouble());
+    print(primary);
+  }
+
   static const success = const Color(0xFF26F837);
   static const fail = const Color(0xFFFF293A);
   static const red = {
@@ -21,10 +31,13 @@ class AppColors {
     "dark": Color(0xFF565656),
     "darker": Color(0xFF292929),
   };
-  static const cyan = {
-    'light': Color(0xFF5ae0f0)
-  };
-  static const green = {
-    'dark': Color(0xFF00c46f)
-  };
+  static const cyan = {'light': Color(0xFF5ae0f0)};
+  static const green = {'dark': Color(0xFF00c46f)};
+
+  static primary_color(int i) {}
 }
+
+
+
+
+
