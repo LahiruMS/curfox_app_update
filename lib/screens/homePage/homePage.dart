@@ -35,13 +35,12 @@ class _HomePageState extends State<HomePage> {
       new GlobalKey<RefreshIndicatorState>();
   late Future<dynamic> futureOrderSummary;
   late Future<dynamic> futureFinanceDashboard;
-  // late Color primary_color;
 
   @override
   void initState() {
     super.initState();
     _refresh();
-    _fetchThemeSettingNoAuth();
+  _fetchThemeSettingNoAuth();
   }
 
   Future<void> _fetchThemeSettingNoAuth() async {

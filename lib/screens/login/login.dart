@@ -3,6 +3,7 @@ import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/models/data/setting/businessSetting.dart';
 import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
+import 'package:curfox/infrastructure/services/apiService.dart';
 import 'package:curfox/infrastructure/services/authService.dart';
 import 'package:curfox/infrastructure/services/settingService.dart';
 import 'package:curfox/screens/homePage/homePage.dart';
@@ -20,6 +21,21 @@ class _LoginDemoState extends State<Login> {
   var progress;
   TextEditingController _emailController = new TextEditingController();
   TextEditingController _passwordController = new TextEditingController();
+
+
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _fetchThemeSettingNoAuth();
+  // }
+
+  // Future<void> _fetchThemeSettingNoAuth() async {
+  //   final response = await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
+  //   print(response);
+  //   print(response['rgbo_color']);
+  //   AppColors.updatePrimaryColor(response['rgbo_color']);
+  // }
+
 
   @override
   void dispose() {

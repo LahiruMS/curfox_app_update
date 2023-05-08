@@ -1,7 +1,6 @@
 import 'apiService.dart';
 
 class SettingService {
-  // static const _settingResourcePublic = '/settings';
   static const _settingResource = '/admin/settings';
 
   static Future<dynamic> fetchBusinessSettingDetails() async {

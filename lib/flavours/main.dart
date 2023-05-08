@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:curfox/helpers/firebaseOptions.dart';
 import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
+import 'package:curfox/infrastructure/services/apiService.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/appHttpOverrides.dart';
@@ -35,15 +36,31 @@ void mainCommon(
   String? appSettings = await CacheService.getAppSettings();
   if (appSettings != null) StateHelpers.appSettings = jsonDecode(appSettings);
   if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
-  // final colorResponse = await http.get(Uri.parse('https://dev.api.curfox.parallaxtec.com/api/theme-color'));
 }
 class MyApp extends StatefulWidget {
   @override
+  
   State<MyApp> createState() => _MyAppState();
 }
-
-
 class _MyAppState extends State<MyApp> {
+
+  @override
+  void initState() {
+    super.initState();
+    // _fetchThemeSettingNoAuth();
+  }
+
+  // Future<void> _fetchThemeSettingNoAuth() async {
+  //   final response =
+  //       await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
+  //       // var http;
+  //       // final response = await http.get(Uri.parse('https://dev.api.curfox.parallaxtec.com/api/settings/theme-color-mobile')); 
+  //   print(response);
+  //   print(response['rgbo_color']);
+  //   AppColors.updatePrimaryColor(response['rgbo_color']);
+      
+  //   }
+
   Future<bool> checkLoginStatus() async {
     await CacheService.checkFirstRun();
     bool status = await CacheService.getLoggedInStatus();
