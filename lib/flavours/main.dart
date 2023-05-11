@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:curfox/helpers/firebaseOptions.dart';
 import 'package:curfox/infrastructure/models/data/setting/orderSetting.dart';
-import 'package:curfox/infrastructure/services/apiService.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:curfox/helpers/appConfig.dart';
 import 'package:curfox/helpers/appHttpOverrides.dart';
@@ -20,8 +19,6 @@ import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-// const _settingResourcePublic = '/settings';
-
 void mainCommon(
     {required String tenant,
     required String apiUrl,
@@ -37,29 +34,17 @@ void mainCommon(
   if (appSettings != null) StateHelpers.appSettings = jsonDecode(appSettings);
   if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
 }
+
 class MyApp extends StatefulWidget {
   @override
-  
   State<MyApp> createState() => _MyAppState();
 }
-class _MyAppState extends State<MyApp> {
 
+class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    // _fetchThemeSettingNoAuth();
   }
-
-  // Future<void> _fetchThemeSettingNoAuth() async {
-  //   final response =
-  //       await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
-  //       // var http;
-  //       // final response = await http.get(Uri.parse('https://dev.api.curfox.parallaxtec.com/api/settings/theme-color-mobile')); 
-  //   print(response);
-  //   print(response['rgbo_color']);
-  //   AppColors.updatePrimaryColor(response['rgbo_color']);
-      
-  //   }
 
   Future<bool> checkLoginStatus() async {
     await CacheService.checkFirstRun();
@@ -87,6 +72,7 @@ class _MyAppState extends State<MyApp> {
           context, new MaterialPageRoute(builder: (context) => Login()));
     }
   }
+
   Widget build(BuildContext context) {
     var config = AppConfig.of(context);
     return _buildApp(config!.appDisplayName);

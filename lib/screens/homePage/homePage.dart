@@ -21,6 +21,7 @@ import 'package:curfox/screens/homePage/components/totalEarning.dart';
 import 'package:curfox/screens/widgets/noPermissionComponent.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _settingResourcePublic = '/settings';
 
@@ -36,20 +37,40 @@ class _HomePageState extends State<HomePage> {
   late Future<dynamic> futureOrderSummary;
   late Future<dynamic> futureFinanceDashboard;
 
+  late SharedPreferences prefs;
+
   @override
   void initState() {
     super.initState();
     _refresh();
-  _fetchThemeSettingNoAuth();
+    _fetchThemeSettingNoAuth();
   }
 
   Future<void> _fetchThemeSettingNoAuth() async {
     final response =
         await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
-    print(response);
-    print(response['rgbo_color']);
-    AppColors.updatePrimaryColor(response['rgbo_color']);
+    final color = response['rgbo_color'];
+    final List<int> colorList = List<int>.from(color);
+
+    // Initialize shared preferences
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    // Save the color value in shared preferences
+    await prefs.setStringList(
+        'app_color', colorList.map((c) => c.toString()).toList());
+
+    // Apply the saved color value
+    final savedColor = prefs.getStringList('app_color');
+    if (savedColor != null) {
+      AppColors.updatePrimaryColor(
+          savedColor.map((c) => int.parse(c)).toList());
     }
+    // Delay a short time to give shared preferences a chance to save
+    await Future.delayed(Duration(milliseconds: 100));
+
+    // Force a refresh of the home page to update the app bar color
+    setState(() {});
+  }
 
   Future<Null> _refresh() async {
     futureOrderSummary = OrderService.fetchOrderSummary();

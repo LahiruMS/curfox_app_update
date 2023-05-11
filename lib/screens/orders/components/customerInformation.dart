@@ -22,9 +22,8 @@ class CustomerInformation extends StatelessWidget {
             style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: title == "Phone Number"
-                    ? AppColors.primary
-                    : Colors.black),
+                color:
+                    title == "Phone Number" ? AppColors.primary : Colors.black),
           ),
         )
       ],
