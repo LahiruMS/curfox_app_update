@@ -19,15 +19,11 @@ import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void mainCommon(
-    {required String tenant,
-    required String apiUrl,
-    required String envTenantPrefix}) async {
+void mainCommon({required String tenant, required String apiUrl, required String envTenantPrefix}) async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new AppHttpOverrides();
   await dotenv.load(fileName: ".env");
-  await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.getCurrentPlatform(envTenantPrefix));
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.getCurrentPlatform(envTenantPrefix));
   ApiConfig.baseUrl = apiUrl;
   ApiConfig.tenant = tenant;
   String? appSettings = await CacheService.getAppSettings();
@@ -61,15 +57,11 @@ class _MyAppState extends State<MyApp> {
     String? password = await CacheService.getUserPassword();
     String? authenticationMessage = await AuthService.login(email, password);
     if (authenticationMessage == "Success") {
-      StateHelpers.businessSettings = BusinessSetting.fromJson(
-          await SettingService.fetchBusinessSettingDetails());
-      StateHelpers.orderSettings =
-          OrderSetting.fromJson(await SettingService.fetchOrderSetting());
-      Navigator.pushReplacement(
-          context, new MaterialPageRoute(builder: (context) => HomePage()));
+      StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+      StateHelpers.orderSettings = OrderSetting.fromJson(await SettingService.fetchOrderSetting());
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
     } else {
-      Navigator.pushReplacement(
-          context, new MaterialPageRoute(builder: (context) => Login()));
+      Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => Login()));
     }
   }
 
@@ -84,8 +76,8 @@ class _MyAppState extends State<MyApp> {
       title: appName,
       theme: ThemeData(
         colorScheme: ThemeData().colorScheme.copyWith(
-              primary: AppColors.primary,
-            ),
+          primary: AppColors.primary,
+        ),
       ),
       home: SafeArea(
         child: FutureBuilder<bool>(

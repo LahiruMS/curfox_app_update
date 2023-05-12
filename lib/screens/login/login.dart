@@ -55,12 +55,7 @@ class _LoginDemoState extends State<Login> {
                       Padding(
                         padding: const EdgeInsets.only(top: 30.0),
                         child: Center(
-                          child: Container(
-                              child: Image.asset(
-                                  'assets/images/${config!.appLogo}.png',
-                                  width: 300,
-                                  height: 300,
-                                  fit: BoxFit.fill)),
+                          child: Container(child: Image.asset('assets/images/${config!.appLogo}.png', width: 300, height: 300, fit: BoxFit.fill)),
                         ),
                       ),
                       Padding(
@@ -70,41 +65,20 @@ class _LoginDemoState extends State<Login> {
                             color: AppColors.blue['bgGradient']!,
                             borderRadius: BorderRadius.circular(15),
                             boxShadow: [
-                              BoxShadow(
-                                  spreadRadius: 0,
-                                  color: Colors.black.withOpacity(0.02),
-                                  blurRadius: 3),
-                              BoxShadow(
-                                  spreadRadius: 2,
-                                  color: Colors.black.withOpacity(0.03),
-                                  blurRadius: 12),
-                              BoxShadow(
-                                  spreadRadius: 0,
-                                  color: Colors.black.withOpacity(0.08),
-                                  blurRadius: 12,
-                                  offset: Offset(0, 12)),
+                              BoxShadow(spreadRadius: 0, color: Colors.black.withOpacity(0.02), blurRadius: 3),
+                              BoxShadow(spreadRadius: 2, color: Colors.black.withOpacity(0.03), blurRadius: 12),
+                              BoxShadow(spreadRadius: 0, color: Colors.black.withOpacity(0.08), blurRadius: 12, offset: Offset(0,12)),
                             ],
                           ),
                           child: Column(
                             children: [
                               SizedBox(height: 40),
-                              EntryField(
-                                  controller: _emailController,
-                                  obscureText: false,
-                                  label: 'Email',
-                                  hint: 'Enter valid email',
-                                  icon: Icons.person),
+                              EntryField(controller: _emailController, obscureText: false, label: 'Email', hint: 'Enter valid email', icon: Icons.person),
                               SizedBox(height: 20),
-                              EntryField(
-                                  controller: _passwordController,
-                                  obscureText: true,
-                                  label: 'Password',
-                                  hint: 'Enter correct password',
-                                  icon: Icons.lock),
+                              EntryField(controller: _passwordController, obscureText: true, label: 'Password', hint: 'Enter correct password', icon: Icons.lock),
                               SizedBox(height: 30),
                               Padding(
-                                padding:
-                                    const EdgeInsets.fromLTRB(60, 0, 60, 0),
+                                padding: const EdgeInsets.fromLTRB(60,0,60,0),
                                 child: Container(
                                   height: 45,
                                   width: MediaQuery.of(context).size.width,
@@ -121,36 +95,18 @@ class _LoginDemoState extends State<Login> {
                                   ),
                                   child: TextButton(
                                     onPressed: () async {
-                                      if (_emailController.text.isEmpty ||
-                                          _passwordController.text.isEmpty) {
-                                        await showCoolAlert(context, false,
-                                            'Please fill all fields');
+                                      if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
+                                        await showCoolAlert(context, false, 'Please fill all fields');
                                       } else {
                                         progress.show();
-                                        String? authenticationMessage =
-                                            await AuthService.login(
-                                                _emailController.text,
-                                                _passwordController.text);
+                                        String? authenticationMessage = await AuthService.login(_emailController.text, _passwordController.text);
                                         progress.dismiss();
-                                        if (authenticationMessage ==
-                                            "Success") {
-                                          StateHelpers.businessSettings =
-                                              BusinessSetting.fromJson(
-                                                  await SettingService
-                                                      .fetchBusinessSettingDetails());
-                                          StateHelpers.orderSettings =
-                                              OrderSetting.fromJson(
-                                                  await SettingService
-                                                      .fetchOrderSetting());
-                                          // StateHelpers.themeSettings = ThemeSetting.fromJson(await SettingService.fetchThemeSettingNoAuth());
-                                          Navigator.pushReplacement(
-                                              context,
-                                              new MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      HomePage()));
+                                        if (authenticationMessage == "Success") {
+                                          StateHelpers.businessSettings = BusinessSetting.fromJson(await SettingService.fetchBusinessSettingDetails());
+                                          StateHelpers.orderSettings = OrderSetting.fromJson(await SettingService.fetchOrderSetting());
+                                          Navigator.pushReplacement(context, new MaterialPageRoute(builder: (context) => HomePage()));
                                         } else {
-                                          await showCoolAlert(context, false,
-                                              authenticationMessage!);
+                                          await showCoolAlert(context, false, authenticationMessage!);
                                         }
                                       }
                                     },

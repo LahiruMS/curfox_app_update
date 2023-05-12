@@ -32,8 +32,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _scaffoldKey = new GlobalKey<ScaffoldState>();
-  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
-      new GlobalKey<RefreshIndicatorState>();
+  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = new GlobalKey<RefreshIndicatorState>();
   late Future<dynamic> futureOrderSummary;
   late Future<dynamic> futureFinanceDashboard;
 
@@ -138,8 +137,7 @@ class _HomePageState extends State<HomePage> {
                                       type: PageTransitionType.rightToLeft,
                                       duration: Duration(milliseconds: 250),
                                       curve: Curves.ease,
-                                      child:
-                                          Scanner(scanType: "Barcode Submit"),
+                                      child: Scanner(scanType: "Barcode Submit"),
                                     ),
                                   );
                                 },
@@ -196,10 +194,7 @@ class _HomePageState extends State<HomePage> {
               bottomRight: Radius.circular(50.0),
             ),
           ),
-          toolbarHeight:
-              MediaQuery.of(context).orientation == Orientation.portrait
-                  ? 90
-                  : 70,
+          toolbarHeight: MediaQuery.of(context).orientation == Orientation.portrait ? 90 : 70,
         ),
         drawer: Profile(),
         body: RefreshIndicator(
@@ -210,10 +205,7 @@ class _HomePageState extends State<HomePage> {
             future: futureOrderSummary,
             builder: (context, snapshot) {
               try {
-                if (snapshot.data
-                    .toString()
-                    .contains("User does not have the right permissions"))
-                  return NoPermissionComponent();
+                if (snapshot.data.toString().contains("User does not have the right permissions")) return NoPermissionComponent();
                 if (snapshot.hasData) {
                   return Container(
                     decoration: BoxDecoration(
@@ -236,70 +228,48 @@ class _HomePageState extends State<HomePage> {
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Pickup', 0);
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
                                 child: PendingCardWidget(
                                   title: "Pending Pickup",
-                                  amount: snapshot.data['pickup_pending']
-                                          ['count']
-                                      .toString(),
+                                  amount: snapshot.data['pickup_pending']['count'].toString(),
                                   types: "ORDERS",
                                 ),
                               ),
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Delivery', 0);
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                 },
-                                child: PendingCardWidget(
-                                    title: "Pending Delivery",
-                                    amount: snapshot.data['delivery_pending']
-                                            ['count']
-                                        .toString(),
-                                    types: "ORDERS"),
+                                child: PendingCardWidget(title: "Pending Delivery", amount: snapshot.data['delivery_pending']['count'].toString(), types: "ORDERS"),
                               ),
                             ],
                           ),
-                          StateHelpers.orderSettings.truckDriverEnabled &&
-                                  StateHelpers
-                                          .orderSettings.truckDriverRoleName ==
-                                      'Rider'
+                          StateHelpers.orderSettings.truckDriverEnabled && StateHelpers.orderSettings.truckDriverRoleName == 'Rider'
                               ? Row(
                                   children: [
                                     GestureDetector(
                                       onTap: () {
                                         initializeHelperStates('In Transit', 0);
-                                        Navigator.pushReplacement(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    OrderList()));
+                                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
                                       },
                                       child: Container(
-                                        width:
-                                            MediaQuery.of(context).size.width,
+                                        width: MediaQuery.of(context).size.width,
                                         child: Padding(
-                                          padding: EdgeInsets.fromLTRB(
-                                              15, 0, 15, 10),
+                                          padding: EdgeInsets.fromLTRB(15, 0, 15, 10),
                                           child: Container(
                                               padding: EdgeInsets.all(10),
                                               decoration: BoxDecoration(
                                                 color: AppColors.primary,
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
+                                                borderRadius: BorderRadius.circular(5),
                                               ),
                                               child: Center(
                                                 child: Text(
                                                   "In Transit Orders",
                                                   style: TextStyle(
-                                                      fontSize: 18,
-                                                      color: Colors.white),
+                                                    fontSize: 18,
+                                                    color: Colors.white
+                                                  ),
                                                 ),
                                               )),
                                         ),

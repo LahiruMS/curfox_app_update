@@ -19,11 +19,7 @@ class CustomerInformation extends StatelessWidget {
           child: Text(
             value,
             textAlign: TextAlign.right,
-            style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color:
-                    title == "Phone Number" ? AppColors.primary : Colors.black),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: title == "Phone Number" ? AppColors.primary : Colors.black),
           ),
         )
       ],
@@ -36,8 +32,7 @@ class CustomerInformation extends StatelessWidget {
       children: [
         Text(
           order!.waybillNo,
-          style: TextStyle(
-              color: Colors.black, fontSize: 30, fontWeight: FontWeight.w900),
+          style: TextStyle(color: Colors.black, fontSize: 30, fontWeight: FontWeight.w900),
         ),
         SizedBox(height: 25),
         buildInfoRow("Date", order!.updatedAt.substring(0, 10)),

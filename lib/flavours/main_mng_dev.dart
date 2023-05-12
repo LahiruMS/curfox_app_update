@@ -7,9 +7,7 @@ void main() {
   Widget configuredApp = AppConfig(
     appDisplayName: "MNG Dev",
     appLogo: "mng_logo",
-    child: MyApp(
-      
-    ),
+    child: MyApp(),
   );
 
   mainCommon(tenant: 'mng', apiUrl: ApiConfig.baseUrlDev, envTenantPrefix: 'MNG_DEV');
