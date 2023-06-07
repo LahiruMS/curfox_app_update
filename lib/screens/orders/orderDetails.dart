@@ -20,6 +20,7 @@ import 'package:curfox/screens/orders/statusOptions/pickup/pickedUp.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -178,12 +179,12 @@ class _OrderDetailState extends State<OrderDetail> {
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () async {
-                                        String url = "tel://${snapshot.data!.customerPhone}";   
+                                        String url = "tel://${snapshot.data!.customerPhone}";
                                         if (await canLaunchUrlString(url)) {
                                           await launchUrlString(url);
                                         } else {
                                           throw 'Could not launch a call to $url';
-                                        }   
+                                        }
                                       }
                                     ,
                                     child: Icon(
@@ -209,15 +210,18 @@ class _OrderDetailState extends State<OrderDetail> {
                                           await launch(Uri.decodeComponent(url));
                                         } else {
                                           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Whatsapp not installed")));
-                                        }   
+                                        }
                                     },
-                                    child: Icon(
-                                      Icons.whatsapp_rounded,
-                                      color: snapshot.data!.customerPhone.isNotEmpty ? Color.fromARGB(255, 29, 190, 96) : Colors.black,
+                                    child: FaIcon(
+                                      FontAwesomeIcons.whatsapp,
+                                      color: snapshot
+                                              .data!.customerPhone.isNotEmpty
+                                          ? Color.fromARGB(255, 29, 190, 96)
+                                          : Colors.black,
                                       size: 30,
                                     ),
                                   ),
-                                  
+
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () {

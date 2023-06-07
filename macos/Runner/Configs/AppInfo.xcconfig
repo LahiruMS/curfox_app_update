@@ -11,4 +11,4 @@ PRODUCT_NAME = curfox
 PRODUCT_BUNDLE_IDENTIFIER = com.curfox.curfox
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2021 com.curfox. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2023 com.curfox. All rights reserved.

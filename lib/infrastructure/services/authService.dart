@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:curfox/helpers/cacheService.dart';
 import 'package:curfox/infrastructure/services/staffService.dart';
@@ -21,7 +22,8 @@ class AuthService {
       await StaffService.updateFCMToken();
       return 'Success';
     } catch (e) {
-      return response;
+      // Return a default error message instead of the response object
+      return 'An error occurred while logging in';
     }
   }
 
