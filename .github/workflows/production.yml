@@ -28,7 +28,7 @@ jobs:
           java-version: '12.x'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '2.10.4'
+          flutter-version: '3.7.7'
           channel: 'stable'
 
       - name: Create env file
@@ -63,122 +63,122 @@ jobs:
           source: build/app/outputs/flutter-apk/app-parallax-release.apk
           out_dir: apk
 
-      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-demo-release.apk
-          out_dir: apk
-
-      - run: flutter build apk --release -t lib/flavours/main_mngdelivery.dart --flavor mngdelivery
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-mngdelivery-release.apk
-          out_dir: apk
-
-#      - run: flutter build apk --release -t lib/flavours/main_jhatta.dart --flavor jhatta
+#      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
 #      - uses: BetaHuhn/do-spaces-action@v2
 #        with:
 #          access_key: ${{ secrets.DO_ACCESS_KEY}}
 #          secret_key: ${{ secrets.DO_SECRET_KEY }}
 #          space_name: ${{ secrets.DO_SPACE_NAME }}
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
-#          source: build/app/outputs/flutter-apk/app-jhatta-release.apk
+#          source: build/app/outputs/flutter-apk/app-demo-release.apk
 #          out_dir: apk
-
-      - run: flutter build apk --release -t lib/flavours/main_vegaya.dart --flavor vegaya
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-vegaya-release.apk
-          out_dir: apk
-
-#      - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redbox
+#
+#      - run: flutter build apk --release -t lib/flavours/main_mngdelivery.dart --flavor mngdelivery
 #      - uses: BetaHuhn/do-spaces-action@v2
 #        with:
 #          access_key: ${{ secrets.DO_ACCESS_KEY}}
 #          secret_key: ${{ secrets.DO_SECRET_KEY }}
 #          space_name: ${{ secrets.DO_SPACE_NAME }}
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
-#          source: build/app/outputs/flutter-apk/app-redbox-release.apk
+#          source: build/app/outputs/flutter-apk/app-mngdelivery-release.apk
 #          out_dir: apk
-
-#      - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
+#
+##      - run: flutter build apk --release -t lib/flavours/main_jhatta.dart --flavor jhatta
+##      - uses: BetaHuhn/do-spaces-action@v2
+##        with:
+##          access_key: ${{ secrets.DO_ACCESS_KEY}}
+##          secret_key: ${{ secrets.DO_SECRET_KEY }}
+##          space_name: ${{ secrets.DO_SPACE_NAME }}
+##          space_region: ${{ secrets.DO_SPACE_REGION }}
+##          source: build/app/outputs/flutter-apk/app-jhatta-release.apk
+##          out_dir: apk
+#
+#      - run: flutter build apk --release -t lib/flavours/main_vegaya.dart --flavor vegaya
 #      - uses: BetaHuhn/do-spaces-action@v2
 #        with:
 #          access_key: ${{ secrets.DO_ACCESS_KEY}}
 #          secret_key: ${{ secrets.DO_SECRET_KEY }}
 #          space_name: ${{ secrets.DO_SPACE_NAME }}
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
-#          source: build/app/outputs/flutter-apk/app-zeebo-release.apk
+#          source: build/app/outputs/flutter-apk/app-vegaya-release.apk
 #          out_dir: apk
-
-#      - run: flutter build apk --release -t lib/flavours/main_dianasia.dart --flavor dianasia
+#
+##      - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redbox
+##      - uses: BetaHuhn/do-spaces-action@v2
+##        with:
+##          access_key: ${{ secrets.DO_ACCESS_KEY}}
+##          secret_key: ${{ secrets.DO_SECRET_KEY }}
+##          space_name: ${{ secrets.DO_SPACE_NAME }}
+##          space_region: ${{ secrets.DO_SPACE_REGION }}
+##          source: build/app/outputs/flutter-apk/app-redbox-release.apk
+##          out_dir: apk
+#
+##      - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
+##      - uses: BetaHuhn/do-spaces-action@v2
+##        with:
+##          access_key: ${{ secrets.DO_ACCESS_KEY}}
+##          secret_key: ${{ secrets.DO_SECRET_KEY }}
+##          space_name: ${{ secrets.DO_SPACE_NAME }}
+##          space_region: ${{ secrets.DO_SPACE_REGION }}
+##          source: build/app/outputs/flutter-apk/app-zeebo-release.apk
+##          out_dir: apk
+#
+##      - run: flutter build apk --release -t lib/flavours/main_dianasia.dart --flavor dianasia
+##      - uses: BetaHuhn/do-spaces-action@v2
+##        with:
+##          access_key: ${{ secrets.DO_ACCESS_KEY}}
+##          secret_key: ${{ secrets.DO_SECRET_KEY }}
+##          space_name: ${{ secrets.DO_SPACE_NAME }}
+##          space_region: ${{ secrets.DO_SPACE_REGION }}
+##          source: build/app/outputs/flutter-apk/app-dianasia-release.apk
+##          out_dir: apk
+#
+##      - run: flutter build apk --release -t lib/flavours/main_redmail.dart --flavor redmail
+##      - uses: BetaHuhn/do-spaces-action@v2
+##        with:
+##          access_key: ${{ secrets.DO_ACCESS_KEY}}
+##          secret_key: ${{ secrets.DO_SECRET_KEY }}
+##          space_name: ${{ secrets.DO_SPACE_NAME }}
+##          space_region: ${{ secrets.DO_SPACE_REGION }}
+##          source: build/app/outputs/flutter-apk/app-redmail-release.apk
+##          out_dir: apk
+#
+#      - run: flutter build apk --release -t lib/flavours/main_danfe.dart --flavor danfe
 #      - uses: BetaHuhn/do-spaces-action@v2
 #        with:
 #          access_key: ${{ secrets.DO_ACCESS_KEY}}
 #          secret_key: ${{ secrets.DO_SECRET_KEY }}
 #          space_name: ${{ secrets.DO_SPACE_NAME }}
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
-#          source: build/app/outputs/flutter-apk/app-dianasia-release.apk
+#          source: build/app/outputs/flutter-apk/app-danfe-release.apk
 #          out_dir: apk
-
-#      - run: flutter build apk --release -t lib/flavours/main_redmail.dart --flavor redmail
+#
+#      - run: flutter build apk --release -t lib/flavours/main_emoverservice.dart --flavor emoverservice
 #      - uses: BetaHuhn/do-spaces-action@v2
 #        with:
 #          access_key: ${{ secrets.DO_ACCESS_KEY}}
 #          secret_key: ${{ secrets.DO_SECRET_KEY }}
 #          space_name: ${{ secrets.DO_SPACE_NAME }}
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
-#          source: build/app/outputs/flutter-apk/app-redmail-release.apk
+#          source: build/app/outputs/flutter-apk/app-emoverservice-release.apk
 #          out_dir: apk
-
-      - run: flutter build apk --release -t lib/flavours/main_danfe.dart --flavor danfe
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-danfe-release.apk
-          out_dir: apk
-
-      - run: flutter build apk --release -t lib/flavours/main_emoverservice.dart --flavor emoverservice
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-emoverservice-release.apk
-          out_dir: apk
-
-      - run: flutter build apk --release -t lib/flavours/main_azoozexpress.dart --flavor azoozexpress
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-azoozexpress-release.apk
-          out_dir: apk
-
-      - run: flutter build apk --release -t lib/flavours/main_llkexpress.dart --flavor llkexpress
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-llkexpress-release.apk
-          out_dir: apk
+#
+#      - run: flutter build apk --release -t lib/flavours/main_azoozexpress.dart --flavor azoozexpress
+#      - uses: BetaHuhn/do-spaces-action@v2
+#        with:
+#          access_key: ${{ secrets.DO_ACCESS_KEY}}
+#          secret_key: ${{ secrets.DO_SECRET_KEY }}
+#          space_name: ${{ secrets.DO_SPACE_NAME }}
+#          space_region: ${{ secrets.DO_SPACE_REGION }}
+#          source: build/app/outputs/flutter-apk/app-azoozexpress-release.apk
+#          out_dir: apk
+#
+#      - run: flutter build apk --release -t lib/flavours/main_llkexpress.dart --flavor llkexpress
+#      - uses: BetaHuhn/do-spaces-action@v2
+#        with:
+#          access_key: ${{ secrets.DO_ACCESS_KEY}}
+#          secret_key: ${{ secrets.DO_SECRET_KEY }}
+#          space_name: ${{ secrets.DO_SPACE_NAME }}
+#          space_region: ${{ secrets.DO_SPACE_REGION }}
+#          source: build/app/outputs/flutter-apk/app-llkexpress-release.apk
+#          out_dir: apk
