@@ -31,7 +31,17 @@ void mainCommon({required String tenant, required String apiUrl, required String
   if (StateHelpers.appSettings['notifications']) await FCMService.initialize();
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
   Future<bool> checkLoginStatus() async {
     await CacheService.checkFirstRun();
     bool status = await CacheService.getLoggedInStatus();
@@ -55,7 +65,6 @@ class MyApp extends StatelessWidget {
     }
   }
 
-  @override
   Widget build(BuildContext context) {
     var config = AppConfig.of(context);
     return _buildApp(config!.appDisplayName);
@@ -70,23 +79,25 @@ class MyApp extends StatelessWidget {
           primary: AppColors.primary,
         ),
       ),
-      home: FutureBuilder<bool>(
-        future: checkLoginStatus(),
-        builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
-          if (snapshot.hasData) {
-            if (snapshot.data == true) {
-              loginProcedure(context);
+      home: SafeArea(
+        child: FutureBuilder<bool>(
+          future: checkLoginStatus(),
+          builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+            if (snapshot.hasData) {
+              if (snapshot.data == true) {
+                loginProcedure(context);
+                return LoadingIndicator();
+              } else {
+                return Login();
+              }
+            } else if (snapshot.hasError) {
+              print(snapshot.error);
               return LoadingIndicator();
             } else {
-              return Login();
+              return LoadingIndicator();
             }
-          } else if (snapshot.hasError) {
-            print(snapshot.error);
-            return LoadingIndicator();
-          } else {
-            return LoadingIndicator();
-          }
-        },
+          },
+        ),
       ),
     );
   }

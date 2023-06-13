@@ -1,5 +1,5 @@
 class ApiConfig {
-  static String baseUrlDev = "https://v1.api.curfox.parallaxtec.com/api";
+  static String baseUrlDev = "https://dev.api.curfox.parallaxtec.com/api";
   static String baseUrlProd = "https://v1.api.curfox.com/api";
   static String baseUrlLocal = "http://192.168.8.148:8000/api";
   static String baseUrl = "";
