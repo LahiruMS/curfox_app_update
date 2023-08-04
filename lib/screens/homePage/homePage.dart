@@ -46,6 +46,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _fetchThemeSettingNoAuth() async {
+    // get color from back end
     final response =
         await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
     final color = response['rgbo_color'];
