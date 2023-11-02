@@ -8,18 +8,20 @@ import 'package:http_parser/http_parser.dart';
 import 'apiConfig.dart';
 
 class ApiService {
-
-  static Future<dynamic> get(String path, int successStatusCode, { dynamic onSuccess }) async {
-      final url = Uri.parse('${ApiConfig.baseUrl}$path');
-      return await apiCall(() async {
-        return await http.get(
-          url,
-          headers: await buildHeaders(),
-        );
-      }, successStatusCode, onSuccess);
+  static Future<dynamic> get(String path, int successStatusCode,
+      {dynamic onSuccess}) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}$path');
+    return await apiCall(() async {
+      return await http.get(
+        url,
+        headers: await buildHeaders(),
+      );
+    }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> post(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
+  static Future<dynamic> post(
+      String path, int successStatusCode, dynamic payload,
+      {dynamic onSuccess, formData = false, file}) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
@@ -34,7 +36,9 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> put(String path, int successStatusCode, dynamic payload, { dynamic onSuccess, formData = false, file }) async {
+  static Future<dynamic> put(
+      String path, int successStatusCode, dynamic payload,
+      {dynamic onSuccess, formData = false, file}) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       if (formData) {
@@ -49,7 +53,8 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> delete(String path, int successStatusCode, { dynamic onSuccess }) async {
+  static Future<dynamic> delete(String path, int successStatusCode,
+      {dynamic onSuccess}) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
     return await apiCall(() async {
       return await http.delete(
@@ -59,7 +64,8 @@ class ApiService {
     }, successStatusCode, onSuccess);
   }
 
-  static Future<dynamic> apiCall(Function httpRequest, int successStatusCode, dynamic onSuccess ) async {
+  static Future<dynamic> apiCall(
+      Function httpRequest, int successStatusCode, dynamic onSuccess) async {
     try {
       final response = await httpRequest();
       Map<String, dynamic> responseJson = json.decode(response.body);
@@ -104,5 +110,4 @@ class ApiService {
     dynamic streamedResponse = await request.send();
     return await http.Response.fromStream(streamedResponse);
   }
-
 }

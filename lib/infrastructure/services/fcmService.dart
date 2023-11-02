@@ -53,10 +53,10 @@ class FCMService {
   static listener() async {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       var initializationSettingsAndroid = AndroidInitializationSettings("ic_launcher");
-      var initializationSettingsIOS = new IOSInitializationSettings();
+      // var initializationSettingsIOS = new IOSInitializationSettings();
       var initializationSettings = new InitializationSettings(
         android: initializationSettingsAndroid,
-        iOS: initializationSettingsIOS,
+        // iOS: initializationSettingsIOS,
       );
       flutterLocalNotificationsPlugin.initialize(
         initializationSettings,

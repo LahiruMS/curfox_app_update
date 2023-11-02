@@ -6,17 +6,18 @@ import 'package:curfox/screens/login/login.dart';
 import 'package:curfox/screens/widgets/customAppbar.dart';
 import 'package:curfox/screens/warehouses/warehouseList.dart';
 import 'package:flutter/material.dart';
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class Profile extends StatefulWidget {
+  const Profile({Key? key}) : super(key: key);
   @override
   _ProfileState createState() => _ProfileState();
 }
 
 class _ProfileState extends State<Profile> {
   Map<String, dynamic> userDataMap = {};
-  late String version;
-  late String buildNumber;
+  late String version = '3.0.3';
+  late String buildNumber = '1.0.0+1';
 
   @override
   void initState() {
@@ -38,7 +39,8 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     var config = AppConfig.of(context);
     return Scaffold(
-      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false, onBackPressed: () {
+      appBar: customAppbar(context, title: "PROFILE", showHomeIcon: false,
+          onBackPressed: () {
         Navigator.of(context).pop();
       }),
       body: Container(

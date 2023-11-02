@@ -1,5 +1,6 @@
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/screens/orders/components/circleDone.dart';
 import 'package:curfox/screens/orders/mixins/commonFunctions.dart';
 import 'package:curfox/screens/orders/statusUpdate/delivery.dart';
@@ -14,6 +15,7 @@ class PickedUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool ispickupRiderDeliveryEnabled = StateHelpers.orderSettings.pickupRiderDeliveryEnabled;
     return Container(
       child: Column(
         children: [
@@ -36,13 +38,14 @@ class PickedUp extends StatelessWidget {
                     updateOrderStatus(context, [waybillNo], Constants.orderKeys['dispatched']!, "Order dispatched", progress, refresh: refresh, otherDetails: {}, onSuccess: () {});
                   }),
               SizedBox(width: 10),
+              ispickupRiderDeliveryEnabled ?
               RoundedButton(
                   text: 'DELIVER',
                   buttonColor: AppColors.primary,
                   horizontalPadding: 35,
                   onPressed: () {
                     Navigator.push(context, new MaterialPageRoute(builder: (context) => OrderDelivery(waybillNos: [waybillNo], refresh: refresh, deliveryKey: Constants.orderKeys['delivered-pickup']!)));
-                  }),
+                  }):
               Spacer(),
             ],
           )

@@ -1,4 +1,5 @@
 import 'dart:io' show Platform, exit;
+import 'package:curfox/infrastructure/services/apiService.dart';
 import 'package:flutter/services.dart';
 import 'package:curfox/helpers/customIcons.dart';
 import 'package:curfox/helpers/mixins.dart';
@@ -20,6 +21,9 @@ import 'package:curfox/screens/homePage/components/totalEarning.dart';
 import 'package:curfox/screens/widgets/noPermissionComponent.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const _settingResourcePublic = '/settings';
 
 class HomePage extends StatefulWidget {
   @override
@@ -32,10 +36,40 @@ class _HomePageState extends State<HomePage> {
   late Future<dynamic> futureOrderSummary;
   late Future<dynamic> futureFinanceDashboard;
 
+  late SharedPreferences prefs;
+
   @override
   void initState() {
     super.initState();
     _refresh();
+    _fetchThemeSettingNoAuth();
+  }
+
+  Future<void> _fetchThemeSettingNoAuth() async {
+    // get color from back end
+    final response =
+        await ApiService.get('$_settingResourcePublic/theme-color-mobile', 200);
+    final color = response['rgbo_color'];
+    final List<int> colorList = List<int>.from(color);
+
+    // Initialize shared preferences
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    // Save the color value in shared preferences
+    await prefs.setStringList(
+        'app_color', colorList.map((c) => c.toString()).toList());
+
+    // Apply the saved color value
+    final savedColor = prefs.getStringList('app_color');
+    if (savedColor != null) {
+      AppColors.updatePrimaryColor(
+          savedColor.map((c) => int.parse(c)).toList());
+    }
+    // Delay a short time to give shared preferences a chance to save
+    await Future.delayed(Duration(milliseconds: 100));
+
+    // Force a refresh of the home page to update the app bar color
+    setState(() {});
   }
 
   Future<Null> _refresh() async {
@@ -247,30 +281,46 @@ class _HomePageState extends State<HomePage> {
                               : Container(),
                           FutureBuilder(
                               future: futureFinanceDashboard,
-                              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                              builder: (BuildContext context,
+                                  AsyncSnapshot<dynamic> snapshot) {
                                 if (snapshot.hasData) {
                                   return Column(
                                     children: [
                                       Align(
                                         child: TotalEarningCardWidget(
                                           title: "Total Earning",
-                                          amount: numberWithCommas(snapshot.data['total_earnings']['rider_commission']),
-                                          currency: StateHelpers.businessSettings.companyCurrency == 'Rs' ? 'LKR' : StateHelpers.businessSettings.companyCurrency,
+                                          amount: numberWithCommas(
+                                              snapshot.data['total_earnings']
+                                                  ['rider_commission']),
+                                          currency: StateHelpers
+                                                      .businessSettings
+                                                      .companyCurrency ==
+                                                  'Rs'
+                                              ? 'LKR'
+                                              : StateHelpers.businessSettings
+                                                  .companyCurrency,
                                         ),
                                       ),
                                       Align(
                                         child: CodDetailedDashboardWidget(
-                                          depositTitle: "Total COD to be deposited",
-                                          depositAmount: numberWithCommas(snapshot.data['total_cod_to_deposit']['deposit_amount']),
+                                          depositTitle:
+                                              "Total COD to be deposited",
+                                          depositAmount: numberWithCommas(
+                                              snapshot.data[
+                                                      'total_cod_to_deposit']
+                                                  ['deposit_amount']),
                                           handTitle: "Total COD in hand",
-                                          handAmount: numberWithCommas(snapshot.data['total_cod_in_hand']['sum']),
+                                          handAmount: numberWithCommas(
+                                              snapshot.data['total_cod_in_hand']
+                                                  ['sum']),
                                         ),
                                       ),
                                     ],
                                   );
                                 } else {
                                   return Container(
-                                    height: MediaQuery.of(context).size.height * 0.3,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.3,
                                     child: LoadingIndicator(),
                                   );
                                 }
@@ -281,21 +331,29 @@ class _HomePageState extends State<HomePage> {
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Pickup', 1);
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList()));
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Picked Up",
-                                  amount: snapshot.data['picked_up']['count'].toString(),
+                                  amount: snapshot.data['picked_up']['count']
+                                      .toString(),
                                 ),
                               ),
                               GestureDetector(
                                 onTap: () {
                                   initializeHelperStates('Delivery', 1);
-                                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => OrderList()));
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => OrderList()));
                                 },
                                 child: PickedupCardWidget(
                                   title: "Total Delivered",
-                                  amount: snapshot.data['delivered']['count'].toString(),
+                                  amount: snapshot.data['delivered']['count']
+                                      .toString(),
                                 ),
                               )
                             ],
@@ -318,3 +376,11 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
+@override
+Widget build(BuildContext context) {
+  // TODO: implement build
+  throw UnimplementedError();
+}
+
+void _refresh() {}

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
+import 'package:curfox/helpers/stateHelpers.dart';
 import 'package:curfox/infrastructure/models/data/order.dart';
 import 'package:curfox/infrastructure/services/orderService.dart';
 import 'package:curfox/screens/orders/components/customerInformation.dart';
@@ -19,7 +20,10 @@ import 'package:curfox/screens/orders/statusOptions/pickup/pickedUp.dart';
 import 'package:curfox/screens/widgets/loadingIndicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_progress_hud/flutter_progress_hud.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderDetail extends StatefulWidget {
   const OrderDetail({Key? key, required this.orderID}) : super(key: key);
@@ -172,6 +176,52 @@ class _OrderDetailState extends State<OrderDetail> {
                               padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                               child: Row(
                                 children: [
+                                  Spacer(),
+                                  GestureDetector(
+                                    onTap: () async {
+                                        String url = "tel://${snapshot.data!.customerPhone}";
+                                        if (await canLaunchUrlString(url)) {
+                                          await launchUrlString(url);
+                                        } else {
+                                          throw 'Could not launch a call to $url';
+                                        }
+                                      }
+                                    ,
+                                    child: Icon(
+                                      Icons.call_rounded,
+                                      color: snapshot.data!.customerPhone.isNotEmpty ? Color.fromARGB(255, 28, 85, 42) : Colors.black,
+                                      size: 30,
+                                    ),
+                                  ),
+                                  Spacer(),
+                                  GestureDetector(
+                                    onTap: () async {
+                                        String customerName = snapshot.data!.customerName.replaceAll(RegExp(' '), '+');
+                                        dynamic merchantName = snapshot.data!.merchant!.name.replaceAll(RegExp(' '), '+');
+                                        dynamic riderName = snapshot.data!.rider!.name.replaceAll(RegExp(' '), '+');
+                                        String companyName = StateHelpers.businessSettings.companyName.replaceAll(RegExp(' '), '+');
+                                        String trackingNumber = snapshot.data!.waybillNo.replaceAll(RegExp(' '), '+');
+
+                                        // String message = "Hi+,+$customerName%21%0A%0AThank+you+for+placing+your+order+with+$merchantName%2E+The+order+will+be+delivered+by+$riderName+from+$companyName%2C+your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E";
+                                        String message = "Hi+,+$customerName%21%0AYour+package+placed+with+$merchantName+will+be+delivered+by+me+from+$companyName%2E+Your+order+tracking+number+is+$trackingNumber%2E+Please+be+kind+enough+to+share+your+delivery+location%2E%0AThank+you%2E";
+
+                                        String url = "https://api.whatsapp.com/send/?phone=${int.parse(snapshot.data!.customerPhone).toInt()}&text=$message&type=phone_number&app_absent=0";
+                                        if (await canLaunch(Uri.decodeComponent(url))) {
+                                          await launch(Uri.decodeComponent(url));
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Whatsapp not installed")));
+                                        }
+                                    },
+                                    child: FaIcon(
+                                      FontAwesomeIcons.whatsapp,
+                                      color: snapshot
+                                              .data!.customerPhone.isNotEmpty
+                                          ? Color.fromARGB(255, 29, 190, 96)
+                                          : Colors.black,
+                                      size: 30,
+                                    ),
+                                  ),
+
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () {
