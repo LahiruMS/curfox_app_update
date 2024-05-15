@@ -51,6 +51,7 @@ jobs:
           echo FIREBASE_EMOVERSERVICE_CURFOX_APP_ID=${{ secrets.FIREBASE_EMOVERSERVICE_CURFOX_APP_ID }} >> .env
           echo FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID }} >> .env
           echo FIREBASE_LLKEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_LLKEXPRESS_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_SMARTEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_SMARTEXPRESS_CURFOX_APP_ID }} >> .env
           cat .env
 
       - run: flutter build apk --release -t lib/flavours/main_parallax.dart --flavor parallax
@@ -63,16 +64,16 @@ jobs:
           source: build/app/outputs/flutter-apk/app-parallax-release.apk
           out_dir: apk
 
-#      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
-#      - uses: BetaHuhn/do-spaces-action@v2
-#        with:
-#          access_key: ${{ secrets.DO_ACCESS_KEY}}
-#          secret_key: ${{ secrets.DO_SECRET_KEY }}
-#          space_name: ${{ secrets.DO_SPACE_NAME }}
-#          space_region: ${{ secrets.DO_SPACE_REGION }}
-#          source: build/app/outputs/flutter-apk/app-demo-release.apk
-#          out_dir: apk
-#
+      - run: flutter build apk --release -t lib/flavours/main_demo.dart --flavor demo
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-demo-release.apk
+          out_dir: apk
+
 #      - run: flutter build apk --release -t lib/flavours/main_mngdelivery.dart --flavor mngdelivery
 #      - uses: BetaHuhn/do-spaces-action@v2
 #        with:
@@ -182,3 +183,13 @@ jobs:
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
 #          source: build/app/outputs/flutter-apk/app-llkexpress-release.apk
 #          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_smartexpress.dart --flavor smartexpress
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-smartexpress-release.apk
+          out_dir: apk
