@@ -167,6 +167,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        smartexpress {
+            dimension "app"
+            applicationId "com.curfox.smartexpress"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {
