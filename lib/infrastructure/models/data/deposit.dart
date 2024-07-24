@@ -21,7 +21,7 @@ Deposit _$DepositFromJson(Map<String, dynamic> json) {
     json['ref_no'],
     json['deposit_amount'],
     json['commission'],
-    Status.fromJson(json['status']),
+    Status.fromJson(json['finance_current_status']),
     json['is_reversed_deposit'],
     json['transaction_number'] ,
     json['deposit_date'],
