@@ -76,6 +76,13 @@ android {
             versionName flutterVersionName
         }
 
+        royalDev {
+            dimension "app"
+            applicationId "com.curfox.royalexpress.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
         parallax {
             dimension "app"
             applicationId "com.curfox.parallax"
