@@ -41,7 +41,7 @@ android {
 
     defaultConfig {
         applicationId "com.curfox.curfox"
-        minSdkVersion 19
+        minSdkVersion flutter.minSdkVersion
         targetSdkVersion 33
         multiDexEnabled true
     }
@@ -72,6 +72,13 @@ android {
         mngDev {
             dimension "app"
             applicationId "com.curfox.mng.dev"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
+
+        royalDev {
+            dimension "app"
+            applicationId "com.curfox.royalexpress.dev"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }

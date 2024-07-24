@@ -6,14 +6,26 @@ class TotalEarningCardWidget extends StatefulWidget {
   final String title;
   final String amount;
   final String currency;
+  final String subTitle1;
+  final String subTitle2;
+  final String totalCommissionsToBePaid;
+  final String totalCommissionPaid;
 
-  const TotalEarningCardWidget({required this.title, required this.amount, required this.currency});
+  const TotalEarningCardWidget(
+      {required this.title,
+      required this.amount,
+      required this.currency,
+      required this.subTitle1,
+      required this.totalCommissionsToBePaid,
+      required this.subTitle2,
+      required this.totalCommissionPaid});
 
   @override
   _TotalEarningCardWidgetState createState() => _TotalEarningCardWidgetState();
 }
 
-class _TotalEarningCardWidgetState extends State<TotalEarningCardWidget> with TickerProviderStateMixin {
+class _TotalEarningCardWidgetState extends State<TotalEarningCardWidget>
+    with TickerProviderStateMixin {
   late AnimationController _borderAnimationController;
 
   @override
@@ -61,14 +73,17 @@ class _TotalEarningCardWidgetState extends State<TotalEarningCardWidget> with Ti
                 borderRadius: BorderRadius.circular(15),
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.91,
-                  height: 130,
+                  // height: 130,
                   margin: EdgeInsets.fromLTRB(15, 10, 15, 20),
-                  padding: EdgeInsets.all(30),
+                  padding: EdgeInsets.all(15),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     border: Border(
-                      left: BorderSide(color: AppColors.primary.withOpacity(_borderAnimationController.value), width: 2),
+                      left: BorderSide(
+                          color: AppColors.primary
+                              .withOpacity(_borderAnimationController.value),
+                          width: 2),
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -83,21 +98,100 @@ class _TotalEarningCardWidgetState extends State<TotalEarningCardWidget> with Ti
                     children: [
                       Text(
                         widget.title,
-                        style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             widget.amount,
-                            style: TextStyle(color: Colors.black, fontSize: 32, fontWeight: FontWeight.w800),
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 30,
+                                fontWeight: FontWeight.w800),
                           ),
                           SizedBox(
                             width: 10,
                           ),
                           Text(
                             widget.currency,
-                            style: TextStyle(color: Colors.black, fontSize: 22, fontWeight: FontWeight.w800),
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
+                      Divider(
+                        color: AppColors.primary,
+                        thickness: 2,
+                        indent: 16,
+                        endIndent: 16,
+                      ),
+                      Text(
+                        widget.subTitle1,
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            widget.totalCommissionsToBePaid,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800),
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                            widget.currency,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
+                      Divider(
+                        color: AppColors.primary,
+                        thickness: 2,
+                        indent: 16,
+                        endIndent: 16,
+                      ),
+                      Text(
+                        widget.subTitle2,
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            widget.totalCommissionPaid,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800),
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                            widget.currency,
+                            style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800),
                           ),
                         ],
                       ),
@@ -107,7 +201,7 @@ class _TotalEarningCardWidgetState extends State<TotalEarningCardWidget> with Ti
               );
             }),
         Positioned(
-          bottom: 127,
+          bottom: 230,
           right: 0,
           child: AvatarGlow(
             glowColor: AppColors.primary,

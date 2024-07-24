@@ -42,6 +42,7 @@ jobs:
           echo FIREBASE_PARALLAX_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_PARALLAX_DEV_CURFOX_APP_ID }} >> .env
           echo FIREBASE_DEMO_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_DEMO_DEV_CURFOX_APP_ID }} >> .env
           echo FIREBASE_MNG_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_DEV_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_ROYAL_DEV_CURFOX_APP_ID=${{ secrets.FIREBASE_MNG_DEV_CURFOX_APP_ID }} >> .env
           cat .env
 
       - run: flutter build apk --release -t lib/flavours/main_mng_local.dart --flavor mngLocal
@@ -83,4 +84,14 @@ jobs:
           space_name: ${{ secrets.DO_SPACE_NAME }}
           space_region: ${{ secrets.DO_SPACE_REGION }}
           source: build/app/outputs/flutter-apk/app-mngdev-release.apk
+          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_royal_dev.dart --flavor royalDev
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-royaldev-release.apk
           out_dir: apk
