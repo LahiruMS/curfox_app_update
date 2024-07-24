@@ -106,7 +106,7 @@ class _DepositListState extends State<DepositList> {
                     builder: (context, snapshot) {
                       if (snapshot.hasData  && snapshot.data.runtimeType != String) {
                         List responseData = snapshot.data["data"];
-                        List<Deposit> deposits = responseData.map((data) => Deposit.fromJson(data)).toList();
+                        List<Deposit> deposits = responseData.map((data) => Deposit.fromJson(data  as Map<String, dynamic>)).toList();
                         if (deposits.isNotEmpty) {
                           _hasNextPage = snapshot.data['meta']['current_page'] != snapshot.data['meta']['last_page'];
                           return NotificationListener<OverscrollIndicatorNotification>(
