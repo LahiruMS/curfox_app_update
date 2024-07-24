@@ -337,13 +337,13 @@ class _HomePageState extends State<HomePage> {
                                               totalCommissionsToBePaid:
                                                   numberWithCommas(snapshot
                                                           .data[
-                                                      'total_earnings_to_be_paid']),
+                                                      'total_earnings_to_be_paid']['rider_commission']),
                                               subTitle2:
                                                   "Total Commission Recieved",
                                               totalCommissionPaid:
                                                   numberWithCommas(snapshot
                                                           .data[
-                                                      'total_earnings_paid']),
+                                                      'total_earnings_paid']['rider_commission']),
                                             ),
                                           ],
                                         ),
