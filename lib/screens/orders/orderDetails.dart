@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 import 'package:curfox/helpers/colors.dart';
 import 'package:curfox/helpers/constants.dart';
 import 'package:curfox/helpers/stateHelpers.dart';
@@ -24,6 +26,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class OrderDetail extends StatefulWidget {
   const OrderDetail({Key? key, required this.orderID}) : super(key: key);
@@ -37,6 +40,7 @@ class _OrderDetailState extends State<OrderDetail> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
       new GlobalKey<RefreshIndicatorState>();
   late Future<Order> orderFuture;
+  late Future<dynamic> qrFuture;
   dynamic progress;
 
   @override
@@ -76,6 +80,7 @@ class _OrderDetailState extends State<OrderDetail> {
 
   Future<Null> _refresh() async {
     orderFuture = OrderService.fetchOrderByID(widget.orderID);
+    qrFuture = OrderService.fetchQR(widget.orderID);
     setState(() {});
     return null;
   }
@@ -214,6 +219,94 @@ class _OrderDetailState extends State<OrderDetail> {
                               padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                               child: Row(
                                 children: [
+                                  // QR Payment Section using FutureBuilder
+                                  FutureBuilder<dynamic>(
+                                    future:
+                                        qrFuture, // Use qrFuture for fetching the QR code
+                                    builder: (context, snapshot) {
+                                      if (snapshot.connectionState ==
+                                          ConnectionState.waiting) {
+                                        print('a');
+                                        return CircularProgressIndicator(); // Loading spinner
+                                      } else if (snapshot.hasError) {
+                                        print('b');
+                                        return Icon(Icons.error,
+                                            color: Colors.red); // Error state
+                                      } else if (!snapshot.hasData ||
+                                          snapshot.data == null) {
+                                        print('c');
+                                        return Icon(Icons.qr_code,
+                                            size: 30,
+                                            color: Colors
+                                                .black); // No QR available
+                                      }
+                                      return SizedBox(
+                                        width: 0,
+                                        height: 0,
+                                      );
+                                    },
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return AlertDialog(
+                                            title: Text('QR Code'),
+                                            content: FutureBuilder<dynamic>(
+                                              future:
+                                                  qrFuture, // Use qrFuture for fetching the QR code
+                                              builder: (context, snapshot) {
+                                                if (snapshot.connectionState ==
+                                                    ConnectionState.waiting) {
+                                                  return Center(
+                                                      child:
+                                                          CircularProgressIndicator()); // Loading spinner
+                                                } else if (snapshot.hasError) {
+                                                  return Icon(Icons.error,
+                                                      color: Colors
+                                                          .red); // Error state
+                                                } else if (!snapshot.hasData ||
+                                                    snapshot.data == null) {
+                                                  return Icon(Icons.qr_code,
+                                                      size: 30,
+                                                      color: Colors
+                                                          .black); // No QR available
+                                                }
+                                                // Display the SVG QR code
+                                                return SvgPicture.memory(
+                                                  base64Decode(
+                                                    snapshot
+                                                        .data!, // Displaying SVG QR Code
+                                                  ) as Uint8List,
+                                                  width:
+                                                      200, // Adjust the width and height as necessary
+                                                  height: 200,
+                                                  placeholderBuilder: (context) =>
+                                                      CircularProgressIndicator(),
+                                                );
+                                              },
+                                            ),
+                                            actions: <Widget>[
+                                              TextButton(
+                                                child: Text('Close'),
+                                                onPressed: () {
+                                                  Navigator.of(context)
+                                                      .pop(); // Close the dialog
+                                                },
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Icon(
+                                      Icons.qr_code,
+                                      size: 30,
+                                      color: Colors
+                                          .black, // You can change the color based on your logic
+                                    ),
+                                  ),
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () async {

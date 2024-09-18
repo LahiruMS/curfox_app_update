@@ -18,7 +18,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.3 <3.0.0'
+  sdk: '>=2.19.0 <3.0.0'
 
 dependencies:
   cupertino_icons: ^1.0.5
@@ -49,6 +49,7 @@ dependencies:
   flare_flutter: ^3.0.2
   vector_math: ^2.1.4
   google_fonts: ^4.0.3
+  flutter_svg: ^2.0.0
   flutter_barcode_scanner:
     path: ./packages/flutter_barcode_scanner-master/
   cool_alert:

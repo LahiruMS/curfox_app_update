@@ -26,6 +26,15 @@ class OrderService {
     }
   }
 
+  static Future<dynamic> fetchQR(String orderID) async {
+    final response = await ApiService.get('/checkout/payhere/qr/$orderID', 200);
+    try {
+      return response["qr_code"];
+    } catch (e) {
+      return response;
+    }
+  }
+
   static Future<String?> updateStatus(List<String> waybillNumbers,
       String statusKey, dynamic otherDetails) async {
     Map payload = {
