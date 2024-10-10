@@ -188,6 +188,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        rapidexpress {
+            dimension "app"
+            applicationId "com.curfox.rapidexpress"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {
