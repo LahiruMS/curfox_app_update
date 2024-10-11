@@ -9,14 +9,23 @@ class CodDetailedDashboardWidget extends StatefulWidget {
   final String depositAmount;
   final String handTitle;
   final String handAmount;
+  final String currency;
 
-  const CodDetailedDashboardWidget({required this.depositTitle, required this.depositAmount, required this.handTitle, required this.handAmount});
+  const CodDetailedDashboardWidget({
+    required this.depositTitle,
+    required this.depositAmount,
+    required this.handTitle,
+    required this.handAmount,
+    required this.currency,
+  });
 
   @override
-  _CodDetailedDashboardWidgetState createState() => _CodDetailedDashboardWidgetState();
+  _CodDetailedDashboardWidgetState createState() =>
+      _CodDetailedDashboardWidgetState();
 }
 
-class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget> {
+class _CodDetailedDashboardWidgetState
+    extends State<CodDetailedDashboardWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -42,32 +51,83 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Row(
+                Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       widget.depositTitle,
-                      style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800),
                     ),
-                    Text(
-                      widget.depositAmount,
-                      style: TextStyle(color: AppColors.red['light'], fontSize: 18, fontWeight: FontWeight.w800),
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          widget.depositAmount,
+                          style: TextStyle(
+                              color: AppColors.red['light'],
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text(
+                          widget.currency,
+                          style: TextStyle(
+                              color: AppColors.red['light'],
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 10,
+                Divider(
+                  color: AppColors.primary,
+                  thickness: 2,
+                  indent: 16,
+                  endIndent: 16,
                 ),
-                Row(
+                Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       widget.handTitle,
-                      style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800),
                     ),
-                    Text(
-                      widget.handAmount,
-                      style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.w800),
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          widget.handAmount,
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text(
+                          widget.currency,
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -79,14 +139,17 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
           ),
           GestureDetector(
             onTap: () {
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DepositList()));
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => DepositList()));
             },
             child: Container(
               height: 40,
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
                 color: AppColors.primary,
-                borderRadius: BorderRadius.only(bottomRight: Radius.circular(15), bottomLeft: Radius.circular(15)),
+                borderRadius: BorderRadius.only(
+                    bottomRight: Radius.circular(15),
+                    bottomLeft: Radius.circular(15)),
               ),
               child: Center(
                 child: Padding(
@@ -106,7 +169,10 @@ class _CodDetailedDashboardWidgetState extends State<CodDetailedDashboardWidget>
                       ),
                       Text(
                         'Finance management',
-                        style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600),
                       ),
                       SizedBox(width: 15),
                     ],

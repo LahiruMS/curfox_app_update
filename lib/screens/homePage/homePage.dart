@@ -336,14 +336,16 @@ class _HomePageState extends State<HomePage> {
                                                   "Total Commissions to be Paid",
                                               totalCommissionsToBePaid:
                                                   numberWithCommas(snapshot
-                                                          .data[
-                                                      'total_earnings_to_be_paid']['rider_commission']),
+                                                              .data[
+                                                          'total_earnings_to_be_paid']
+                                                      ['rider_commission']),
                                               subTitle2:
                                                   "Total Commission Recieved",
                                               totalCommissionPaid:
                                                   numberWithCommas(snapshot
-                                                          .data[
-                                                      'total_earnings_paid']['rider_commission']),
+                                                              .data[
+                                                          'total_earnings_paid']
+                                                      ['rider_commission']),
                                             ),
                                           ],
                                         ),
@@ -360,6 +362,13 @@ class _HomePageState extends State<HomePage> {
                                           handAmount: numberWithCommas(
                                               snapshot.data['total_cod_in_hand']
                                                   ['sum']),
+                                          currency: StateHelpers
+                                                      .businessSettings
+                                                      .companyCurrency ==
+                                                  'Rs'
+                                              ? 'LKR'
+                                              : StateHelpers.businessSettings
+                                                  .companyCurrency,
                                         ),
                                       ),
                                     ],
