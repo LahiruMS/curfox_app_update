@@ -52,6 +52,7 @@ jobs:
           echo FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_AZOOZEXPRESS_CURFOX_APP_ID }} >> .env
           echo FIREBASE_LLKEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_LLKEXPRESS_CURFOX_APP_ID }} >> .env
           echo FIREBASE_SMARTEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_SMARTEXPRESS_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_RAPIDEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_RAPIDEXPRESS_CURFOX_APP_ID }} >> .env
           echo FIREBASE_KLEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_KLEXPRESS_CURFOX_APP_ID }} >> .env
           cat .env
 
@@ -184,6 +185,16 @@ jobs:
 #          space_region: ${{ secrets.DO_SPACE_REGION }}
 #          source: build/app/outputs/flutter-apk/app-llkexpress-release.apk
 #          out_dir: apk
+
+      - run: flutter build apk --release -t lib/flavours/main_rapidexpress.dart --flavor rapidexpress
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-rapidexpress-release.apk
+          out_dir: apk
 
       - run: flutter build apk --release -t lib/flavours/main_smartexpress.dart --flavor smartexpress
       - uses: BetaHuhn/do-spaces-action@v2
