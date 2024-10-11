@@ -110,6 +110,8 @@ class _OrderDetailState extends State<OrderDetail> {
               String waybillNo = snapshot.data!.waybillNo;
               String key = snapshot.data!.status.key;
               bool hasRemark = snapshot.data!.remarks!.isNotEmpty;
+              bool isDeliveryPending = key == 'key_6' || key == 'key_12';
+
               return OrderDetailLayout(
                 onBackPressed: _onBackPressed,
                 imgFromTop: key == Constants.orderKeys['deliveryPending']
@@ -246,67 +248,76 @@ class _OrderDetailState extends State<OrderDetail> {
                                       );
                                     },
                                   ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      showDialog(
-                                        context: context,
-                                        builder: (BuildContext context) {
-                                          return AlertDialog(
-                                            title: Text('QR Code'),
-                                            content: FutureBuilder<dynamic>(
-                                              future:
-                                                  qrFuture, // Use qrFuture for fetching the QR code
-                                              builder: (context, snapshot) {
-                                                if (snapshot.connectionState ==
-                                                    ConnectionState.waiting) {
-                                                  return Center(
-                                                      child:
-                                                          CircularProgressIndicator()); // Loading spinner
-                                                } else if (snapshot.hasError) {
-                                                  return Icon(Icons.error,
-                                                      color: Colors
-                                                          .red); // Error state
-                                                } else if (!snapshot.hasData ||
-                                                    snapshot.data == null) {
-                                                  return Icon(Icons.qr_code,
-                                                      size: 30,
-                                                      color: Colors
-                                                          .black); // No QR available
-                                                }
-                                                // Display the SVG QR code
-                                                return SvgPicture.memory(
-                                                  base64Decode(
-                                                    snapshot
-                                                        .data!, // Displaying SVG QR Code
-                                                  ) as Uint8List,
-                                                  width:
-                                                      200, // Adjust the width and height as necessary
-                                                  height: 200,
-                                                  placeholderBuilder: (context) =>
-                                                      CircularProgressIndicator(),
+                                  isDeliveryPending
+                                      ? GestureDetector(
+                                          onTap: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return AlertDialog(
+                                                  title: Text('QR Code'),
+                                                  content:
+                                                      FutureBuilder<dynamic>(
+                                                    future:
+                                                        qrFuture, // Use qrFuture for fetching the QR code
+                                                    builder:
+                                                        (context, snapshot) {
+                                                      if (snapshot
+                                                              .connectionState ==
+                                                          ConnectionState
+                                                              .waiting) {
+                                                        return Center(
+                                                            child:
+                                                                CircularProgressIndicator()); // Loading spinner
+                                                      } else if (snapshot
+                                                          .hasError) {
+                                                        return Icon(Icons.error,
+                                                            color: Colors
+                                                                .red); // Error state
+                                                      } else if (!snapshot
+                                                              .hasData ||
+                                                          snapshot.data ==
+                                                              null) {
+                                                        return Icon(
+                                                            Icons.qr_code,
+                                                            size: 30,
+                                                            color: Colors
+                                                                .black); // No QR available
+                                                      }
+                                                      // Display the SVG QR code
+                                                      return SvgPicture.memory(
+                                                        base64Decode(
+                                                            snapshot.data!),
+                                                        width:
+                                                            200, // Adjust the width and height as necessary
+                                                        height: 200,
+                                                        placeholderBuilder:
+                                                            (context) =>
+                                                                CircularProgressIndicator(),
+                                                      );
+                                                    },
+                                                  ),
+                                                  actions: <Widget>[
+                                                    TextButton(
+                                                      child: Text('Close'),
+                                                      onPressed: () {
+                                                        Navigator.of(context)
+                                                            .pop(); // Close the dialog
+                                                      },
+                                                    ),
+                                                  ],
                                                 );
                                               },
-                                            ),
-                                            actions: <Widget>[
-                                              TextButton(
-                                                child: Text('Close'),
-                                                onPressed: () {
-                                                  Navigator.of(context)
-                                                      .pop(); // Close the dialog
-                                                },
-                                              ),
-                                            ],
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Icon(
-                                      Icons.qr_code,
-                                      size: 30,
-                                      color: Colors
-                                          .black, // You can change the color based on your logic
-                                    ),
-                                  ),
+                                            );
+                                          },
+                                          child: Icon(
+                                            Icons.qr_code,
+                                            size: 30,
+                                            color: Colors
+                                                .black, // You can change the color based on your logic
+                                          ),
+                                        )
+                                      : Spacer(),
                                   Spacer(),
                                   GestureDetector(
                                     onTap: () async {
