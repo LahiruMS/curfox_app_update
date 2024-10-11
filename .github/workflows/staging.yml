@@ -3,7 +3,7 @@ name: CI Staging
 on:
   push:
     branches:
-      - hotfix/qr-payments
+      - develop
 
 jobs:
   build:
