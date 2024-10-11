@@ -3,7 +3,7 @@ name: CI Production
 on:
   push:
     branches:
-      - hotfix/setup-rapidexpress
+      - master
 
 jobs:
   build:
