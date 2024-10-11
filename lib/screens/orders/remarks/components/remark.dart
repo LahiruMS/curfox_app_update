@@ -73,7 +73,7 @@ class OrderReviewComponent extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  review.remarkedBy['first_name'] + " " + review.remarkedBy['last_name'],
+                                  (review.remarkedBy['first_name'] ?? '') + " " + (review.remarkedBy['last_name'] ?? ''),
                                   style: TextStyle(fontSize: 15, color: Colors.black87, fontWeight: FontWeight.w500),
                                 ),
                               ],

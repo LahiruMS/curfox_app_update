@@ -176,13 +176,15 @@ class _OrderDetailState extends State<OrderDetail> {
                                         children: [
                                           Spacer(),
                                           Text(
-                                            snapshot.data!.remarks!
-                                                        .last['remarkBy']
-                                                    ['first_name'] +
+                                            (snapshot.data!.remarks!
+                                                            .last['remarkBy']
+                                                        ['first_name'] ??
+                                                    '') +
                                                 " " +
-                                                snapshot.data!.remarks
-                                                        ?.last['remarkBy']
-                                                    ['last_name'],
+                                                (snapshot.data!.remarks!
+                                                            .last['remarkBy']
+                                                        ['last_name'] ??
+                                                    ''),
                                             textAlign: TextAlign.right,
                                             style: TextStyle(
                                                 fontSize: 14,
