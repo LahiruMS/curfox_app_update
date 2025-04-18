@@ -10,6 +10,6 @@ void main() {
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'llkexpress', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'LLKEXPRESS');
+  mainCommon(tenant: 'llktrial', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'LLKEXPRESS');
   runApp(configuredApp);
 }
