@@ -7,7 +7,9 @@ void updateOrderStatus(BuildContext context, List<String> waybills, String order
   try {
     try {
       progress.show();
-    } catch (e) {}
+    } catch (e) {
+      print("Error in oder: $e");
+    }
     String? message;
     if(signature == null){
       message = await OrderService.updateStatus(waybills, orderKey, otherDetails);
@@ -16,7 +18,9 @@ void updateOrderStatus(BuildContext context, List<String> waybills, String order
     }
     try {
       progress.dismiss();
-    } catch (e) {}
+    } catch (e) {
+      print("Error in oder: $e");
+    }
     if (message == "Success") {
       await showCoolAlert(context, true, successMessage);
       if (refresh != false) {
@@ -27,6 +31,7 @@ void updateOrderStatus(BuildContext context, List<String> waybills, String order
       await showCoolAlert(context, false, message!);
     }
   } catch (e) {
+    print("Error in oder: $e");
     try {
       progress.dismiss();
     } catch (e) {}

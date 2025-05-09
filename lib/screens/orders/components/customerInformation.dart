@@ -28,7 +28,7 @@ class CustomerInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String statusKey = order!.status.key;
+    String statusKey = order!.status.key!;
     bool isPickup = statusKey == 'key_5';
     return Column(
       children: [

@@ -177,7 +177,7 @@ class _DepositListState extends State<DepositList> {
                                           ],
                                         );
                                       } else {
-                                        String key = deposits[index - 1].status.key;
+                                        String key = deposits[index - 1].status.key!;
                                         dynamic status = Constants.financeStatusMap[key]!['name'];
                                         dynamic statusColor = Constants.financeStatusMap[key]!['color'];
                                         String id = deposits[index - 1].id.toString();
