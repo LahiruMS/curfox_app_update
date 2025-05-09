@@ -119,9 +119,9 @@ android {
             versionName flutterVersionName
         }
 
-        redbox {
+        redboxtrial {
             dimension "app"
-            applicationId "com.curfox.redbox"
+            applicationId "com.curfox.redboxtrial"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }

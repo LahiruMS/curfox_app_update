@@ -5,11 +5,11 @@ import 'main.dart';
 
 void main() {
   Widget configuredApp = AppConfig(
-    appDisplayName: "Redbox",
+    appDisplayName: "RedBox Trial",
     appLogo: "redbox_logo",
     child: MyApp(),
   );
 
-  mainCommon(tenant: 'redbox', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'REDBOX');
+  mainCommon(tenant: 'redboxtrial', apiUrl: ApiConfig.baseUrlProd, envTenantPrefix: 'REDBOX');
   runApp(configuredApp);
 }
