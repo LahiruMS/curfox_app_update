@@ -21,10 +21,8 @@ class _OrderRowState extends State<OrderRow> {
   @override
   Widget build(BuildContext context) {
     String key = widget.order.status.key!;
-    print("status key: ${widget.order.status}");
-    print("status key: $key");
-    dynamic status = Constants.orderStatusMap[key]!['name'];
-    dynamic statusColor = Constants.orderStatusMap[key]!['color'];
+    dynamic status = Constants.orderStatusMap[key]?['name'];
+    dynamic statusColor = Constants.orderStatusMap[key]?['color'];
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [

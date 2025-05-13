@@ -47,7 +47,7 @@ class OrderService {
       return await ApiService.post('$_orderPath/status-update', 202, payload,
           onSuccess: () => 'Success');
     } catch (e){
-      print("Error in order: $e");
+
     }
 
   }
@@ -65,7 +65,7 @@ class OrderService {
       return await ApiService.post('$_orderPath/status-update', 202, payload,
           onSuccess: () => 'Success', formData: true, file: signature);
     } catch (e){
-      print("Error : $e");
+
     }
 
   }
