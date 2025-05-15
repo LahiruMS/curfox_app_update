@@ -108,7 +108,7 @@ class _OrderDetailState extends State<OrderDetail> {
           builder: (BuildContext context, AsyncSnapshot<Order> snapshot) {
             if (snapshot.hasData) {
               String waybillNo = snapshot.data!.waybillNo;
-              String key = snapshot.data!.status.key;
+              String key = snapshot.data!.status.key!;
               bool hasRemark = snapshot.data!.remarks!.isNotEmpty;
               bool isDeliveryPending = key == 'key_6' || key == 'key_12';
 

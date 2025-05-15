@@ -50,3 +50,7 @@ app.*.map.json
 packages/flutter_cool_alert-master/pubspec.lock
 pubspec.lock
 README.md
+
+# FVM Version Cache
+.fvm/
+.fvmrc

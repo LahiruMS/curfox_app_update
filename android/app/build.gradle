@@ -168,9 +168,9 @@ android {
             versionName flutterVersionName
         }
 
-        llkexpress {
+        llkexpresstrial {
             dimension "app"
-            applicationId "com.curfox.llkexpress"
+            applicationId "com.curfox.llkexpresstrial"
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }

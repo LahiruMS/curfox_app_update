@@ -69,9 +69,13 @@ class _DepositOrderListState extends State<DepositOrderList> {
   }
 
   Future<dynamic> _getOrders() async {
-    String? cachedUserData = await CacheService.getUserData();
-    dynamic userData = jsonDecode(cachedUserData!);
-    return FinanceService.fetchRiderFinanceOrders(userData['id'], filterQuery, page: page, perPage: perPage);
+    try{
+      String? cachedUserData = await CacheService.getUserData();
+      dynamic userData = jsonDecode(cachedUserData!);
+      return FinanceService.fetchRiderFinanceOrders(userData['id'], filterQuery, page: page, perPage: perPage);
+    } catch(e){
+
+    }
   }
 
   Future<bool> _onBackPressed() async {

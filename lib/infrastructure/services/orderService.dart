@@ -37,26 +37,37 @@ class OrderService {
 
   static Future<String?> updateStatus(List<String> waybillNumbers,
       String statusKey, dynamic otherDetails) async {
-    Map payload = {
-      "waybill_numbers": waybillNumbers,
-      "status_key": statusKey,
-      "other_details": otherDetails
-    };
-    return await ApiService.post('$_orderPath/status-update', 202, payload,
-        onSuccess: () => 'Success');
+    try {
+      Map payload = {
+
+        "waybill_numbers": waybillNumbers,
+        "status_key": statusKey,
+        "other_details": otherDetails
+      };
+      return await ApiService.post('$_orderPath/status-update', 202, payload,
+          onSuccess: () => 'Success');
+    } catch (e){
+
+    }
+
   }
 
   static Future<String?> deliverOrder(List<String> waybillNumbers,
       String statusKey, dynamic otherDetails, File signature) async {
-    Map payload = {
-      'status_key': statusKey,
-      'other_details[receiver_name]': otherDetails['receiver_name'],
-      'other_details[receiver_id]': otherDetails['receiver_id'],
-      'other_details[weight]': otherDetails['weight'],
-      'waybill_numbers[]': waybillNumbers[0]
-    };
-    return await ApiService.post('$_orderPath/status-update', 202, payload,
-        onSuccess: () => 'Success', formData: true, file: signature);
+    try{
+      Map payload = {
+        'status_key': statusKey,
+        'other_details[receiver_name]': otherDetails['receiver_name'],
+        'other_details[receiver_id]': otherDetails['receiver_id'],
+        'other_details[weight]': otherDetails['weight'],
+        'waybill_numbers[]': waybillNumbers[0]
+      };
+      return await ApiService.post('$_orderPath/status-update', 202, payload,
+          onSuccess: () => 'Success', formData: true, file: signature);
+    } catch (e){
+
+    }
+
   }
 
   static Future<List<OrderRemark>> getRemarks(String orderID) async {

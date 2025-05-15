@@ -20,9 +20,9 @@ class OrderRow extends StatefulWidget {
 class _OrderRowState extends State<OrderRow> {
   @override
   Widget build(BuildContext context) {
-    String key = widget.order.status.key;
-    dynamic status = Constants.orderStatusMap[key]!['name'];
-    dynamic statusColor = Constants.orderStatusMap[key]!['color'];
+    String key = widget.order.status.key!;
+    dynamic status = Constants.orderStatusMap[key]?['name'];
+    dynamic statusColor = Constants.orderStatusMap[key]?['color'];
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
