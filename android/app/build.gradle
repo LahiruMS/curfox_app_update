@@ -195,6 +195,13 @@ android {
             versionCode flutterVersionCode.toInteger()
             versionName flutterVersionName
         }
+
+        royalexpress {
+            dimension "app"
+            applicationId "com.curfox.royalexpress"
+            versionCode flutterVersionCode.toInteger()
+            versionName flutterVersionName
+        }
     }
 
     signingConfigs {

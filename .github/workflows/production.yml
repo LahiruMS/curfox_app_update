@@ -54,6 +54,7 @@ jobs:
           echo FIREBASE_SMARTEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_SMARTEXPRESS_CURFOX_APP_ID }} >> .env
           echo FIREBASE_RAPIDEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_RAPIDEXPRESS_CURFOX_APP_ID }} >> .env
           echo FIREBASE_KLEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_KLEXPRESS_CURFOX_APP_ID }} >> .env
+          echo FIREBASE_ROYALEXPRESS_CURFOX_APP_ID=${{ secrets.FIREBASE_ROYALEXPRESS_CURFOX_APP_ID }} >> .env
           cat .env
 
       # - run: flutter build apk --release -t lib/flavours/main_parallax.dart --flavor parallax
@@ -106,15 +107,15 @@ jobs:
 #          source: build/app/outputs/flutter-apk/app-vegaya-release.apk
 #          out_dir: apk
 #
-      - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redboxtrial
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-redboxtrial-release.apk
-          out_dir: apk
+      # - run: flutter build apk --release -t lib/flavours/main_redbox.dart --flavor redboxtrial
+      # - uses: BetaHuhn/do-spaces-action@v2
+      #   with:
+      #     access_key: ${{ secrets.DO_ACCESS_KEY}}
+      #     secret_key: ${{ secrets.DO_SECRET_KEY }}
+      #     space_name: ${{ secrets.DO_SPACE_NAME }}
+      #     space_region: ${{ secrets.DO_SPACE_REGION }}
+      #     source: build/app/outputs/flutter-apk/app-redboxtrial-release.apk
+      #     out_dir: apk
 #
 ##      - run: flutter build apk --release -t lib/flavours/main_zeebo.dart --flavor zeebo
 ##      - uses: BetaHuhn/do-spaces-action@v2
@@ -176,15 +177,15 @@ jobs:
 #          source: build/app/outputs/flutter-apk/app-azoozexpress-release.apk
 #          out_dir: apk
 #
-      - run: flutter build apk --release -t lib/flavours/main_llkexpress.dart --flavor llkexpresstrial
-      - uses: BetaHuhn/do-spaces-action@v2
-        with:
-          access_key: ${{ secrets.DO_ACCESS_KEY}}
-          secret_key: ${{ secrets.DO_SECRET_KEY }}
-          space_name: ${{ secrets.DO_SPACE_NAME }}
-          space_region: ${{ secrets.DO_SPACE_REGION }}
-          source: build/app/outputs/flutter-apk/app-llkexpresstrial-release.apk
-          out_dir: apk
+      # - run: flutter build apk --release -t lib/flavours/main_llkexpress.dart --flavor llkexpresstrial
+      # - uses: BetaHuhn/do-spaces-action@v2
+      #   with:
+      #     access_key: ${{ secrets.DO_ACCESS_KEY}}
+      #     secret_key: ${{ secrets.DO_SECRET_KEY }}
+      #     space_name: ${{ secrets.DO_SPACE_NAME }}
+      #     space_region: ${{ secrets.DO_SPACE_REGION }}
+      #     source: build/app/outputs/flutter-apk/app-llkexpresstrial-release.apk
+      #     out_dir: apk
 
       # - run: flutter build apk --release -t lib/flavours/main_rapidexpress.dart --flavor rapidexpress
       # - uses: BetaHuhn/do-spaces-action@v2
@@ -215,3 +216,12 @@ jobs:
       #     space_region: ${{ secrets.DO_SPACE_REGION }}
       #     source: build/app/outputs/flutter-apk/app-klexpress-release.apk
       #     out_dir: apk
+      - run: flutter build apk --release -t lib/flavours/main_royalexpress.dart --flavor royalexpress
+      - uses: BetaHuhn/do-spaces-action@v2
+        with:
+          access_key: ${{ secrets.DO_ACCESS_KEY}}
+          secret_key: ${{ secrets.DO_SECRET_KEY }}
+          space_name: ${{ secrets.DO_SPACE_NAME }}
+          space_region: ${{ secrets.DO_SPACE_REGION }}
+          source: build/app/outputs/flutter-apk/app-royaldev-release.apk
+          out_dir: apk
