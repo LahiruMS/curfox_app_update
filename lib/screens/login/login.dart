@@ -51,7 +51,9 @@ class _LoginDemoState extends State<Login> {
               child: Center(
                 child: SingleChildScrollView(
                   child: Column(
+                    
                     children: <Widget>[
+
                       Padding(
                         padding: const EdgeInsets.only(top: 30.0),
                         child: Center(

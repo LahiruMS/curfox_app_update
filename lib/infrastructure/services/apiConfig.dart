@@ -5,4 +5,5 @@ class ApiConfig {
   static String baseUrlLocal = "http://192.168.8.148:8000/api";
   static String baseUrl = "";
   static String tenant = "";
+
 }

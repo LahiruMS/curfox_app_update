@@ -180,7 +180,7 @@ class _HomePageState extends State<HomePage> {
                                 },
                               ),
                             ],
-                            260);
+                            300);
                       },
                       child: Icon(
                         CustomIcons.settings,

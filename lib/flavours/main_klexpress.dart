@@ -6,7 +6,7 @@ import 'main.dart';
 void main() {
   Widget configuredApp = AppConfig(
     appDisplayName: "KL Express",
-    appLogo: "curfox_logo",
+    appLogo: "klexpress_logo",
     child: MyApp(),
   );
 
