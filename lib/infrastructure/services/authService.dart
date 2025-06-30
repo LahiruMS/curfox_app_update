@@ -10,27 +10,19 @@ class AuthService {
   static String _resetPasswordResource = "/admin/staff/change-password";
 
   static Future<String?> login(email, password) async {
-  print("🔐 Starting login process...");
-  print("📧 Email: $email");
-  print("🌐 API URL: ${ApiConfig.baseUrl}");
-  print("🏢 Tenant: ${ApiConfig.tenant}");
   
   Map payload = {'email': email, 'password': password};
   
   try {
-    print("📤 Sending login request...");
     final response = await ApiService.post('$_loginResource', 200, payload);
-    print("📥 Login response received: $response");
     
     if (response is String) {
-      print("❌ Login failed with message: $response");
       return response;
     }
     
     Map<String, dynamic> user = response['user'];
     String token = response['token'];
     
-    print("✅ Login successful for user: ${user['email']}");
     
     await CacheService.savePref('token', token);
     await CacheService.savePref('user', jsonEncode(user));
@@ -39,15 +31,11 @@ class AuthService {
     
     try {
       await StaffService.updateFCMToken();
-      print("✅ FCM token updated successfully");
     } catch (e) {
-      print("⚠️ FCM token update failed: $e");
-      // Don't fail login if FCM fails
     }
     
     return 'Success';
   } catch (e) {
-    print("❌ Login error: $e");
     return 'An error occurred while logging in: $e';
   }
 }

@@ -38,7 +38,6 @@ class DefaultFirebaseOptions {
   }
 
   static FirebaseOptions ios(String tenantPrefix) {
-    // Get the bundle ID and client ID based on tenant
     String bundleId = _getIosBundleId(tenantPrefix);
     String clientId = _getIosClientId(tenantPrefix);
     
@@ -72,8 +71,7 @@ class DefaultFirebaseOptions {
   }
   
   static String _getIosClientId(String tenantPrefix) {
-    // You'll need to get the correct client ID from your Firebase project
-    // for each bundle ID. Check your GoogleService-Info.plist files
+
     switch (tenantPrefix.toUpperCase()) {
       case 'MNG_DEV':
         return dotenv.env['FIREBASE_MNG_DEV_IOS_CLIENT_ID'] ?? 
