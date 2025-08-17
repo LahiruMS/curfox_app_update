@@ -18,7 +18,7 @@ showImagePickerOptions(BuildContext context, FileCallback setImage) {
         color: AppColors.gray['darker'],
         onTap: () async {
           Navigator.of(context).pop();
-          final pickedFile = await picker.getImage(source: ImageSource.camera);
+          final pickedFile = await picker.pickImage(source: ImageSource.camera);
           if (pickedFile != null) {
             setImage(File(pickedFile.path));
           }
@@ -31,13 +31,13 @@ showImagePickerOptions(BuildContext context, FileCallback setImage) {
         color: AppColors.gray['darker'],
         onTap: () async {
           Navigator.of(context).pop();
-          final pickedFile = await picker.getImage(source: ImageSource.gallery);
+          final pickedFile = await picker.pickImage(source: ImageSource.gallery);
           if (pickedFile != null) {
             setImage(File(pickedFile.path));
           }
         },
       ),
     ],
-    200,
+    220,
   );
 }

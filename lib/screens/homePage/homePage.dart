@@ -105,10 +105,18 @@ class _HomePageState extends State<HomePage> {
           title: Stack(
             children: [
               Positioned.fill(
+                // child: Align(
+                //   alignment: Alignment.center,
+                //   child: Text("HOME"),
+
+                // ),
                 child: Align(
-                  alignment: Alignment.center,
-                  child: Text("HOME"),
-                ),
+  alignment: Alignment.center,
+  child: Text(
+    "HOME",
+    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+  ),
+),
               ),
               Row(
                 children: [
@@ -119,6 +127,7 @@ class _HomePageState extends State<HomePage> {
                     child: Icon(
                       Icons.account_circle_rounded,
                       size: 40,
+                      color: Colors.white,
                     ),
                   ),
                   Spacer(),
@@ -185,6 +194,7 @@ class _HomePageState extends State<HomePage> {
                       child: Icon(
                         CustomIcons.settings,
                         size: 40,
+                        color: Colors.white,
                       )),
                 ],
               )

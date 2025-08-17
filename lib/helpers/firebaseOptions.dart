@@ -64,6 +64,8 @@ class DefaultFirebaseOptions {
         return 'com.curfox.llkexpresstrial';
       case 'KLEXPRESS':
         return 'com.curfox.klexpress';
+      case 'DEMO':
+        return 'com.curfox.demoapp';
       case 'DEFAULT':
       default:
         return 'com.curfox.curfox';
@@ -87,6 +89,9 @@ class DefaultFirebaseOptions {
                '867257560155-2qf101m57t3anp5thggdlth3ie03hole.apps.googleusercontent.com';
       case 'KLEXPRESS':
         return dotenv.env['FIREBASE_KLEXPRESS_IOS_CLIENT_ID'] ?? 
+               '867257560155-2qf101m57t3anp5thggdlth3ie03hole.apps.googleusercontent.com';
+      case 'DEMO':
+        return dotenv.env['FIREBASE_DEMO_IOS_CLIENT_ID'] ?? 
                '867257560155-2qf101m57t3anp5thggdlth3ie03hole.apps.googleusercontent.com';
       case 'DEFAULT':
       default:

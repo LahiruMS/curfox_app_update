@@ -15,6 +15,8 @@
 		7941FFA42E0BF73C0006BFA3 /* GoogleService-Info-klexpress.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7941FFA22E0BF73C0006BFA3 /* GoogleService-Info-klexpress.plist */; };
 		796295832E0BE18C006650B5 /* GoogleService-Info_Redbox.plist in Resources */ = {isa = PBXBuildFile; fileRef = 796295812E0BE18C006650B5 /* GoogleService-Info_Redbox.plist */; };
 		7962958A2E0BEB92006650B5 /* GoogleService-Info-llkexpresstrial.plist in Resources */ = {isa = PBXBuildFile; fileRef = 796295882E0BEB92006650B5 /* GoogleService-Info-llkexpresstrial.plist */; };
+		798416392E151DD800163AC5 /* GoogleService-Info-demo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 798416372E151DD800163AC5 /* GoogleService-Info-demo.plist */; };
+		79C351EB2E32058E000B71F3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 79C351EA2E32058E000B71F3 /* PrivacyInfo.xcprivacy */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
@@ -50,6 +52,8 @@
 		7941FFA22E0BF73C0006BFA3 /* GoogleService-Info-klexpress.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-klexpress.plist"; sourceTree = "<group>"; };
 		796295812E0BE18C006650B5 /* GoogleService-Info_Redbox.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info_Redbox.plist"; sourceTree = "<group>"; };
 		796295882E0BEB92006650B5 /* GoogleService-Info-llkexpresstrial.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-llkexpresstrial.plist"; sourceTree = "<group>"; };
+		798416372E151DD800163AC5 /* GoogleService-Info-demo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-demo.plist"; sourceTree = "<group>"; };
+		79C351EA2E32058E000B71F3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		829F3D5623D18FA004A046EA /* Pods-Runner.debug-demo.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-demo.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-demo.xcconfig"; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
@@ -85,6 +89,7 @@
 		10536A6E29DFE53100BA5B89 /* Firebase */ = {
 			isa = PBXGroup;
 			children = (
+				798416382E151DD800163AC5 /* demo */,
 				7941FFA32E0BF73C0006BFA3 /* klexpress */,
 				796295892E0BEB92006650B5 /* llkexpresstrial */,
 				796295822E0BE18C006650B5 /* redboxtrial */,
@@ -155,6 +160,14 @@
 			path = llkexpresstrial;
 			sourceTree = "<group>";
 		};
+		798416382E151DD800163AC5 /* demo */ = {
+			isa = PBXGroup;
+			children = (
+				798416372E151DD800163AC5 /* GoogleService-Info-demo.plist */,
+			);
+			path = demo;
+			sourceTree = "<group>";
+		};
 		9740EEB11CF90186004384FC /* Flutter */ = {
 			isa = PBXGroup;
 			children = (
@@ -169,6 +182,7 @@
 		97C146E51CF9000F007C117D = {
 			isa = PBXGroup;
 			children = (
+				79C351EA2E32058E000B71F3 /* PrivacyInfo.xcprivacy */,
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
 				97C146EF1CF9000F007C117D /* Products */,
@@ -226,7 +240,7 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				D4997AF00F711A199977F36F /* [CP] Embed Pods Frameworks */,
-				00A52CDF37775D4A7924D1DA /* [CP] Copy Pods Resources */,
+				CDFE4467AF33855E51BBF20C /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -283,6 +297,8 @@
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				7941FFA42E0BF73C0006BFA3 /* GoogleService-Info-klexpress.plist in Resources */,
 				10536A7229DFE60500BA5B89 /* GoogleService-Info.plist in Resources */,
+				798416392E151DD800163AC5 /* GoogleService-Info-demo.plist in Resources */,
+				79C351EB2E32058E000B71F3 /* PrivacyInfo.xcprivacy in Resources */,
 				796295832E0BE18C006650B5 /* GoogleService-Info_Redbox.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -290,23 +306,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		00A52CDF37775D4A7924D1DA /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		10536A7729DFE6C900BA5B89 /* Firebase Setup */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -324,7 +323,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
-			shellScript = "#!/bin/bash\n\n# Determine flavor from configuration\nFLAVOR=\"\"\ncase \"${CONFIGURATION}\" in\n    *mngDev*)\n        FLAVOR=\"mngDev\"\n        ;;\n    *royalexpress*)\n        FLAVOR=\"royalexpress\"\n        ;;\n    *redboxtrial*)\n        FLAVOR=\"redboxtrial\"\n        ;;\n    *llkexpresstrial*)\n        FLAVOR=\"llkexpresstrial\"\n        ;;\n    *klexpress*)\n        FLAVOR=\"klexpress\"\n        ;;\n    *)\n        FLAVOR=\"default\"\n        ;;\nesac\n\necho \"Configuration: ${CONFIGURATION}\"\necho \"Detected Flavor: ${FLAVOR}\"\n\n# Copy appropriate Firebase config\nif [ \"$FLAVOR\" = \"mngDev\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/mngDev/GoogleService-Info.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for mngDev\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"royalexpress\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/royalexpress/GoogleService-Info.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for royalexpress\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"redboxtrial\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/redboxtrial/GoogleService-Info_Redbox.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for redboxtrial\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"llkexpresstrial\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/llkexpresstrial/GoogleService-Info-llkexpresstrial.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for llkexpresstrial\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"klexpress\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/klexpress/GoogleService-Info-klexpress.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for klexpress\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelse\n    # For default configurations, ensure there's a default Firebase config\n    DEFAULT_FIREBASE=\"${SRCROOT}/Runner/GoogleService-Info.plist\"\n    if [ ! -f \"$DEFAULT_FIREBASE\" ]; then\n        echo \"❌ Error: Default Firebase config not found\"\n        exit 1\n    fi\n    echo \"✅ Using default Firebase config\"\nfi\n";
+			shellScript = "#!/bin/bash\n\n# Determine flavor from configuration\nFLAVOR=\"\"\ncase \"${CONFIGURATION}\" in\n    *mngDev*)\n        FLAVOR=\"mngDev\"\n        ;;\n    *royalexpress*)\n        FLAVOR=\"royalexpress\"\n        ;;\n    *redboxtrial*)\n        FLAVOR=\"redboxtrial\"\n        ;;\n    *llkexpresstrial*)\n        FLAVOR=\"llkexpresstrial\"\n        ;;\n    *klexpress*)\n        FLAVOR=\"klexpress\"\n        ;;\n    *demo*)\n        FLAVOR=\"demo\"\n        ;;\n    *)\n        FLAVOR=\"default\"\n        ;;\nesac\n\necho \"Configuration: ${CONFIGURATION}\"\necho \"Detected Flavor: ${FLAVOR}\"\n\n# Copy appropriate Firebase config\nif [ \"$FLAVOR\" = \"mngDev\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/mngDev/GoogleService-Info.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for mngDev\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"royalexpress\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/royalexpress/GoogleService-Info.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for royalexpress\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"redboxtrial\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/redboxtrial/GoogleService-Info_Redbox.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for redboxtrial\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"llkexpresstrial\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/llkexpresstrial/GoogleService-Info-llkexpresstrial.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for llkexpresstrial\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"klexpress\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/klexpress/GoogleService-Info-klexpress.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for klexpress\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelif [ \"$FLAVOR\" = \"demo\" ]; then\n    FIREBASE_PLIST=\"${SRCROOT}/Runner/Firebase/demo/GoogleService-Info-demo.plist\"\n    if [ -f \"$FIREBASE_PLIST\" ]; then\n        cp \"$FIREBASE_PLIST\" \"${SRCROOT}/Runner/GoogleService-Info.plist\"\n        echo \"✅ Copied Firebase config for demo\"\n    else\n        echo \"❌ Error: Firebase config not found at $FIREBASE_PLIST\"\n        exit 1\n    fi\nelse\n    # For default configurations, ensure there's a default Firebase config\n    DEFAULT_FIREBASE=\"${SRCROOT}/Runner/GoogleService-Info.plist\"\n    if [ ! -f \"$DEFAULT_FIREBASE\" ]; then\n        echo \"❌ Error: Default Firebase config not found\"\n        exit 1\n    fi\n    echo \"✅ Using default Firebase config\"\nfi\n";
 		};
 		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -377,6 +376,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CDFE4467AF33855E51BBF20C /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		D4997AF00F711A199977F36F /* [CP] Embed Pods Frameworks */ = {
@@ -577,14 +593,15 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
 			buildSettings = {
-				APP_DISPLAY_NAME = "";
+				APP_DISPLAY_NAME = "Curfox Rider";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = M9Y4P6JZ4S;
 				ENABLE_BITCODE = NO;
-				FLUTTER_TARGET = "";
+				FLAVOR = "Curfox Rider";
+				FLUTTER_TARGET = "/Users/lahirumadushan/Desktop/Mobile_app_devolopment/Parallex_tech/new/curfox-rider-app/lib/flavours/main_demo.dart";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
@@ -593,7 +610,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.curfox.curfox;
+				PRODUCT_BUNDLE_IDENTIFIER = com.curfox.demoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -741,14 +758,15 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
-				APP_DISPLAY_NAME = "";
+				APP_DISPLAY_NAME = "Curfox Rider";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = M9Y4P6JZ4S;
 				ENABLE_BITCODE = NO;
-				FLUTTER_TARGET = "";
+				FLAVOR = "Curfox Rider";
+				FLUTTER_TARGET = "/Users/lahirumadushan/Desktop/Mobile_app_devolopment/Parallex_tech/new/curfox-rider-app/lib/flavours/main_demo.dart";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
@@ -757,7 +775,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.curfox.curfox;
+				PRODUCT_BUNDLE_IDENTIFIER = com.curfox.demoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

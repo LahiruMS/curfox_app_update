@@ -23,8 +23,6 @@ class ApiService {
       String path, int successStatusCode, dynamic payload,
       {dynamic onSuccess, formData = false, file}) async {
     final url = Uri.parse('${ApiConfig.baseUrl}$path');
-
-
     return await apiCall(() async {
       if (formData) {
         return await multipartRequest('POST', url, payload, file);

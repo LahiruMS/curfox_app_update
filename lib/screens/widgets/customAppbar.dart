@@ -21,7 +21,9 @@ AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon 
         Positioned.fill(
           child: Align(
             alignment: Alignment.center,
-            child: Text(title != "" ? title : "${StateHelpers.selectedOrderType.split(" ")[0].toUpperCase()}"),
+            child: Text(title != "" ? title : "${StateHelpers.selectedOrderType.split(" ")[0].toUpperCase()}",
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
           ),
         ),
         Row(
@@ -68,6 +70,7 @@ AppBar customAppbar(BuildContext context, {String title = "", bool showHomeIcon 
                         child: Icon(
                           Icons.home,
                           size: 35,
+                          color: Colors.white,
                         ),
                       ),
                     ),

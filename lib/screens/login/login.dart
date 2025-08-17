@@ -55,9 +55,10 @@ class _LoginDemoState extends State<Login> {
                     children: <Widget>[
 
                       Padding(
-                        padding: const EdgeInsets.only(top: 30.0),
+                        padding: const EdgeInsets.only(top: 30.0, bottom: 5.0),
                         child: Center(
-                          child: Container(child: Image.asset('assets/images/${config!.appLogo}.png', width: 300, height: 300, fit: BoxFit.fill)),
+                          // child: Container(child: Image.asset('assets/images/${config!.appLogo}.png', width: 300, height: 300, fit: BoxFit.fill)),
+                           child: Container(child: Image.asset('assets/images/curfox_logo_new.png', width: 180, height: 180, fit: BoxFit.fill)),
                         ),
                       ),
                       Padding(

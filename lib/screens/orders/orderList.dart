@@ -168,9 +168,12 @@ class _OrderListState extends State<OrderList> with TickerProviderStateMixin {
                               borderRadius: BorderRadius.circular(0),
                             ),
                             child: TabBar(
+                                
                                 controller: _tabController,
-                                isScrollable: true,
+                                isScrollable: false,
                                 unselectedLabelColor: Colors.black,
+  labelStyle: TextStyle(color: Colors.white),  // Selected tab text color
+  unselectedLabelStyle: TextStyle(color: Colors.black), 
                                 indicator: BoxDecoration(
                                   borderRadius: BorderRadius.circular(3),
                                   color: AppColors.primary,
